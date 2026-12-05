@@ -1,6 +1,20 @@
 {
   "articles": [
     {
+      "id": "freelancer-cash-flow-december",
+      "slug": "freelancer-cash-flow-december",
+      "title": "The Festive Season Cash-Flow Trap: Managing Tax on Irregular Income",
+      "description": "December is when freelance finances break: clients close, invoices stall, spending spikes \u2014 and the February provisional payment sits 12 weeks away. The set-aside system that makes irregular income survivable, and how to protect February from December.",
+      "category": "Tax Planning",
+      "categoryColor": "blue",
+      "author": "Allan Lombard",
+      "date": "2026-12-05",
+      "featured": true,
+      "readTime": "7 min read",
+      "heroColor": "navy-light",
+      "heroText": "Cash Flow"
+    },
+    {
       "id": "equipment-wear-and-tear-deductions",
       "slug": "equipment-wear-and-tear-deductions",
       "title": "Buying Equipment Before Year-End: Wear-and-Tear Allowances Under Section 11(e)",
