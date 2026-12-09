@@ -40,14 +40,14 @@
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      "headline": "{{TITLE}}",
-      "description": "{{DESCRIPTION}}",
+      "headline": {{JSON_TITLE}},
+      "description": {{JSON_DESCRIPTION}},
       "image": "https://inspiredtax.co.za/assets/brand/social-card.jpg",
-      "datePublished": "{{DATE_ISO}}",
-      "dateModified": "{{DATE_ISO}}",
+      "datePublished": {{JSON_DATE_ISO}},
+      "dateModified": {{JSON_DATE_ISO}},
       "author": {
         "@type": "Person",
-        "name": "{{AUTHOR}}",
+        "name": {{JSON_AUTHOR}},
         "url": "https://inspiredtax.co.za"
       },
       "publisher": {
@@ -61,9 +61,9 @@
       },
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "https://inspiredtax.co.za/articles/{{SLUG}}.html"
+        "@id": {{JSON_URL}}
       },
-      "articleSection": "{{CATEGORY}}",
+      "articleSection": {{JSON_CATEGORY}},
       "inLanguage": "en-ZA"
     }
     </script>
@@ -75,7 +75,7 @@
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://inspiredtax.co.za/" },
         { "@type": "ListItem", "position": 2, "name": "Articles", "item": "https://inspiredtax.co.za/articles/index.html" },
-        { "@type": "ListItem", "position": 3, "name": "{{TITLE}}", "item": "https://inspiredtax.co.za/articles/{{SLUG}}.html" }
+        { "@type": "ListItem", "position": 3, "name": {{JSON_TITLE}}, "item": {{JSON_URL}} }
       ]
     }
     </script>
