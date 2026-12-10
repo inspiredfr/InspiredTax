@@ -9,7 +9,7 @@ HERO_TEXT: Year One
 COLOR: blue
 FAQ: I just started freelancing — what's the first tax thing I should do?|Open a separate account and start transferring 25–30% of every client payment into it from your very first invoice. Every other step — profile setup, estimates, returns — has months of runway; the set-aside habit only works if it starts before the money feels like yours.
 FAQ: When is my first provisional tax payment due?|The first IRP6 of your first freelance tax year is due by 31 August (for the year that started 1 March). You'll estimate your full-year taxable income and pay roughly half the year's tax. If you started freelancing later in the year, your first return may be the February one — the obligation follows the year you first earn non-remuneration income.
-FAQ: Do I need an accountant in my first year?|Not necessarily, but get one if any of these apply: you're near the R1 million VAT threshold, you're considering a company, you have foreign income, or the August estimate genuinely confuses you after reading the guides. Many freelancers run year one themselves on good records and a disciplined set-aside — the records matter more than the professional.
+FAQ: Do I need an accountant in my first year?|Not necessarily, but get one if any of these apply: you're near the R2.3 million VAT threshold, you're considering a company, you have foreign income, or the August estimate genuinely confuses you after reading the guides. Many freelancers run year one themselves on good records and a disciplined set-aside — the records matter more than the professional.
 
 ## The Year That Sets the Pattern
 

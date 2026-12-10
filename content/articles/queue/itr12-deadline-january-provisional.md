@@ -7,7 +7,7 @@ AUTHOR: Allan Lombard
 KEYWORDS: ITR12 deadline January provisional taxpayer, SARS filing deadline 2025/26, late tax return penalty South Africa, admin penalty ITR12, file tax return January
 HERO_TEXT: Last Call
 COLOR: blue
-FAQ: When exactly is the January filing deadline for provisional taxpayers?|SARS sets the date each season — historically it has fallen in the second half of January for provisional taxpayers filing on eFiling. Check the current Filing Season dates on the SARS website or your eFiling notices for the exact day, and don't plan around the final 48 hours.
+FAQ: When exactly is the January filing deadline for provisional taxpayers?|For Filing Season 2026 (the 2025/26 ITR12), SARS set 22 January 2027 as the deadline for provisional taxpayers. Confirm on the SARS Filing Season page or your eFiling notices, and don't plan around the final 48 hours.
 FAQ: What is the penalty for filing an ITR12 late?|Administrative penalties under the Tax Administration Act accrue monthly for each month the return is outstanding, scaled to taxable income — from R250 up to R16,000 per month. They continue accumulating until the return is filed.
 FAQ: Does filing my ITR12 late affect my provisional tax?|Indirectly, yes. Your assessed taxable income is the basic amount SARS pre-populates on future IRP6 forms, and an unfiled return leaves your profile non-compliant — which can block tax clearance status that clients and tenders require. Filing also starts the clock on any refund you're owed.
 
@@ -15,7 +15,7 @@ FAQ: Does filing my ITR12 late affect my provisional tax?|Indirectly, yes. Your 
 
 Provisional taxpayers get the longest filing runway SARS offers: while ordinary eFilers closed out in October, your window for the **2025/26 ITR12** runs into January. That generosity has a sharp edge — because the January date arrives with none of the reminder noise of the October rush, straight after a month when nobody was thinking about tax.
 
-The exact date is announced each season (historically the second half of January — verify the current date on the SARS Filing Season page or your eFiling inbox). Whatever it is, this month is the month. Here's what's actually at stake, and the shortest sound path to done.
+This season the date is **22 January 2027** (see the <a href="https://www.sars.gov.za/types-of-tax/personal-income-tax/filing-season/">SARS Filing Season page</a>). This month is the month. Here's what's actually at stake, and the shortest sound path to done.
 
 ## What Non-Filing Costs
 

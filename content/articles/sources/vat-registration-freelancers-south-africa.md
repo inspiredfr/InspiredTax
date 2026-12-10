@@ -1,21 +1,21 @@
 TITLE: VAT and the Freelancer: When You Must Register — and When You Shouldn't
-DESCRIPTION: Cross R1 million of turnover in any 12-month period and VAT registration stops being optional. What the thresholds actually mean, what registration does to your pricing and admin, and how to think about voluntary registration below the line.
+DESCRIPTION: Cross R2.3 million of taxable supplies in any 12-month period and VAT registration stops being optional (the threshold was R1 million until 31 March 2026). What the thresholds actually mean, what registration does to your pricing and admin, and how to think about voluntary registration below the line.
 CATEGORY: Business
 DATE: 2026-11-05
 READ_TIME: 8 min read
 AUTHOR: Allan Lombard
-KEYWORDS: VAT registration freelancer South Africa, R1 million VAT threshold, voluntary VAT registration, VAT invoicing independent contractor, when to register for VAT sole proprietor
+KEYWORDS: VAT registration freelancer South Africa, R2.3 million VAT threshold, voluntary VAT registration, VAT invoicing independent contractor, when to register for VAT sole proprietor
 HERO_TEXT: VAT Threshold
 COLOR: blue
-FAQ: At what turnover must a freelancer register for VAT in South Africa?|Registration is compulsory when taxable supplies exceed R1 million in any consecutive 12-month period, or when there is a contractual obligation that will push you over R1 million in the coming 12 months. The measure is rolling turnover, not the tax year or calendar year.
-FAQ: Can I register for VAT voluntarily below the threshold?|Yes — voluntary registration is available once taxable supplies exceed R50,000 in a 12-month period. It makes sense mainly when your clients are VAT vendors themselves and you carry significant VATable costs; for consumer-facing work it usually just raises your prices 15%.
+FAQ: At what turnover must a freelancer register for VAT in South Africa?|From 1 April 2026, registration is compulsory when taxable supplies exceed R2.3 million in any consecutive 12-month period, or when a written contract will push you over R2.3 million in the coming 12 months. The threshold was R1 million before that date. The measure is rolling turnover, not the tax year or calendar year.
+FAQ: Can I register for VAT voluntarily below the threshold?|Yes — from 1 April 2026, voluntary registration is available once taxable supplies exceed R120,000 in a 12-month period (previously R50,000). It makes sense mainly when your clients are VAT vendors themselves and you carry significant VATable costs; for consumer-facing work it usually just raises your prices 15%.
 FAQ: Does VAT registration change my income tax or provisional tax?|The two systems run in parallel. VAT is charged on your supplies and paid over separately; your income tax and IRP6 estimates are then based on income excluding the VAT you collect. Registration adds compliance work but doesn't change your income tax liability itself.
 
 ## The Threshold Is a Rolling 12 Months — Not a Tax Year
 
-The VAT registration test catches freelancers off guard because it doesn't align with anything else in their tax calendar. You must register as a VAT vendor when your **taxable supplies exceed R1 million in any consecutive 12-month period** — measured on a rolling basis, month by month, not per tax year. There's a forward-looking limb too: a signed contract that will carry you past R1 million in the next 12 months triggers the obligation immediately.
+The VAT registration test catches freelancers off guard because it doesn't align with anything else in their tax calendar. From 1 April 2026 you must register as a VAT vendor when your **taxable supplies exceed R2.3 million in any consecutive 12-month period** — measured on a rolling basis, month by month, not per tax year. (The threshold had been R1 million since 2009; SARS announced the increase in the February 2026 Budget and administers it from 1 April 2026 — see the <a href="https://www.sars.gov.za/types-of-tax/value-added-tax/">SARS VAT page</a>.) There's a forward-looking limb too: a written contract that will carry you past R2.3 million in the next 12 months triggers the obligation immediately.
 
-A freelancer who invoices R85,000 a month crosses the line mid-year without any single spectacular month. If your run-rate is anywhere near R80,000–R90,000 monthly, this is a number to be watching now — the obligation to register arises within 21 days of crossing it, and trading past the threshold unregistered means SARS can treat your invoiced amounts as VAT-inclusive and claim the output tax from you retrospectively, plus penalties. That scenario — 15% carved out of income you already spent — is the single most expensive VAT mistake an independent professional can make.
+R2.3 million works out to about R191,667 a month. A freelancer who invoices R200,000 a month crosses the line within the year without any single spectacular month. If your run-rate is anywhere near R180,000–R200,000 monthly, this is a number to be watching now — you must apply to register within 21 business days of crossing it, and trading past the threshold unregistered means SARS can treat your invoiced amounts as VAT-inclusive and claim the output tax from you retrospectively, plus penalties. That scenario — 15% carved out of income you already spent — is the single most expensive VAT mistake an independent professional can make.
 
 ## What Registration Actually Changes
 
@@ -42,7 +42,7 @@ This asymmetry is the entire strategic question of VAT for freelancers.
 
 ## Voluntary Registration: The Genuine Cases
 
-Below R1 million, you may register voluntarily once taxable supplies pass **R50,000** in 12 months. Good reasons exist:
+Below R2.3 million, you may register voluntarily once taxable supplies pass **R120,000** in 12 months. Good reasons exist:
 
 - **Your clients are all vendors.** Corporates and agencies recover your VAT, so registration costs them nothing — while you now recover input VAT on your laptop, software, and professional fees.
 - **Credibility in procurement.** Some corporate supply chains quietly prefer VAT-registered suppliers; a VAT number reads as an established business.
@@ -52,7 +52,7 @@ And bad ones: registering to *look* bigger while serving price-sensitive consume
 
 ## Living Just Below the Line
 
-Some freelancers manage capacity so turnover stays under R1 million — a legitimate choice when clients are consumers and the admin doesn't fit the practice. Two cautions if that's you:
+Some freelancers manage capacity so turnover stays under R2.3 million — a legitimate choice when clients are consumers and the admin doesn't fit the practice. Two cautions if that's you:
 
 1. **Measure honestly.** The rolling-12-month test doesn't care that the tax year restarted. Keep a simple trailing-turnover tab in your bookkeeping.
 2. **Don't manipulate invoicing timing to dodge it.** Delaying or splitting invoices to suppress measured turnover is the kind of arrangement anti-avoidance rules exist for, and the paper trail is visible in exactly the bank records SARS reconciles.
@@ -64,5 +64,7 @@ Registration doesn't change your income tax; it adds a parallel system. The disc
 - Book income **excluding VAT** — R100,000 invoiced plus R15,000 VAT is R100,000 of turnover for income tax and your IRP6 estimates, never R115,000.
 - Book expenses excluding recoverable VAT, since you claimed the input back.
 - Sweep collected VAT into a separate account on receipt, exactly like your income-tax set-aside. VAT owed but spent is the classic small-practice failure, and unlike provisional tax, VAT is trust money — SARS pursues it hard.
+
+Already registered because you crossed the old R1 million line? Falling under R2.3 million does not cancel your registration automatically. You may stay registered voluntarily or apply to deregister, and deregistration can trigger exit VAT on assets on hand — weigh it with your accountant.
 
 Cross the threshold deliberately, register on time, and VAT becomes routine plumbing. Cross it accidentally and discover it in an audit, and it becomes the worst letter of your freelance career. The difference is a trailing-turnover number you glance at monthly.

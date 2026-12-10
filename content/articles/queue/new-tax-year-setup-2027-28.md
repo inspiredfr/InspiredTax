@@ -32,7 +32,7 @@ If last February required borrowing or a scramble despite a set-aside, the perce
 - **Logbook**: opening odometer entry (you photographed it on the 28th — that photo is the entry), fresh page or app-year, and the business-percentage habit continues from trip one.
 - **Records folders**: clone last year's structure — income, expenses, vehicle, home office, retirement-medical, SARS correspondence, working papers — empty, dated 2027/28. Sixty seconds now; the alternative is a shoebox in November.
 - **Asset register**: roll it forward — this year's opening tax values, last year's additions carried in, anything scrapped or sold flagged for the recoupment reconciliation.
-- **Invoice numbering and turnover tab**: new sequence if you use yearly ones, and reset the rolling 12-month VAT-threshold tracker. The R1 million line doesn't care about tax years, but March is when the tracking habit either continues or dies.
+- **Invoice numbering and turnover tab**: new sequence if you use yearly ones, and reset the rolling 12-month VAT-threshold tracker. The R2.3 million line doesn't care about tax years, but March is when the tracking habit either continues or dies.
 
 ## 4. Diarise the Year's Four Dates — Plus Two Soft Ones
 
@@ -54,7 +54,7 @@ Every year-end exposes a weakest link — the receipts that weren't photographed
 March is also the natural annual checkpoint for the bigger, slower questions — not to churn them, but to notice when an answer has changed:
 
 - **Income trajectory vs the R1.8m paragraph 20 line** — crossing it changes your February obligations from safe-harbour arithmetic to 80%-of-actual precision; better to know in March than discover in February.
-- **The VAT threshold** — trailing turnover approaching R1 million is a this-quarter conversation, not a someday one.
+- **The VAT threshold** — trailing turnover approaching R2.3 million is a this-quarter conversation, not a someday one.
 - **Entity choice** — the sole-prop-versus-company arithmetic shifts with each Budget's rates; November's framework article plus this year's numbers is a 20-minute re-run.
 - **Retirement trajectory** — a new s11F ceiling opened on 1 March; freelancers who escalate the debit order every March quietly compound both the deduction and the retirement outcome.
 

@@ -15,7 +15,7 @@ FAQ: What is the actual deadline for a February RA contribution?|The fund must r
 
 October's article on this site made the planning case: compute your s11F ceiling early, decide the funding pattern, diarise the cut-off. Now it's execution season — and execution decisions go better with actual numbers than with principles. So: three freelancers, three top-ups, and what each is really worth. (Brackets and rebates per the 2026/27 tables; your exact figures will differ slightly — the structure won't.)
 
-First, the rule being worked: contributions to retirement funds deduct up to **27.5% of the greater of remuneration or taxable income** (measured before this deduction, including taxable capital gains), **capped at R430,000** per year. Freelancers measure against taxable income; the deduction reduces it; the tax saved is the deduction times the marginal rates it displaces.
+First, the rule being worked: contributions to retirement funds deduct up to **27.5% of the greater of remuneration or taxable income** (measured before this deduction, including taxable capital gains), **capped at R430,000** per year. A third limit, in s11F(2)(c), also applies: the deduction can never exceed taxable income before the s11F and s18A deductions and *before* including any taxable capital gain — so a capital gain can lift the 27.5% ceiling but cannot itself create room to deduct. Freelancers measure against taxable income; the deduction reduces it; the tax saved is the deduction times the marginal rates it displaces.
 
 ## Example One: The Mid-Career Designer — R450,000, R50,000 Top-Up
 
