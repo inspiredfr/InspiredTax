@@ -380,7 +380,7 @@
     <img class="itax-header-mark" src="../assets/brand/mark-dark.png" alt="InspiredTax R monogram" width="34" height="46">
     <div class="itax-header-text">
       <div class="itax-header-title">Home Office Deduction Calculator — s23(b)</div>
-      <div class="itax-header-sub">Floor Area &times; Months Apportionment · IN28 Compliant</div>
+      <div class="itax-header-sub">Floor Area Apportionment · IN28 Compliant</div>
     </div>
     <div class="itax-wordmark">
       <span class="itax-wm-line1">Inspired<span class="wm-grad">Tax</span></span>
@@ -438,14 +438,8 @@
       </div>
     </div>
 
-    <!-- Period + duties test -->
-    <div class="itax-row">
-      <div class="itax-group">
-        <label class="itax-label" for="ho-months-used">Months Used as Home Office
-          <span title="Portion of the tax year the room functioned as your home office (IN28). Defaults to 12 for a full year. Occupancy costs are apportioned by months used ÷ 12." style="color:var(--tx3);cursor:help"> &#9432;</span>
-        </label>
-        <input type="number" class="itax-input mono" id="ho-months-used" value="12" min="1" max="12" step="1" oninput="hoCalc()">
-      </div>
+    <!-- Duties test -->
+    <div class="itax-row single">
       <div class="itax-group">
         <label class="itax-label" for="ho-over50">More Than 50% of Duties Performed There?
           <span title="SARS IN28: where your trade is employment, more than 50% of your duties must be performed in the home office for the s23(b) deduction to qualify. This gate does not apply to a pure self-employed trade." style="color:var(--tx3);cursor:help"> &#9432;</span>
@@ -458,19 +452,20 @@
     </div>
 
     <!-- Occupancy costs -->
-    <div class="itax-section-label">Occupancy Costs (Annual) — Apportioned by Area &times; Months</div>
+    <div class="itax-section-label">Occupancy Costs — for the Months the Office Was Used — Apportioned by Area</div>
+    <div class="itax-note" style="margin-bottom:10px">Enter only the costs for the months the room was your home office. For a full year, that is the whole year's cost. SARS Interpretation Note 28 says not to apportion a full year's costs by months used.</div>
 
     <div class="itax-row">
       <!-- Rent — shown for renting -->
       <div class="itax-group" id="ho-rent-wrap">
-        <label class="itax-label" for="ho-rent">Rent — Annual (R)
-          <span title="Total rent paid for the year. Apportioned by office floor area and months used." style="color:var(--tx3);cursor:help"> &#9432;</span>
+        <label class="itax-label" for="ho-rent">Rent (R)
+          <span title="Rent paid for the months the room was your home office. Apportioned by office floor area." style="color:var(--tx3);cursor:help"> &#9432;</span>
         </label>
         <input type="number" class="itax-input mono" id="ho-rent" placeholder="0" min="0" step="1" oninput="hoCalc()">
       </div>
       <!-- Bond interest — shown for owners -->
       <div class="itax-group itax-hidden" id="ho-bond-wrap">
-        <label class="itax-label" for="ho-bond-int">Bond Interest Paid — Annual (R)
+        <label class="itax-label" for="ho-bond-int">Bond Interest Paid (R)
           <span title="Interest component only — not capital repayments. Use your annual home loan statement. Disallowed for salaried employees from the 2023 year (IN28 / s23(m)); still claimable by self-employed and mainly-commission taxpayers." style="color:var(--tx3);cursor:help"> &#9432;</span>
         </label>
         <input type="number" class="itax-input mono" id="ho-bond-int" placeholder="0" min="0" step="1" oninput="hoCalc()">
@@ -478,7 +473,7 @@
       </div>
       <!-- Rates — shown for owners -->
       <div class="itax-group itax-hidden" id="ho-rates-wrap">
-        <label class="itax-label" for="ho-rates">Municipal Rates &amp; Taxes — Annual (R)
+        <label class="itax-label" for="ho-rates">Municipal Rates &amp; Taxes (R)
           <span title="Allowable for employees and self-employed — apportioned by floor area (IN28)." style="color:var(--tx3);cursor:help"> &#9432;</span>
         </label>
         <input type="number" class="itax-input mono" id="ho-rates" placeholder="0" min="0" step="1" oninput="hoCalc()">
@@ -487,11 +482,11 @@
 
     <div class="itax-row">
       <div class="itax-group">
-        <label class="itax-label" for="ho-elec">Electricity &amp; Water — Annual (R)</label>
+        <label class="itax-label" for="ho-elec">Electricity &amp; Water (R)</label>
         <input type="number" class="itax-input mono" id="ho-elec" placeholder="0" min="0" step="1" oninput="hoCalc()">
       </div>
       <div class="itax-group">
-        <label class="itax-label" for="ho-levies">Levies / Security / Cleaning — Annual (R)
+        <label class="itax-label" for="ho-levies">Levies / Security / Cleaning (R)
           <span title="Security and cleaning connected to the premises are generally accepted, apportioned by floor area. Sectional-title levies are not expressly addressed by SARS — often claimed by apportionment; keep supporting documents." style="color:var(--tx3);cursor:help"> &#9432;</span>
         </label>
         <input type="number" class="itax-input mono" id="ho-levies" placeholder="0" min="0" step="1" oninput="hoCalc()">
@@ -619,19 +614,17 @@ function hoCalc() {
   }
 
   const areaRatio = Math.min(1, office / total);
-  /* Cost time factor is the calendar period the office existed (months / 12),
-     not a working-days ratio — the >50%-duties test is a separate yes/no gate. */
-  let months = hoGv('ho-months-used');
-  if (!months || months <= 0) months = 12;
-  if (months > 12) months = 12;
-  const periodFactor = months / 12;
-  const combined = areaRatio * periodFactor;
+  /* HO-1 (IN28 Issue 3 §4.6.1 Example 9 note 2): costs are entered for the
+     months the office was used and apportioned by floor area only — yearly
+     costs are never apportioned by time. The >50%-duties test is a separate
+     yes/no gate. */
+  const combined = areaRatio;
 
   const over50 = (hoGs('ho-over50') || 'yes') === 'yes';
   const ownership = hoGs('ho-ownership');
   const isOwn = ownership === 'own';
 
-  /* Occupancy costs — all annual figures */
+  /* Occupancy costs — for the months the office was used */
   const rent    = hoGv('ho-rent');
   const bondInt = hoGv('ho-bond-int');
   const rates   = hoGv('ho-rates');
@@ -672,7 +665,7 @@ function hoCalc() {
     + '</div>'
     + '<div class="itax-stat">'
       + '<div class="itax-stat-val">' + (combined * 100).toFixed(1) + '%</div>'
-      + '<div class="itax-stat-lbl">Apportionment (Area &times; ' + months + '/12)</div>'
+      + '<div class="itax-stat-lbl">Apportionment (Area)</div>'
     + '</div>'
     + '<div class="itax-stat">'
       + '<div class="itax-stat-val green">' + hoFmt(totalDed) + '</div>'
@@ -688,18 +681,17 @@ function hoCalc() {
   /* ── Sum lines ── */
   let sumLines =
     '<div class="itax-sum-line"><span class="lbl">Area ratio (' + office + 'm&sup2; &divide; ' + total + 'm&sup2;)</span><span class="val">' + (areaRatio * 100).toFixed(2) + '%</span></div>'
-    + '<div class="itax-sum-line"><span class="lbl">Period factor (' + months + ' months &divide; 12)</span><span class="val">' + (periodFactor * 100).toFixed(2) + '%</span></div>'
-    + '<div class="itax-sum-line"><span class="lbl">Combined apportionment (area &times; period)</span><span class="val">' + (combined * 100).toFixed(2) + '%</span></div>';
+;
 
   if (isOwn) {
-    if (bondInt && !empOnly) sumLines += '<div class="itax-sum-line"><span class="lbl">Bond interest (annual)</span><span class="val">' + hoFmt(bondInt) + '</span></div>';
+    if (bondInt && !empOnly) sumLines += '<div class="itax-sum-line"><span class="lbl">Bond interest</span><span class="val">' + hoFmt(bondInt) + '</span></div>';
     if (bondInt && empOnly)  sumLines += '<div class="itax-sum-line"><span class="lbl" style="color:var(--wa)">Bond interest — excluded (employee, s23(m))</span><span class="val" style="color:var(--wa);text-decoration:line-through">' + hoFmt(bondInt) + '</span></div>';
-    if (rates)    sumLines += '<div class="itax-sum-line"><span class="lbl">Rates &amp; taxes (annual)</span><span class="val">' + hoFmt(rates) + '</span></div>';
+    if (rates)    sumLines += '<div class="itax-sum-line"><span class="lbl">Rates &amp; taxes</span><span class="val">' + hoFmt(rates) + '</span></div>';
   } else {
-    if (rent)     sumLines += '<div class="itax-sum-line"><span class="lbl">Rent (annual)</span><span class="val">' + hoFmt(rent) + '</span></div>';
+    if (rent)     sumLines += '<div class="itax-sum-line"><span class="lbl">Rent</span><span class="val">' + hoFmt(rent) + '</span></div>';
   }
-  if (elec)      sumLines += '<div class="itax-sum-line"><span class="lbl">Electricity &amp; water (annual)</span><span class="val">' + hoFmt(elec) + '</span></div>';
-  if (levies)    sumLines += '<div class="itax-sum-line"><span class="lbl">Levies / security / cleaning (annual)</span><span class="val">' + hoFmt(levies) + '</span></div>';
+  if (elec)      sumLines += '<div class="itax-sum-line"><span class="lbl">Electricity &amp; water</span><span class="val">' + hoFmt(elec) + '</span></div>';
+  if (levies)    sumLines += '<div class="itax-sum-line"><span class="lbl">Levies / security / cleaning</span><span class="val">' + hoFmt(levies) + '</span></div>';
   sumLines += '<div class="itax-sum-line"><span class="lbl">Total occupancy costs base</span><span class="val">' + hoFmt(occBase) + '</span></div>';
   sumLines += '<div class="itax-sum-line"><span class="lbl">Occupancy &times; ' + (combined * 100).toFixed(2) + '% (apportioned)</span><span class="val">' + hoFmt(occDed) + '</span></div>';
 
