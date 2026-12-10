@@ -421,9 +421,19 @@
       </div>
       <div class="itax-group">
         <label class="itax-label" for="ret-taxable-income">Taxable Income before s11F (R)
-          <span title="If you have business, rental or investment income in addition to employment income, enter your taxable income (before this s11F deduction). The 27.5% test uses the higher of remuneration or taxable income, and the deduction can never exceed this taxable income (s11F(2)(c))." style="color:var(--tx3);cursor:help"> &#9432;</span>
+          <span title="If you have business, rental or investment income in addition to employment income, enter your taxable income (before this s11F deduction). The 27.5% test uses the higher of remuneration or taxable income, and the deduction can never exceed this taxable income excluding any taxable capital gain (s11F(2)(c))." style="color:var(--tx3);cursor:help"> &#9432;</span>
         </label>
         <input type="number" class="itax-input mono" id="ret-taxable-income" placeholder="0" min="0" step="1" oninput="retCalc()">
+      </div>
+    </div>
+
+    <!-- Taxable capital gain (s11F(2)(c)) -->
+    <div class="itax-row single">
+      <div class="itax-group">
+        <label class="itax-label" for="ret-tcg">Taxable Capital Gain Included Above (R)
+          <span title="The part of the taxable income above that is a taxable capital gain (40% of your net gain after the annual exclusion). It counts towards the 27.5% test, but s11F(2)(c) limits the deduction to taxable income before any taxable capital gain." style="color:var(--tx3);cursor:help"> &#9432;</span>
+        </label>
+        <input type="number" class="itax-input mono" id="ret-tcg" placeholder="0" min="0" step="1" oninput="retCalc()">
       </div>
     </div>
 
@@ -553,6 +563,7 @@ function retCalc() {
 
   const remuneration = retGv('ret-remuneration');
   const taxableIncome = retGv('ret-taxable-income');
+  const tcg = Math.min(retGv('ret-tcg'), taxableIncome);
   const pyExcess = retGv('ret-py-excess');
   const pension = retGv('ret-pension');
   const provident = retGv('ret-provident');
@@ -563,10 +574,10 @@ function retCalc() {
   const pctTest = Math.round(s11FBase * (ty.pct / 100));
   const capTest = ty.cap;
   /* s11F(2)(c): the deduction may also never exceed taxable income before
-     s11F/s18A. When only remuneration is captured, taxable income is taken
-     as the remuneration itself (pure salary case), so the limit never
-     binds below the 27.5% test. */
-  const tiCap = taxableIncome > 0 ? taxableIncome : remuneration;
+     s11F/s18A and before including any taxable capital gain. When only
+     remuneration is captured, taxable income is taken as the remuneration
+     itself (pure salary case), so the limit never binds below the 27.5% test. */
+  const tiCap = taxableIncome > 0 ? Math.max(0, taxableIncome - tcg) : remuneration;
   const retMax = Math.min(pctTest, capTest, tiCap);
 
   const contributions = pension + provident + ra;
@@ -602,7 +613,7 @@ function retCalc() {
     + '<div class="itax-sum-line"><span class="lbl">' + ty.pct + '% percentage test — s11F(2)(b)</span><span class="val">' + retFmt(pctTest) + '</span></div>'
     + '<div class="itax-sum-line"><span class="lbl">Annual rand cap (' + ty.label + ')</span><span class="val">' + retFmt(capTest) + '</span></div>';
   if (taxableIncome > 0) {
-    sumLines += '<div class="itax-sum-line"><span class="lbl">Taxable income limit — s11F(2)(c)</span><span class="val">' + retFmt(tiCap) + '</span></div>';
+    sumLines += '<div class="itax-sum-line"><span class="lbl">Taxable income limit, excl. taxable capital gain — s11F(2)(c)</span><span class="val">' + retFmt(tiCap) + '</span></div>';
   }
   sumLines += '<div class="itax-sum-line"><span class="lbl">Effective cap (least of the above)</span><span class="val">' + retFmt(retMax) + '</span></div>'
     + '<div class="itax-sum-line"><span class="lbl">Current year contributions</span><span class="val">' + retFmt(contributions) + '</span></div>';

@@ -43,7 +43,7 @@ The estimates are done, but the *return* to come will ask about everything: capi
 
 ## 7. Invoice Completed Work — For Cash, Not for Tax
 
-Send every invoice for finished work now. Not as a tax manoeuvre — accrual has mostly happened regardless — but because a February invoice enters March payment runs, and the freelancer's autumn cash flow (August IRP6 included) is built from exactly these receipts. While you're in the invoicing system: note your total 2026/27 turnover against the R1 million VAT threshold's rolling measure. Crossing it mid-2027 with no monitoring is an expensive surprise this checklist exists to prevent.
+Send every invoice for finished work now. Not as a tax manoeuvre — accrual has mostly happened regardless — but because a February invoice enters March payment runs, and the freelancer's autumn cash flow (August IRP6 included) is built from exactly these receipts. While you're in the invoicing system: note your total 2026/27 turnover against the R2.3 million VAT threshold's rolling measure (R1 million before 1 April 2026). Crossing it mid-2027 with no monitoring is an expensive surprise this checklist exists to prevent.
 
 ## 8. Write Two Numbers on One Page
 

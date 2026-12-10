@@ -435,12 +435,23 @@
     var y = now.getMonth() >= 2 ? now.getFullYear() : now.getFullYear() - 1; /* tax year opens 1 March */
     var d = function (yy, mm, dd) { return new Date(yy, mm, dd, 0, 0, 0, 0); };
     var lastFeb = new Date(y + 1, 2, 0).getDate(); /* 28 or 29 */
+    /* Payment due dates: when the period's last day falls on a weekend, SARS
+       expects payment on the last business day before it (e.g. Sunday
+       28 Feb 2027 -> Friday 26 Feb 2027). No SA public holiday falls on
+       31 Aug, 28/29 Feb or 30 Sep, so only weekends need handling here. */
+    var due = function (dt) {
+      while (dt.getDay() === 0 || dt.getDay() === 6) dt = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() - 1);
+      return dt;
+    };
+    var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var lbl = function (dt) { return dt.getDate() + ' ' + MON[dt.getMonth()]; };
+    var p1 = due(d(y, 7, 31)), p2 = due(d(y + 1, 1, lastFeb)), p3 = due(d(y + 1, 8, 30));
 
     var marks = [
       { t: d(y, 2, 1), label: '1 Mar', note: 'Tax year opens' },
-      { t: d(y, 7, 31), label: '31 Aug', note: 'IRP6 Period 1 due' },
-      { t: d(y + 1, 1, lastFeb), label: lastFeb + ' Feb', note: 'IRP6 Period 2 due' },
-      { t: d(y + 1, 8, 30), label: '30 Sep', note: 'Voluntary top-up' }
+      { t: p1, label: lbl(p1), note: 'IRP6 Period 1 due' },
+      { t: p2, label: lbl(p2), note: 'IRP6 Period 2 due' },
+      { t: p3, label: lbl(p3), note: 'Voluntary top-up' }
     ];
     var start = marks[0].t.getTime();
     var end = marks[marks.length - 1].t.getTime();
@@ -449,7 +460,7 @@
 
     var next = null;
     for (var i = 1; i < marks.length; i++) {
-      if (marks[i].t.getTime() >= now.getTime()) { next = marks[i]; break; }
+      if (marks[i].t.getTime() + 86400000 > now.getTime()) { next = marks[i]; break; } /* due all day */
     }
     if (!next) next = marks[1];
 

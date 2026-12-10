@@ -8,7 +8,13 @@ Auto-updates articles-data.json and generates HTML pages.
 import json
 import re
 from datetime import datetime
+from html import escape
 from pathlib import Path
+
+
+def script_json(value):
+    """Serialize a JSON-LD value inside an HTML script element."""
+    return json.dumps(value, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
 
 
 def format_date(date_str):
@@ -162,21 +168,24 @@ def build_articles():
 
         # Build FAQ schema (JSON-LD) and HTML block if FAQs exist
         if faqs:
-            faq_items_schema = ',\n'.join(
-                f'{{"@type":"Question","name":"{f["q"]}","acceptedAnswer":{{"@type":"Answer","text":"{f["a"]}"}}}}'
-                for f in faqs
-            )
-            faq_schema = f'''<script type="application/ld+json">
-    {{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{faq_items_schema}]}}
-    </script>'''
+            faq_data = {
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                'mainEntity': [
+                    {'@type': 'Question', 'name': f['q'],
+                     'acceptedAnswer': {'@type': 'Answer', 'text': f['a']}}
+                    for f in faqs
+                ],
+            }
+            faq_schema = f'<script type="application/ld+json">\n    {script_json(faq_data)}\n    </script>'
 
             chevron = ('<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">'
                        '<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>')
             faq_html_items = ''.join(
                 f'''
             <details class="faq">
-              <summary>{f["q"]}{chevron}</summary>
-              <div class="faq-body"><p>{f["a"]}</p></div>
+              <summary>{escape(f["q"], quote=False)}{chevron}</summary>
+              <div class="faq-body"><p>{escape(f["a"], quote=False)}</p></div>
             </details>'''
                 for f in faqs
             )
@@ -189,23 +198,18 @@ def build_articles():
             faq_schema = ''
             faq_html = ''
 
-        html = template
-        for placeholder, value in {
-            '{{TITLE}}':            title,
-            '{{DESCRIPTION}}':      description,
-            '{{KEYWORDS}}':         keywords,
-            '{{CATEGORY}}':         category,
-            '{{CATEGORY_COLOR}}':   category_color,
-            '{{AUTHOR}}':           author,
-            '{{DATE_ISO}}':         date_iso,
-            '{{DATE_FORMATTED}}':   format_date(date_iso),
-            '{{READ_TIME}}':        read_time,
-            '{{CONTENT}}':          content,
-            '{{SLUG}}':             slug,
-            '{{FAQ_SCHEMA}}':       faq_schema,
-            '{{FAQ_HTML}}':         faq_html,
-        }.items():
-            html = html.replace(placeholder, value)
+        fields = {
+            'TITLE': title, 'DESCRIPTION': description, 'KEYWORDS': keywords,
+            'CATEGORY': category, 'CATEGORY_COLOR': category_color, 'AUTHOR': author,
+            'DATE_ISO': date_iso, 'DATE_FORMATTED': format_date(date_iso),
+            'READ_TIME': read_time, 'SLUG': slug,
+        }
+        values = {key: escape(value) for key, value in fields.items()}
+        for key in ('TITLE', 'DESCRIPTION', 'CATEGORY', 'AUTHOR', 'DATE_ISO'):
+            values['JSON_' + key] = script_json(fields[key])
+        values['JSON_URL'] = script_json(f'https://inspiredtax.co.za/articles/{slug}.html')
+        values.update(CONTENT=content, FAQ_SCHEMA=faq_schema, FAQ_HTML=faq_html)
+        html = re.sub(r'{{([A-Z_]+)}}', lambda m: values[m[1]], template)
 
         out_path = Path('articles') / f'{slug}.html'
         out_path.write_text(html)

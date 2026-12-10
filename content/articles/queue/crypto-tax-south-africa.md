@@ -22,7 +22,7 @@ The legal position is settled and has been for years. Crypto assets are not curr
 South African tax law treats profits differently depending on intention:
 
 - **Revenue gains** — profits from a scheme of profit-making, from trading — are taxed **in full** at your marginal rate, like freelance income.
-- **Capital gains** — from disposing of a long-term investment — enter the CGT machinery: 40% of the net gain is included in taxable income (after the R40,000 annual exclusion), so the effective rate tops out around 18% for individuals.
+- **Capital gains** — from disposing of a long-term investment — enter the CGT machinery: 40% of the net gain is included in taxable income (after the R50,000 annual exclusion for 2026/27; it was R40,000 until 28 February 2026), so the effective rate tops out around 18% for individuals.
 
 Where you land depends on intention backed by conduct: frequency of trading, holding periods, how the acquisition was funded, what you said and did. The active trader flipping positions weekly is earning revenue profits at full rates. The holder who bought in 2021 and sold once this year looks capital. Mixed patterns are assessed transaction by transaction, and the burden of proving capital treatment sits with the taxpayer — SARS's opening stance toward frequent traders is revenue.
 

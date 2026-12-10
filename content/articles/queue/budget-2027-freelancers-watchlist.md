@@ -33,7 +33,7 @@ Rarely touched, high impact when they are: the **paragraph 20 threshold** (curre
 
 ## 4. VAT: The Rate and the Registration Threshold
 
-Any VAT rate move dominates headlines and repricing conversations — vendors must handle transition rules on contracts spanning the change date. Quieter but as relevant to readers of this site: the **R1 million registration threshold**, unmoved for many years. Inflation drags more freelancers over an unadjusted threshold every year; an increase would be genuine relief for mid-sized practices hovering at the line. Registered or hovering, check both lines in the annexure.
+Any VAT rate move dominates headlines and repricing conversations — vendors must handle transition rules on contracts spanning the change date. Quieter but as relevant to readers of this site: the **compulsory registration threshold**, which the 2026 Budget raised from R1 million to R2.3 million from 1 April 2026 (voluntary: R50,000 to R120,000). Watch whether the amending legislation is finalised and whether the new line is indexed in future; practices that crossed the old R1 million line may now be weighing whether to stay registered. Registered or hovering, check both lines in the annexure.
 
 ## 5. The Assessed-Loss and Small-Business Rules
 

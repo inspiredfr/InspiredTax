@@ -641,7 +641,7 @@ function medCalc() {
   if (ageFlag) {
     /* 65+ or disability: 33.3% x [max(0, contributions - 3 x s6A) + OOP], no threshold */
     const excessContrib = Math.max(0, totalContributions - 3 * s6a);
-    s6b = (excessContrib + oop) / 3;
+    s6b = (excessContrib + oop) * 0.333;  /* s6B(3)(a): "33,3 per cent" */
   } else {
     /* Under 65: 25% x max(0, [max(0, contributions - 4 x s6A) + OOP] - 7.5% x TI) */
     const excessContrib = Math.max(0, totalContributions - 4 * s6a);
@@ -763,7 +763,7 @@ function medCalc() {
     + 'Additional relief when qualifying medical expenses exceed the s6A threshold.<br>'
     + '<strong>' + ageLabel + ' formula used:</strong><br>'
     + (ageFlag
-      ? '33&#8531;% &times; [Max(0, contributions &minus; 3 &times; s6A credit) + OOP] — no 7.5% income threshold'
+      ? '33.3% &times; [Max(0, contributions &minus; 3 &times; s6A credit) + OOP] — no 7.5% income threshold'
       : '25% &times; Max(0, [Max(0, contributions &minus; 4 &times; s6A credit) + OOP] &minus; 7.5% &times; taxable income)')
     + '<br><br>'
     + '<strong>Qualifying contributions:</strong> amounts paid to a registered medical scheme by you and/or your employer.<br>'
