@@ -447,8 +447,7 @@
   </section>
 
   <!-- =========================== CALCULATOR MODAL ======================== -->
-  <div id="calc-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="calc-modal-title">
-    <div class="modal-backdrop"></div>
+  <dialog id="calc-modal" class="modal" aria-labelledby="calc-modal-title">
     <div class="modal-shell">
       <div class="modal-panel">
         <div class="modal-bar">
@@ -458,15 +457,15 @@
               <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
               <span id="calc-theme-label">Light mode</span>
             </button>
-            <button id="calc-close" class="mbtn" onclick="closeCalcModal()" title="Close" aria-label="Close calculator">
+            <button id="calc-close" class="mbtn" onclick="closeCalcModal()" title="Close" aria-label="Close calculator" autofocus>
               <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
           </div>
         </div>
-        <iframe id="calc-frame" src="" title="Tax Calculator"></iframe>
+        <iframe id="calc-frame" title="Tax Calculator"></iframe>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <!-- ============================ CALCULATORS ============================ -->
   <section id="calculators" class="calcs band-edge" aria-labelledby="calc-title">
@@ -596,9 +595,9 @@
   <section class="band" style="padding-top:0" aria-label="At a glance">
     <div class="wrap">
       <div class="stats" data-reveal data-count-group>
-        <div class="stat"><i style="--sc:#1ADDE3"></i><b class="num" data-count="9" data-dur="1200">0</b><span>deduction areas, on this year's SARS tables</span></div>
-        <div class="stat"><i style="--sc:#9B7BFF"></i><b class="num" data-count="430" data-prefix="R" data-suffix="k" data-dur="1300">R0k</b><span>s11F annual cap, with the excess carried forward</span></div>
-        <div class="stat"><i style="--sc:#F2A32B"></i><b class="num" data-count="20" data-suffix="%" data-dur="1200">0%</b><span>paragraph 20 penalty you should never pay</span></div>
+        <div class="stat"><i style="--sc:#1ADDE3"></i><b class="num" data-count="9" data-dur="1200">9</b><span>deduction areas, on this year's SARS tables</span></div>
+        <div class="stat"><i style="--sc:#9B7BFF"></i><b class="num" data-count="430" data-prefix="R" data-suffix="k" data-dur="1300">R430k</b><span>s11F annual cap, with the excess carried forward</span></div>
+        <div class="stat"><i style="--sc:#F2A32B"></i><b class="num" data-count="20" data-suffix="%" data-dur="1200">20%</b><span>underestimation penalty rate on the shortfall in tax under paragraph 20</span></div>
         <div class="stat"><i style="--sc:#5DF2B8"></i><b class="num" data-count="0" data-dur="900">0</b><span>bytes of your income data on our servers</span></div>
       </div>
     </div>
