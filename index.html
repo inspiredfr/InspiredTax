@@ -109,7 +109,7 @@
       { "@type": "Question", "name": "When are the IRP6 provisional tax deadlines?", "acceptedAnswer": { "@type": "Answer", "text": "Period 1 is due by 31 August, halfway through the tax year. Period 2 is due by the last day of February. When a due date falls on a weekend, pay by the last business day before it (for example Friday 26 February 2027)." } },
       { "@type": "Question", "name": "Does InspiredTax work offline?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, every calculation runs on the phone and needs no connection. Starting the free trial and buying a plan need one. There is no InspiredTax account and no server holding your tax data." } },
       { "@type": "Question", "name": "What is the paragraph 20 underestimation penalty?", "acceptedAnswer": { "@type": "Answer", "text": "Paragraph 20 of the Fourth Schedule imposes a penalty when your estimate is too low relative to your actual tax profile." } },
-      { "@type": "Question", "name": "How much of my retirement contributions can I deduct?", "acceptedAnswer": { "@type": "Answer", "text": "Section 11F allows a deduction of up to 27.5% of the lower of taxable income and a cap, subject to the annual limit." } }
+      { "@type": "Question", "name": "How much of my retirement contributions can I deduct?", "acceptedAnswer": { "@type": "Answer", "text": "For 2026/27 the section 11F limit is the lowest of R430,000, 27.5% of the greater of qualifying remuneration or taxable income, and qualifying taxable income excluding taxable capital gains. Excess contributions can carry forward." } }
     ]
   }
   </script>
@@ -201,9 +201,9 @@
 
         <div class="phone real" role="img" aria-label="InspiredTax screens with sample figures: the Dashboard showing tax payable and the balance owed to SARS, the deductions page, and provisional tax with the next payment date.">
               <div class="phone-screen real">
-                <div class="scr on" data-bloom="rgba(26,221,227,.22)"><video muted playsinline preload="auto" poster="assets/app/phone-dashboard.jpg" width="576" height="1280"><source src="assets/app/phone-dashboard.webm" type="video/webm"></video></div>
-                <div class="scr" data-bloom="rgba(155,123,255,.24)"><video muted playsinline preload="auto" poster="assets/app/phone-deductions.jpg" width="576" height="1280"><source src="assets/app/phone-deductions.webm" type="video/webm"></video></div>
-                <div class="scr" data-bloom="rgba(242,100,170,.22)"><video muted playsinline preload="auto" poster="assets/app/phone-provisional.jpg" width="576" height="1280"><source src="assets/app/phone-provisional.webm" type="video/webm"></video></div>
+                <div class="scr on" data-bloom="rgba(26,221,227,.22)"><video muted playsinline preload="none" poster="assets/app/phone-dashboard.jpg" width="576" height="1280"><source src="assets/app/phone-dashboard.webm" type="video/webm"></video></div>
+                <div class="scr" data-bloom="rgba(155,123,255,.24)"><video muted playsinline preload="none" poster="assets/app/phone-deductions.jpg" width="576" height="1280"><source src="assets/app/phone-deductions.webm" type="video/webm"></video></div>
+                <div class="scr" data-bloom="rgba(242,100,170,.22)"><video muted playsinline preload="none" poster="assets/app/phone-provisional.jpg" width="576" height="1280"><source src="assets/app/phone-provisional.webm" type="video/webm"></video></div>
               </div>
             </div>
       </div>
@@ -231,7 +231,7 @@
       <div class="sec-head" data-reveal>
         <span class="kicker">The compliance year</span>
         <h2 id="clock-title" class="split">Two deadlines decide your entire tax year.</h2>
-        <p>Most provisional taxpayers only think about SARS twice — and both times it is already too late to change the number. InspiredTax runs the year in the background.</p>
+        <p>Update your income and deductions through the year to see how they affect your next provisional tax estimate.</p>
       </div>
 
       <div class="timeline-wrap" data-reveal="scale">
@@ -320,10 +320,10 @@
             <div class="phone-glow" aria-hidden="true"></div>
             <div class="phone real" role="img" aria-label="Four InspiredTax screens with sample figures: Dashboard, Income, Deductions, and the provisional tax penalty check.">
               <div class="phone-screen real">
-                <div class="scr on" data-bloom="rgba(26,221,227,.22)"><video muted playsinline preload="auto" poster="assets/app/phone-dashboard.jpg" width="576" height="1280"><source src="assets/app/phone-dashboard.webm" type="video/webm"></video></div>
-                <div class="scr" data-bloom="rgba(33,201,122,.22)"><video muted playsinline preload="auto" poster="assets/app/phone-income.jpg" width="576" height="1280"><source src="assets/app/phone-income.webm" type="video/webm"></video></div>
-                <div class="scr" data-bloom="rgba(155,123,255,.24)"><video muted playsinline preload="auto" poster="assets/app/phone-deductions.jpg" width="576" height="1280"><source src="assets/app/phone-deductions.webm" type="video/webm"></video></div>
-                <div class="scr" data-bloom="rgba(242,163,43,.22)"><video muted playsinline preload="auto" poster="assets/app/phone-penalty.jpg" width="576" height="1280"><source src="assets/app/phone-penalty.webm" type="video/webm"></video></div>
+                <div class="scr on" data-bloom="rgba(26,221,227,.22)"><video muted playsinline preload="none" poster="assets/app/phone-dashboard.jpg" width="576" height="1280"><source src="assets/app/phone-dashboard.webm" type="video/webm"></video></div>
+                <div class="scr" data-bloom="rgba(33,201,122,.22)"><video muted playsinline preload="none" poster="assets/app/phone-income.jpg" width="576" height="1280"><source src="assets/app/phone-income.webm" type="video/webm"></video></div>
+                <div class="scr" data-bloom="rgba(155,123,255,.24)"><video muted playsinline preload="none" poster="assets/app/phone-deductions.jpg" width="576" height="1280"><source src="assets/app/phone-deductions.webm" type="video/webm"></video></div>
+                <div class="scr" data-bloom="rgba(242,163,43,.22)"><video muted playsinline preload="none" poster="assets/app/phone-penalty.jpg" width="576" height="1280"><source src="assets/app/phone-penalty.webm" type="video/webm"></video></div>
               </div>
             </div>
           </div>
@@ -707,7 +707,7 @@
               <summary>When are the IRP6 provisional tax deadlines?
                 <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
               </summary>
-              <div class="faq-body"><p>Period 1 is due by 31 August, halfway through the tax year. Period 2 is due by the last day of February. When a due date falls on a weekend, pay by the last business day before it (for example Friday 26 February 2027). An optional third top-up payment can be made within six months after year-end — by 30 September — to stop interest running on a shortfall.</p></div>
+              <div class="faq-body"><p>Period 1 is due by 31 August, halfway through the tax year. Period 2 is due by the last day of February. When a due date falls on a weekend or public holiday, pay by the preceding business day. The 2026/27 Period 2 deadline is Friday 26 February 2027. An optional third top-up can be made by the last business day of September to limit interest on a shortfall. See <a href="articles/provisional-tax-calculator-south-africa.html">how to estimate each IRP6 payment</a>.</p></div>
             </details>
 
             <details class="faq">
@@ -728,7 +728,7 @@
               <summary>How much of my retirement contributions can I deduct?
                 <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
               </summary>
-              <div class="faq-body"><p>Section 11F allows up to 27.5% of the greater of remuneration or taxable income, capped at R430,000 per tax year. Contributions above the cap are not lost — they roll forward. The <a href="calculators/retirement-light.html" onclick="openCalcModal(event,'retirement','Retirement Contribution Deduction (s11F)')">s11F calculator</a> shows your remaining headroom.</p></div>
+              <div class="faq-body"><p>For 2026/27 the section 11F limit is the lowest of R430,000, 27.5% of the greater of qualifying remuneration or taxable income, and qualifying taxable income excluding taxable capital gains. Excess contributions can carry forward. The <a href="calculators/retirement-light.html" onclick="openCalcModal(event,'retirement','Retirement Contribution Deduction (s11F)')">s11F calculator</a> shows your remaining headroom.</p></div>
             </details>
 
             <details class="faq">
