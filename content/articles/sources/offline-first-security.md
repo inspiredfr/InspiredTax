@@ -22,7 +22,7 @@ This isn't a theoretical concern. Significant breaches have occurred at organisa
 
 Offline-first is a design decision, not a marketing label. It means the application is built so that all processing — every calculation, every scenario, every projection — happens on the device in your hand. No data is transmitted to reach a result.
 
-The consequence is structural: there is nothing to intercept in transit, and nothing stored on a server that could be compromised. The two largest attack surfaces in software security — network transmission and remote storage — simply don't exist in an offline-first architecture.
+Calculating on the phone means there is no need to send your tax figures to a server for processing. InspiredTax keeps the working copy on your phone. You can choose whether to use Android backup or export a copy.
 
 For provisional tax planning, this approach fits the actual workflow. You're estimating annual income, modelling deduction scenarios, and projecting your IRP6 payment. None of that requires a server connection. A well-built local application processes this faster than a cloud tool that requires a round-trip, and it does so entirely within your control.
 
@@ -32,7 +32,7 @@ InspiredTax encrypts everything you enter with AES-GCM-256, using a key made fro
 
 AES-GCM-256 provides two guarantees simultaneously. Confidentiality: the contents of your file cannot be read without the correct encryption key. Integrity: if someone tampers with the encrypted file, the tampering is detectable when you next open it. This combination is what makes it suitable for sensitive financial data at rest.
 
-In practice, even if someone gains access to the storage on your device — through theft, malware, or a shared machine — they cannot read your tax calculations without your PIN. A longer PIN makes that much harder. The data is protected, not just hidden.
+At-rest encryption protects your stored tax figures while the app is locked. A longer PIN makes it harder to guess the key. Keep your phone and PIN secure, especially when the app is open.
 
 ## POPIA and Architecture
 
