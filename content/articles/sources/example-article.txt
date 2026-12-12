@@ -5,13 +5,13 @@ DATE: 2026-05-17
 READ_TIME: 6 min read
 AUTHOR: Allan Lombard
 KEYWORDS: provisional tax South Africa, IRP6, first provisional tax payment, how to calculate provisional tax, SARS provisional tax deadline
-FAQ: When is the first provisional tax payment due?|The first provisional tax payment (Period 1) is due at the end of August each year, covering the first six months of the tax year.
-FAQ: What happens if I miss the provisional tax deadline?|SARS imposes a 20% penalty on the tax due if you fail to submit your IRP6 return by the deadline. Interest also accrues on any outstanding amount.
-FAQ: Can I use last year's income as my estimate?|Yes. For Period 1, SARS accepts the prior year's taxable income as a safe estimate without penalty. Adjust upward if your income has grown significantly.
+FAQ: When is the first provisional tax payment due?|For individuals, Period 1 is due on the last business day of August, six months into the tax year.
+FAQ: What happens if I miss the provisional tax deadline?|SARS generally charges a 10% penalty on provisional tax you pay late, and interest can accrue. The underestimation penalty is a separate rule for Period 2.
+FAQ: Can I use last year's income as my estimate?|Start with the basic amount on your IRP6 and consider what you expect to earn this year. Check the rules before using an estimate below the basic amount.
 
 ## What Is the First Provisional Tax Payment?
 
-Your first provisional tax payment (Period 1) is due at the end of August each year. It covers the first six months of the tax year and is based on your estimated taxable income for the full year.
+For individuals, the first provisional tax payment (Period 1) is due on the last business day of August. It covers the first six months of the tax year and is based on your estimated taxable income for the full year.
 
 SARS does not tell you what to pay — you estimate it yourself using IRP6.
 
@@ -20,28 +20,25 @@ SARS does not tell you what to pay — you estimate it yourself using IRP6.
 You must include all taxable income you expect to earn during the year:
 
 - Freelance and consulting fees
+- Salary and other taxable employment income
 - Contract income
 - Rental income
 - Interest income above the exemption threshold
 - Any other income not subject to PAYE
 
-Do not include income already taxed at source by an employer (PAYE), as your employer handles that portion separately.
+Include taxable salary even if an employer withheld PAYE. Account for the PAYE separately when calculating the payment.
 
 ## How to Estimate Your Taxable Income
 
-The safest approach is to use the previous year's taxable income as your base estimate. SARS accepts this without penalty for Period 1.
+Start with the basic amount on your IRP6 and estimate your income for the full tax year. Keep support for your estimate if it is below the basic amount.
 
 If your income has grown significantly, adjust upward. If it has dropped, you may estimate lower but keep documentation to support your estimate.
 
 ## Calculating the Tax
 
-Once you have your estimated taxable income, apply the current SARS tax tables to calculate the gross tax liability. Then subtract:
+Apply the current SARS tax tables to your estimated annual taxable income. Subtract the applicable age rebates and medical tax credits. Take half of that amount, then subtract PAYE withheld in the first six months and allowable foreign tax credits for that period.
 
-- **Primary rebate** (available to all individuals)
-- **Medical tax credits** (if applicable)
-- **Any PAYE already deducted** by an employer
-
-The result is your estimated tax for the year. Divide by two for the Period 1 payment.
+See the [worked IRP6 example](provisional-tax-calculator-south-africa.html) and the [SARS Guide for Provisional Tax](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/GEN-PT-01-G01-Guide-for-Provisional-Tax-External-Guide.pdf).
 
 ## The s11F Deduction
 
@@ -51,8 +48,8 @@ This single deduction can significantly reduce your provisional tax liability.
 
 ## Filing and Paying
 
-Submit your IRP6 on SARS eFiling before the end of August. Pay the calculated amount at the same time. Late filing attracts a 20% penalty on the tax due.
+Submit your IRP6 on SARS eFiling and pay by the last business day of August. If you miss the deadline, read [what to do after a missed IRP6 deadline](missed-irp6-deadline-what-now.html).
 
 ## Final Thoughts
 
-Period 1 is your opportunity to set a realistic baseline for the year. A conservative, well-documented estimate protects you from penalties and gives you a clear picture of your cash flow obligations.
+Period 1 is your opportunity to set a realistic baseline for the year. Keep your calculation and update it before Period 2 as your income or deductions change.
