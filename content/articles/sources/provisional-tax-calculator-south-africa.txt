@@ -1,19 +1,21 @@
 TITLE: Provisional Tax Calculator South Africa 2026/27: How to Calculate What You Owe SARS
-DESCRIPTION: Use South Africa's provisional tax calculator for 2026/27 to estimate your IRP6 payments, apply deductions, and avoid SARS penalties — built for freelancers earning R400k to R1.5m.
+DESCRIPTION: Work through a 2026/27 provisional tax example, see how the two IRP6 payments differ, and check the next SARS deadline.
 CATEGORY: Compliance
 DATE: 2026-06-01
 READ_TIME: 11 min read
 AUTHOR: Allan Lombard
 KEYWORDS: provisional tax calculator South Africa, provisional tax calculator 2026, calculate provisional tax South Africa, IRP6 calculator, SARS provisional tax calculator, provisional tax South Africa 2026/27, how much provisional tax do I pay
-FAQ: How do I calculate provisional tax in South Africa?|Calculate your estimated taxable income for the full year. Apply the current SARS tax tables to determine gross tax. Subtract your primary rebate, medical tax credits, and any PAYE already paid. Divide the result by two for your Period 1 or Period 2 payment.
+FAQ: How do I calculate provisional tax in South Africa?|Estimate your annual tax after rebates and medical tax credits. For Period 1, start with half that amount and subtract first-period PAYE and allowable foreign tax credits. For Period 2, start with the revised full-year tax and subtract full-year PAYE, allowable foreign tax credits and the first provisional payment actually made.
 FAQ: Who needs to pay provisional tax in South Africa?|You must pay provisional tax if you earn income not subject to PAYE — including freelance income, consulting fees, rental income, or interest above the exemption threshold. Even part-time contractors earning alongside a salary may qualify.
-FAQ: What is the provisional tax deadline in South Africa?|The first provisional tax payment (Period 1) is due at the end of August each year. The second payment (Period 2) is due at the end of February. An optional third payment can be made by 30 September after year-end.
+FAQ: What is the provisional tax deadline in South Africa?|For individuals, Period 1 is due on the last business day of August and Period 2 on the last business day of February. For 2026/27, Period 2 is due Friday 26 February 2027. The optional third payment is due by the last business day of September after year-end.
 FAQ: What happens if I underestimate my provisional tax in South Africa?|It depends on your February (second-period) estimate. If actual taxable income is R1.8 million or less, the estimate must be at least the lesser of 90% of actual taxable income and the basic amount; above R1.8 million it must be at least 80% of actual taxable income. Fall short and SARS levies a penalty of 20% of the shortfall in tax.
 FAQ: Can I use last year's income to calculate provisional tax?|Yes. SARS accepts the prior year's taxable income as a safe estimate for Period 1 without imposing an underestimation penalty. For Period 2, your estimate must be more accurate and reflect your actual year-to-date income.
 
 ## What Is Provisional Tax in South Africa?
 
 Provisional tax is not a separate tax — it's a payment method. SARS uses it to collect income tax in advance from taxpayers who earn income not automatically taxed through the PAYE system.
+
+Use the worked example below to estimate your payments by hand. For an estimate using your own figures, see [InspiredTax for Android](../get/).
 
 Employees have PAYE deducted by their employers every month. Freelancers, consultants, contractors, and anyone earning rental income or substantial investment returns do not have this automatic deduction. Provisional tax is how SARS ensures these taxpayers contribute throughout the year rather than in a single lump sum at filing time.
 
@@ -35,6 +37,7 @@ Calculating provisional tax in South Africa follows a structured process. Unders
 Add all anticipated income sources:
 
 - Freelance and consulting revenue
+- Salary and other taxable employment income
 - Contract income
 - Rental income received
 - Interest income (above the exemption)
@@ -76,13 +79,15 @@ From your gross tax, deduct:
 - **Secondary rebate**: an extra R9,765 (taxpayers aged 65 and above)
 - **Tertiary rebate**: an extra R3,249 (taxpayers aged 75 and above)
 - **Medical aid tax credits**: R376/month per main member and first dependant, R254/month per additional dependant
-- **PAYE already paid** (if you also receive a salary with PAYE deduction)
 
 The result is your **estimated annual tax liability**.
 
 **Step 5: Calculate your provisional tax payment**
 
-Divide your estimated annual tax liability by two. This is your **Period 1 or Period 2 provisional tax payment**.
+- **Period 1:** Start with half the estimated annual tax after rebates and medical tax credits. Subtract PAYE withheld in the first six months and any allowable foreign tax credits for that period.
+- **Period 2:** Update your annual estimate. Start with the full year's estimated tax after rebates and applicable credits. Subtract the year's PAYE, allowable foreign tax credits and the first provisional tax payment you actually made.
+
+See sections 9.1(a) and (b) of the [SARS Guide for Provisional Tax](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/GEN-PT-01-G01-Guide-for-Provisional-Tax-External-Guide.pdf).
 
 ## A Worked Example: Provisional Tax Calculator for a South African Contractor
 
@@ -94,7 +99,7 @@ Divide your estimated annual tax liability by two. This is your **Period 1 or Pe
 - Income for tax purposes: R850,000
 
 **Deductions:**
-- s11F retirement annuity (27.5% of R850,000 = R233,750, within R430,000 cap): -R180,000 (actual contribution)
+- s11F retirement annuity (27.5% of R814,000 before the RA deduction = R223,850, within the R430,000 cap): -R180,000 (actual contribution)
 - Home office (10% of R60,000 annual costs): -R6,000
 - Professional subscriptions and software: -R18,000
 - Business travel: -R12,000
@@ -113,6 +118,8 @@ Divide your estimated annual tax liability by two. This is your **Period 1 or Pe
 **Annual tax liability: R140,635**
 
 **Period 1 provisional tax payment: R70,318**
+
+**Period 2 provisional tax payment: R70,317** if the annual estimate remains R140,635, there is no PAYE or foreign tax credit, and you paid R70,318 in Period 1.
 
 Without the retirement annuity contribution, this taxpayer's liability would have been approximately R209,000 per year — a difference of about R68,000. That's the power of applying the s11F deduction before calculating provisional tax.
 
@@ -133,7 +140,7 @@ If your actual taxable income for the year (as finally assessed) is **R1.8 milli
 - For Period 1 (August): SARS accepts the prior year's assessed income without penalty
 - For Period 2 (February), actual taxable income R1.8m or less: estimate at least the lesser of 90% of actual taxable income and the basic amount
 - For Period 2 (February), actual taxable income above R1.8m: estimate at least 80% of actual taxable income
-- The optional third payment (by 30 September) settles remaining liability at lower cost than the penalty
+- The optional third payment, by the last business day of September, can limit interest on a remaining shortfall. The paragraph 20 test still applies to Period 2.
 
 ## Why You Need a Provisional Tax Calculator Built for South Africa
 
@@ -145,7 +152,7 @@ Generic calculators don't account for South Africa's specific tax mechanics:
 - The impact of prior-year PAYE on provisional obligations
 - Multi-source income that crosses provisional tax thresholds
 
-InspiredTax is purpose-built to handle all of these. It calculates your provisional tax liability accurately, models different deduction scenarios, and shows you exactly what to pay — completely offline, with no financial data leaving your device.
+InspiredTax uses your figures to estimate provisional tax and model deduction scenarios. Calculations work offline, and InspiredTax never receives your tax figures.
 
 ## When to Use the Provisional Tax Calculator
 
@@ -168,12 +175,13 @@ The most effective use of a provisional tax calculator is continuous — not jus
 
 ## Summary: Provisional Tax Calculation Checklist for 2026/27
 
-- Estimate total income from all non-PAYE sources
+- Estimate income from all taxable sources, including salary
 - Calculate and apply all allowable deductions (especially s11F)
 - Apply 2026/27 tax tables to estimated taxable income
-- Subtract primary rebate, medical credits, and any PAYE
-- Divide annual liability by two for each provisional payment
+- Deduct the applicable rebates and medical credits to find estimated annual tax
+- For Period 1, halve that amount and subtract first-period PAYE and allowable foreign tax credits
+- For Period 2, use revised full-year tax and subtract annual PAYE, allowable foreign tax credits and the first provisional payment actually made
 - Ensure the Period 2 estimate meets the paragraph 20 test (R1.8m or less: lesser of 90% of actual and the basic amount; above R1.8m: 80% of actual)
 - Consider an optional third payment to settle any shortfall
 
-InspiredTax automates every step of this process, giving South African freelancers and contractors a clear, accurate provisional tax calculation throughout the year.
+To estimate payments from your own figures throughout the year, [get InspiredTax for Android](../get/).

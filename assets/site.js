@@ -79,17 +79,25 @@
   var burger = $('#nav-burger');
   var panel = $('#nav-panel');
   if (burger && panel) {
-    burger.addEventListener('click', function () {
-      var open = panel.classList.toggle('open');
+    function setMenuOpen(open) {
+      panel.classList.toggle('open', open);
       burger.setAttribute('aria-expanded', String(open));
       document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    burger.addEventListener('click', function () {
+      setMenuOpen(!panel.classList.contains('open'));
     });
     panel.addEventListener('click', function (e) {
-      if (e.target.closest('a')) {
-        panel.classList.remove('open');
-        burger.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-      }
+      if (e.target.closest('a')) setMenuOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !panel.classList.contains('open')) return;
+      setMenuOpen(false);
+      burger.focus();
+    });
+    window.matchMedia('(min-width: 1020px)').addEventListener('change', function (e) {
+      if (e.matches && panel.classList.contains('open')) setMenuOpen(false);
     });
   }
 
@@ -115,6 +123,7 @@
   /* -------------------------------------------------------------- reveals */
   var revealEls = $$('[data-reveal]');
   if ('IntersectionObserver' in window && !reduced) {
+    document.documentElement.classList.add('reveal-ready');
     var rio = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
@@ -639,24 +648,20 @@
   var lastFocus = null, currentCalc = '', dark = false;
 
   window.openCalcModal = function (ev, key, title) {
+    if (!modal || !frame || typeof modal.showModal !== 'function' || modal.open) return;
+    if (ev && (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey)) return;
     if (ev) ev.preventDefault();
-    if (!modal || !frame) return;
-    lastFocus = document.activeElement;
+    lastFocus = ev ? ev.currentTarget : document.activeElement;
     currentCalc = key; dark = true;
     var t = $('#calc-modal-title');
     if (t) t.textContent = title;
     frame.src = 'calculators/' + key + '-dark.html';
     setThemeLabel();
-    modal.classList.add('open');
+    modal.showModal();
     document.body.style.overflow = 'hidden';
-    var c = $('#calc-close'); if (c) c.focus();
   };
   window.closeCalcModal = function () {
-    if (!modal) return;
-    modal.classList.remove('open');
-    frame.src = '';
-    document.body.style.overflow = '';
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    if (modal && modal.open) modal.close();
   };
   window.toggleCalcTheme = function () {
     dark = !dark;
@@ -669,18 +674,21 @@
     if (modal) modal.classList.toggle('calc-light', !dark);
   }
   if (modal) {
-    var bd = $('.modal-backdrop', modal);
-    if (bd) bd.addEventListener('click', window.closeCalcModal);
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && modal.classList.contains('open')) window.closeCalcModal();
-      if (e.key === 'Tab' && modal.classList.contains('open')) {
-        /* keep focus inside the sheet */
-        var f = $$('button, iframe, [href], input', modal).filter(function (n) { return n.offsetParent !== null; });
-        if (!f.length) return;
-        var first = f[0], last = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
+    $('.modal-shell', modal).addEventListener('click', function (e) {
+      if (e.target === e.currentTarget) window.closeCalcModal();
+    });
+    modal.addEventListener('close', function () {
+      frame.src = 'about:blank';
+      document.body.style.overflow = '';
+      if (lastFocus) lastFocus.focus();
+    });
+    frame.addEventListener('load', function () {
+      if (!modal.open || !frame.contentDocument) return;
+      frame.contentDocument.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape' || e.defaultPrevented) return;
+        e.preventDefault();
+        window.closeCalcModal();
+      });
     });
   }
 

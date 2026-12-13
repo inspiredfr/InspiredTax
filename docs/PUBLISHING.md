@@ -128,7 +128,7 @@ Similar to articles, calculators are stored in `articles-data.json` under the `"
 - `coming-soon` - Shows "Coming Soon" badge
 - `available` - Shows "Available" badge (for future use)
 
-Calculators currently display on the homepage with a status indicator. To make them interactive, create calculator-specific HTML files or link to an interactive web application.
+The homepage opens the interactive calculators in `calculators/`. Maintain the light and dark versions there. The older `content/calculators/` pages retain their URLs and forward visitors to those maintained versions.
 
 ## Article File Structure
 

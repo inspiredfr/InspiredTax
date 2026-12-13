@@ -6,8 +6,8 @@ READ_TIME: 6 min read
 AUTHOR: Allan Lombard
 KEYWORDS: offline tax app South Africa, POPIA tax data, AES-GCM-256 encryption tax data, private provisional tax calculator, secure tax planning app South Africa
 HERO_TEXT: Data Privacy
-FAQ: Does InspiredTax send my tax data anywhere?|No. Every calculation runs on your phone and your tax figures are stored there, encrypted. We run no server. The app goes online for two things only: Google Play purchases, and a one-time Google sign-in that saves your trial start date in a hidden app folder in your own Google Drive.
-FAQ: What does offline-first mean for a tax calculation app?|Offline-first means every calculation happens on your device — your income figures, deduction amounts, and tax projections never leave your phone. You get accurate results without any of the privacy exposure that comes with cloud-based tools.
+FAQ: Does InspiredTax send my tax data anywhere?|InspiredTax never receives your tax figures. The app stores them encrypted on your phone. If Android backup is enabled, Android may copy an encrypted snapshot to your Google account. You can also export an encrypted backup yourself.
+FAQ: What does offline-first mean for a tax calculation app?|Calculations run on your phone even without a connection. Starting the trial and buying or restoring a plan need a connection.
 FAQ: What is AES-GCM-256 encryption and does InspiredTax use it?|AES-GCM-256 is a widely used, well-studied encryption standard. It provides both confidentiality (data cannot be read without the key) and integrity (any tampering is detectable). InspiredTax uses it for everything you enter, with a key made from your PIN.
 
 ## The Risk Nobody Mentions About Cloud Tax Tools
@@ -22,7 +22,7 @@ This isn't a theoretical concern. Significant breaches have occurred at organisa
 
 Offline-first is a design decision, not a marketing label. It means the application is built so that all processing — every calculation, every scenario, every projection — happens on the device in your hand. No data is transmitted to reach a result.
 
-The consequence is structural: there is nothing to intercept in transit, and nothing stored on a server that could be compromised. The two largest attack surfaces in software security — network transmission and remote storage — simply don't exist in an offline-first architecture.
+Calculating on the phone means there is no need to send your tax figures to a server for processing. InspiredTax keeps the working copy on your phone. You can choose whether to use Android backup or export a copy.
 
 For provisional tax planning, this approach fits the actual workflow. You're estimating annual income, modelling deduction scenarios, and projecting your IRP6 payment. None of that requires a server connection. A well-built local application processes this faster than a cloud tool that requires a round-trip, and it does so entirely within your control.
 
@@ -32,13 +32,13 @@ InspiredTax encrypts everything you enter with AES-GCM-256, using a key made fro
 
 AES-GCM-256 provides two guarantees simultaneously. Confidentiality: the contents of your file cannot be read without the correct encryption key. Integrity: if someone tampers with the encrypted file, the tampering is detectable when you next open it. This combination is what makes it suitable for sensitive financial data at rest.
 
-In practice, even if someone gains access to the storage on your device — through theft, malware, or a shared machine — they cannot read your tax calculations without your PIN. A longer PIN makes that much harder. The data is protected, not just hidden.
+At-rest encryption protects your stored tax figures while the app is locked. A longer PIN makes it harder to guess the key. Keep your phone and PIN secure, especially when the app is open.
 
 ## POPIA and Architecture
 
 South Africa's Protection of Personal Information Act places obligations on any organisation that collects, processes, or stores personal information. Financial data falls clearly within scope. For cloud-based tax tools serving South African users, this means data retention policies, breach notification procedures, and a designated responsible party.
 
-InspiredTax's architecture changes what is at stake. When your tax figures never leave your device, there is nothing of yours on our infrastructure to breach — because we run none. The app's only network use is Google Play billing and a trial start date in your own Google Drive; the privacy policy sets out exactly what each one sees.
+InspiredTax stores your tax figures on your phone and never receives them. The app connects to Google Play to buy or restore plans and uses Google sign-in to save the trial start date in a hidden folder in your own Google Drive. If Android backup is enabled, Android may also copy an encrypted snapshot to your Google account. The [privacy policy](../privacy.html) explains these flows.
 
 ## An Honest Note on Limitations
 
