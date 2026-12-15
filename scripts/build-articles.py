@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Build articles from the articles/ folder.
+Build articles from content/articles/sources/.
 Supports .txt and .md files with simple KEY: Value headers.
 Auto-updates articles-data.json and generates HTML pages.
 """
@@ -19,9 +19,9 @@ def script_json(value):
 
 def format_date(date_str):
     try:
-        return datetime.fromisoformat(date_str).strftime("%B %d, %Y")
+        return datetime.fromisoformat(date_str).strftime("%d %B %Y").lstrip("0")
     except (ValueError, TypeError):
-        return datetime.now().strftime("%B %d, %Y")
+        return datetime.now().strftime("%d %B %Y").lstrip("0")
 
 
 def parse_file(filepath):
@@ -50,62 +50,144 @@ def parse_file(filepath):
     return meta, '\n'.join(content_lines).strip(), faqs
 
 
+def article_art(slug, category):
+    """Keep a story's cover stable when a scheduled article is inserted."""
+    by_topic = {
+        'medical': 'medical.webp',
+        'retirement': 'retirement.webp',
+        'ra-top-up': 'retirement.webp',
+        'home-office': 'home-office.webp',
+        'equipment': 'home-office.webp',
+        'vehicle': 'coast-road.webp',
+        'salaried': 'johannesburg.webp',
+        'deadline': 'coast-road.webp',
+        'filing-season': 'johannesburg.webp',
+        'estimating': 'home-office.webp',
+        'record-keeping': 'ledger.webp',
+        'provisional-tax-calculator': 'ledger.webp',
+        'paragraph-20': 'ledger.webp',
+        'provisional-payment': 'table-bay-small.webp',
+        'freelancers-provisional-tax': 'table-bay-small.webp',
+    }
+    for topic, image in by_topic.items():
+        if topic in slug:
+            return image
+    return {
+        'Business': 'johannesburg.webp',
+        'Compliance': 'table-bay-small.webp',
+        'Deductions': 'home-office.webp',
+        'Tax Planning': 'ledger.webp',
+        'Technology': 'lighthouse.jpg',
+    }.get(category, 'coast-road.webp')
+
+
+def build_card(article, related=False):
+    """Shared markup for the library and related reading."""
+    slug = article['slug']
+    category = article.get('category', 'Tax insights')
+    image = article_art(slug, category)
+    tag = 'h3' if related else 'h2'
+    desc = '' if related else f'<p>{escape(article.get("description", ""))}</p>'
+    return f'''        <a class="card article-card" href="{escape(slug)}.html" data-topic="{escape(category)}">
+          <div class="cover"><img loading="lazy" src="../assets/art/{image}" width="860" height="430" alt=""></div>
+          <div class="card-body">
+            <span class="category">{escape(category)}</span>
+            <{tag}>{escape(article['title'])}</{tag}>
+            {desc}
+            <span class="card-meta">{escape(article.get('readTime', ''))}
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
+          </div>
+        </a>'''.replace('\n            \n', '\n')
+
+
+def related_cards(articles, slug):
+    # Curated evergreen topics. Never link an article back to itself.
+    picks = ('freelancers-provisional-tax', 'paragraph-20-threshold',
+             'offline-first-security', 'how-to-reduce-tax-south-africa')
+    by_slug = {a['slug']: a for a in articles}
+    cards = [build_card(by_slug[key], related=True) for key in picks if key != slug and key in by_slug]
+    return '\n'.join(cards[:3])
+
+
 def to_html(text):
-    """Convert simple text/markdown to HTML paragraphs and headings."""
-    lines = text.split('\n')
-    out = []
-    in_ul = False
-    in_ol = False
-
-    def close_lists():
-        nonlocal in_ul, in_ol
-        if in_ul:
-            out.append('</ul>')
-            in_ul = False
-        if in_ol:
-            out.append('</ol>')
-            in_ol = False
-
+    """Render the Markdown subset used by the article sources."""
     def inline(s):
+        # Keep the existing inline HTML used for official references.
         s = re.sub(r'\*\*(.*?)\*\*', r'<strong>\1</strong>', s)
         s = re.sub(r'\*(.*?)\*', r'<em>\1</em>', s)
-        return s
+        return re.sub(r'\[([^\]]+)\]\((https://[^\s)]+|[\w./#-]+)\)',
+                      lambda m: f'<a href="{escape(m[2])}">{m[1]}</a>', s)
 
-    for line in lines:
-        if line.startswith('> '):
-            close_lists()
+    def cells(row):
+        return [inline(value.strip()) for value in row.strip('|').split('|')]
+
+    lines = text.splitlines()
+    out = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        i += 1
+        if not line.strip():
+            continue
+        if line.strip() == '```':
+            formula = []
+            while i < len(lines) and lines[i].strip() != '```':
+                formula.append(escape(lines[i]))
+                i += 1
+            out.append('<pre><code>' + '\n'.join(formula) + '</code></pre>')
+            i += 1
+        elif line.startswith('|') and i < len(lines) and re.fullmatch(r'\|[\s:|\-]+\|', lines[i]):
+            i += 1  # skip the Markdown separator
+            out.append('<table><thead><tr>')
+            out.extend(f'<th scope="col">{v}</th>' for v in cells(line))
+            out.append('</tr></thead><tbody>')
+            while i < len(lines) and lines[i].startswith('|'):
+                out.append('<tr>' + ''.join(f'<td>{v}</td>' for v in cells(lines[i])) + '</tr>')
+                i += 1
+            out.append('</tbody></table>')
+        elif line.startswith('> '):
             out.append(f'<blockquote>{inline(line[2:])}</blockquote>')
         elif line.startswith('### '):
-            close_lists()
             out.append(f'<h3>{inline(line[4:])}</h3>')
         elif line.startswith('## '):
-            close_lists()
             out.append(f'<h2>{inline(line[3:])}</h2>')
-        elif re.match(r'^[-*] ', line):
-            if in_ol:
-                out.append('</ol>')
-                in_ol = False
-            if not in_ul:
-                out.append('<ul>')
-                in_ul = True
-            out.append(f'<li>{inline(line[2:])}</li>')
-        elif re.match(r'^\d+\. ', line):
-            if in_ul:
-                out.append('</ul>')
-                in_ul = False
-            if not in_ol:
-                out.append('<ol>')
-                in_ol = True
-            item = re.sub(r'^\d+\. ', '', line)
-            out.append(f'<li>{inline(item)}</li>')
-        elif line.strip() == '':
-            close_lists()
+        elif re.match(r'^(?:[-*]|\d+\.) ', line):
+            ordered = line[0].isdigit()
+            tag = 'ol' if ordered else 'ul'
+            pattern = re.compile(r'^\d+\. (.*)' if ordered else r'^[-*] (.*)')
+            start = int(line.split('.')[0]) if ordered else 1
+            out.append(f'<ol start="{start}">' if start != 1 else f'<{tag}>')
+            i -= 1
+            while i < len(lines) and (item := pattern.match(lines[i])):
+                out.append('<li>' + inline(item[1]))
+                i += 1
+                nested = []
+                while i < len(lines) and re.match(r'^ +[-*] ', lines[i]):
+                    nested.append(lines[i].lstrip())
+                    i += 1
+                if nested:
+                    out.append(to_html('\n'.join(nested)))
+                out[-1] += '</li>'
+            out.append(f'</{tag}>')
         else:
-            close_lists()
             out.append(f'<p>{inline(line)}</p>')
-
-    close_lists()
     return '\n'.join(out)
+
+
+def contents_nav(content):
+    """Give each article section an anchor and generate a matching contents list."""
+    links = []
+
+    def section(match):
+        title = match[1]
+        anchor = f'section-{len(links) + 1}'
+        label = re.sub(r'<[^>]+>', '', title)
+        links.append(f'<a href="#{anchor}">{label}</a>')
+        return f'<h2 id="{anchor}">{title}</h2>'
+
+    content = re.sub(r'<h2>(.*?)</h2>', section, content)
+    return content, '\n            '.join(links)
 
 
 def build_articles():
@@ -164,7 +246,7 @@ def build_articles():
         entry = next((a for a in data['articles'] if a['id'] == slug), {})
         category_color = entry.get('categoryColor', cat_color)
 
-        content = to_html(raw_content)
+        content, contents = contents_nav(to_html(raw_content))
 
         # Build FAQ schema (JSON-LD) and HTML block if FAQs exist
         if faqs:
@@ -179,12 +261,10 @@ def build_articles():
             }
             faq_schema = f'<script type="application/ld+json">\n    {script_json(faq_data)}\n    </script>'
 
-            chevron = ('<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">'
-                       '<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>')
             faq_html_items = ''.join(
                 f'''
             <details class="faq">
-              <summary>{escape(f["q"], quote=False)}{chevron}</summary>
+              <summary>{escape(f["q"], quote=False)}</summary>
               <div class="faq-body"><p>{escape(f["a"], quote=False)}</p></div>
             </details>'''
                 for f in faqs
@@ -208,7 +288,9 @@ def build_articles():
         for key in ('TITLE', 'DESCRIPTION', 'CATEGORY', 'AUTHOR', 'DATE_ISO'):
             values['JSON_' + key] = script_json(fields[key])
         values['JSON_URL'] = script_json(f'https://inspiredtax.co.za/articles/{slug}.html')
-        values.update(CONTENT=content, FAQ_SCHEMA=faq_schema, FAQ_HTML=faq_html)
+        values.update(CONTENT=content, FAQ_SCHEMA=faq_schema, FAQ_HTML=faq_html,
+                      CONTENTS=contents, ART=article_art(slug, category),
+                      RELATED_CARDS=related_cards(data['articles'], slug))
         html = re.sub(r'{{([A-Z_]+)}}', lambda m: values[m[1]], template)
 
         out_path = Path('articles') / f'{slug}.html'
