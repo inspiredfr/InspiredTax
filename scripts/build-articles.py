@@ -99,12 +99,19 @@ def build_card(article, related=False):
     category = article.get('category', 'Tax insights')
     image = article_art(slug, category)
     tag = 'h3' if related else 'h2'
-    desc = '' if related else f'\n            <p>{escape(article.get("description", ""))}</p>'
-    return f'''        <a class="card article-card" href="{escape(slug)}.html" data-topic="{escape(category)}">
+    title = article.get('cardTitle') or article['title']
+    summary = article.get('summary') or article.get('description', '')
+    desc = '' if related else f'\n            <p>{escape(summary)}</p>'
+    # Retain full-title and description matches when a card uses a short headline.
+    search = ''
+    if not related and ('cardTitle' in article or 'summary' in article):
+        original = article['title'] + ' ' + article.get('description', '')
+        search = f' data-search="{escape(original)}"'
+    return f'''        <a class="card article-card" href="{escape(slug)}.html" data-topic="{escape(category)}"{search}>
           <div class="cover"><img loading="lazy" src="../assets/art/{image}" width="860" height="430" alt=""></div>
           <div class="card-body">
             <span class="category">{escape(category)}</span>
-            <{tag}>{escape(article['title'])}</{tag}>{desc}
+            <{tag}>{escape(title)}</{tag}>{desc}
             <span class="card-meta">{escape(article.get('readTime', ''))}
               <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
             </span>
@@ -268,6 +275,8 @@ def build_articles():
                 'readTime':      read_time,
                 'heroColor':     'navy-light',
                 'heroText':      hero_text,
+                **({'cardTitle': meta['CARD_TITLE']} if meta.get('CARD_TITLE') else {}),
+                **({'summary': meta['SUMMARY']} if meta.get('SUMMARY') else {}),
             })
             existing_ids.add(slug)
             new_articles_added = True

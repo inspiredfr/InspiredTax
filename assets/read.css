@@ -74,7 +74,8 @@
   text-transform: uppercase;
 }
 .article-card .card-body :is(h2,h3) { font-size: clamp(1.22rem,1.72vw,1.57rem); line-height: 1.24; text-wrap: pretty; }
-.article-card .card-body p { margin-bottom: 0; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.article-card .card-body p { margin-bottom: 0; }
+.article-card:not([data-search]) .card-body p { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .card-meta { margin-top: auto; padding-top: 24px; display: flex; justify-content: space-between; align-items: center; width: 100%; font-size: .88rem; color: var(--faint); }
 .card-meta .icon { color: var(--cyan); width: 20px; height: 20px; }
 img[src$="lighthouse.jpg"]:not(.lighthouse) { object-position: 4% center; }
@@ -233,6 +234,21 @@ img[src$="lighthouse.jpg"]:not(.lighthouse) { object-position: 4% center; }
   .author-bio { padding: 20px; flex-wrap: wrap; gap: 12px; }
   .related .article-card { display: flex; }
   .related .article-card .cover { height: auto; }
+}
+/* Keep the first result prominent and subsequent titles close together on phones. */
+@media (max-width: 740px) {
+  .library { gap: 16px; }
+  .library .article-card:not([hidden]) ~ .article-card {
+    display: grid;
+    grid-template-columns: clamp(84px, 27vw, 176px) 1fr;
+    border-radius: 15px;
+  }
+  .library .article-card:not([hidden]) ~ .article-card .cover { height: 100%; width: 100%; aspect-ratio: auto; }
+  .library .article-card:not([hidden]) ~ .article-card .card-body { padding: 16px; }
+  .library .article-card:not([hidden]) ~ .article-card .category { font-size: .66rem; margin-bottom: 5px; }
+  .library .article-card:not([hidden]) ~ .article-card h2 { font-size: clamp(1rem,4.25vw,1.3rem); line-height: 1.3; }
+  .library .article-card:not([hidden]) ~ .article-card p { display: none; }
+  .library .article-card:not([hidden]) ~ .article-card .card-meta { padding-top: 12px; font-size: .8rem; }
 }
 @media print {
   :root { color-scheme: light; --text: #111; --dim: #222; --faint: #333; --cyan: #03536b; --gold: #333; --panel: #fff; --deep: #fff; --ink: #fff; --raised: #eee; --line: #ccc; }

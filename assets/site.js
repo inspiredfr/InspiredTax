@@ -50,7 +50,7 @@ document.querySelectorAll('[data-filter]').forEach(root => {
   const kind = root.dataset.filter;
   const normalise = value => value.trim().toLowerCase().replace(/\s+/g, ' ');
   const entries = [...root.querySelectorAll('[data-topic],details.faq')].map(item => ({
-    item, topic: item.dataset.topic, text: normalise(item.textContent)
+    item, topic: item.dataset.topic, text: normalise(item.textContent + ' ' + (item.dataset.search || ''))
   }));
   const categories = [...new Set(entries.map(entry => entry.topic).filter(Boolean))].sort();
   let selected = '';
