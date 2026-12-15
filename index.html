@@ -192,6 +192,94 @@
         <a class="btn btn-ghost calendar-add" href="guides/tax-guide.html#deadlines"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar-plus"/></svg> <span>View dates</span></a>
       </div>
     </section>
+
+    <!-- Product tour. Posters and descriptions also work without video support. -->
+    <section class="tour section" id="tour" aria-labelledby="tour-title">
+      <div class="wrap tour-grid">
+        <div class="tour-title">
+          <p class="kicker">Inside InspiredTax</p>
+          <h2 id="tour-title">Your year in <em>one place.</em></h2>
+          <p class="lede">Track your salary, freelance work or rental income. See how each change affects your tax estimate before you file.</p>
+        </div>
+        <div class="tour-list">
+          <div class="tour-option selected">
+            <h3><button type="button" data-screen="dashboard" aria-pressed="true" disabled><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chart"/></svg> <span>Dashboard</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></button></h3>
+            <p>See your taxable income, tax payable and the balance you still owe SARS after payments and credits.</p>
+          </div>
+          <div class="tour-option">
+            <h3><button type="button" data-screen="income" aria-pressed="false" disabled><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#wallet"/></svg> <span>Income</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></button></h3>
+            <p>Record nine types of income, from a salary and side projects to rent, investments and capital gains.</p>
+          </div>
+          <div class="tour-option">
+            <h3><button type="button" data-screen="deductions" aria-pressed="false" disabled><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#receipt"/></svg> <span>Deductions</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></button></h3>
+            <p>Explore nine deduction areas. See what a retirement contribution or a qualifying home office could save you.</p>
+          </div>
+          <div class="tour-option">
+            <h3><button type="button" data-screen="penalty" aria-pressed="false" disabled><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#shield"/></svg> <span>Penalty check</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></button></h3>
+            <p>Estimate both IRP6 payments and check whether a low second estimate could trigger a paragraph 20 penalty.</p>
+          </div>
+        </div>
+        <div class="tour-stage">
+          <div class="dial" aria-hidden="true"></div>
+          <a class="phone" href="assets/app/phone-dashboard.jpg" aria-label="Enlarge the dashboard example">
+            <video muted playsinline preload="none" poster="assets/app/phone-dashboard.jpg" width="576" height="1280" aria-hidden="true"></video>
+            <span class="enlarge"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#expand"/></svg></span>
+          </a>
+          <p class="screen-label">App preview <span>·</span> Example figures</p>
+        </div>
+        <a class="link-arrow" href="get/">Get InspiredTax for Android <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></a>
+      </div>
+      <dialog id="screen-dialog" aria-label="App preview">
+        <form method="dialog"><button aria-label="Close preview" autofocus><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button></form>
+        <img width="576" height="1280" alt="">
+      </dialog>
+    </section>
+
+    <section id="calculators" class="section calculators" aria-labelledby="calc-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Free tools</p>
+            <h2 id="calc-title">Tax <em>calculators.</em></h2>
+          </div>
+          <p class="lede">Try the 2026/27 SARS calculations in your browser. No sign-up needed. Your figures stay on this device.</p>
+        </div>
+        <div class="cards-3">
+          <a class="card calc-card" href="calculators/home-office-light.html" data-calculator="home-office">
+            <div class="cover"><img src="assets/art/home-office.webp" alt="" loading="lazy" width="860" height="430"></div>
+            <div class="card-body">
+              <h3>Home office deduction</h3>
+              <p>Use your workspace size and running costs to estimate the share of home expenses you can claim.</p>
+              <span class="card-link">Open calculator <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"/></svg></span>
+            </div>
+          </a>
+          <a class="card calc-card" href="calculators/medical-light.html" data-calculator="medical">
+            <div class="cover"><img src="assets/art/medical.webp" alt="" loading="lazy" width="860" height="430"></div>
+            <div class="card-body">
+              <h3>Medical tax credits</h3>
+              <p>Check the credits for your medical scheme and what you could claim for out-of-pocket medical costs.</p>
+              <span class="card-link">Open calculator <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"/></svg></span>
+            </div>
+          </a>
+          <a class="card calc-card" href="calculators/retirement-light.html" data-calculator="retirement">
+            <div class="cover"><img src="assets/art/retirement.webp" alt="" loading="lazy" width="860" height="430"></div>
+            <div class="card-body">
+              <h3>Retirement deduction</h3>
+              <p>See how much of your retirement contributions qualifies under section 11F and how much room you have left.</p>
+              <span class="card-link">Open calculator <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"/></svg></span>
+            </div>
+          </a>
+        </div>
+      </div>
+      <dialog id="calc-modal" class="modal" aria-labelledby="calc-modal-title">
+        <div class="modal-bar">
+          <h3 id="calc-modal-title">Calculator</h3>
+          <button class="mode" type="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sun"/></svg><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#moon"/></svg> <span id="calc-theme-label">Light mode</span></button>
+          <form method="dialog"><button id="calc-close" aria-label="Close calculator" autofocus><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button></form>
+        </div>
+        <iframe id="calc-frame" title="Tax calculator"></iframe>
+      </dialog>
+    </section>
   </main>
 
   <footer class="footer">
