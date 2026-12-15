@@ -272,15 +272,25 @@
         <div class="tour-stage">
           <div class="dial" aria-hidden="true"></div>
           <a class="phone" href="assets/app/phone-dashboard.jpg" aria-label="Enlarge the dashboard example">
-            <video muted playsinline preload="none" loading="lazy" poster="assets/app/phone-dashboard.jpg" width="576" height="1280" aria-hidden="true"></video>
+            <span class="phone-screen">
+              <img loading="lazy" src="assets/app/phone-dashboard.jpg" width="576" height="1280" alt="">
+              <video muted playsinline preload="none" width="576" height="1280" aria-hidden="true"></video>
+            </span>
             <span class="enlarge"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#expand"/></svg></span>
           </a>
-          <p class="screen-label">App preview <span>·</span> Example figures</p>
+          <button type="button" data-step="-1" aria-label="Previous screen"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-left"/></svg></button>
+          <button type="button" data-step="1" aria-label="Next screen"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></button>
+          <p class="screen-label" aria-live="polite" aria-atomic="true"><span>Dashboard</span> · Example figures</p>
         </div>
         <a class="link-arrow" href="get/">Get InspiredTax for Android <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></a>
       </div>
       <dialog id="screen-dialog" aria-label="App preview">
-        <form method="dialog"><span>App preview</span><button aria-label="Close preview" autofocus><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button></form>
+        <form method="dialog">
+          <div role="status"><strong>Dashboard</strong><span>1 of 4</span></div>
+          <button type="button" data-step="-1" aria-label="Previous screen"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-left"/></svg></button>
+          <button type="button" data-step="1" aria-label="Next screen"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></button>
+          <button aria-label="Close preview" autofocus><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button>
+        </form>
         <img width="576" height="1280" alt="">
       </dialog>
     </section>

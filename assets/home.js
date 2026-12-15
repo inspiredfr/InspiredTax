@@ -70,30 +70,90 @@
   const list = document.querySelector('.tour-list');
   const options = [...list.querySelectorAll('button')];
   const phone = document.querySelector('.phone');
+  const shot = phone.querySelector('img');
   const video = phone.querySelector('video');
   const zoom = document.querySelector('#screen-dialog');
   const preview = zoom.querySelector('img');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let current = options[0];
 
+  // Keep the actual screenshot underneath. A blocked video or a reduced
+  // motion setting still shows the selected screen in every browser.
+  video.addEventListener('playing', () => {
+    if (!video.paused) video.classList.add('playing');
+  });
+  for (const event of ['ended', 'error', 'pause']) {
+    video.addEventListener(event, () => video.classList.remove('playing'));
+  }
+
   function showScreen(button) {
     const name = button.dataset.screen;
     const label = button.textContent.trim();
     current = button;
+    document.querySelector('.screen-label span').textContent = label;
     for (const choice of options) {
       choice.setAttribute('aria-pressed', choice === button);
       choice.closest('.tour-option').classList.toggle('selected', choice === button);
     }
     video.pause();
-    phone.href = video.poster = 'assets/app/phone-' + name + '.jpg';
+    video.classList.remove('playing');
+    phone.href = shot.src = 'assets/app/phone-' + name + '.jpg';
     phone.setAttribute('aria-label', 'Enlarge the ' + label + ' example');
     video.removeAttribute('src');
-    if (!motion.matches && video.canPlayType('video/webm')) {
+    if (!zoom.open && !motion.matches && !navigator.connection?.saveData && video.canPlayType('video/webm')) {
       video.src = 'assets/app/phone-' + name + '.webm';
       video.play().catch(() => { /* The static screen remains available. */ });
     } else {
       video.load();
     }
+    if (zoom.open) showPreview();
+  }
+
+  function showPreview() {
+    const title = current.textContent.trim();
+    zoom.querySelector('strong').textContent = title;
+    zoom.querySelector('span').textContent = (options.indexOf(current) + 1) + ' of ' + options.length;
+    preview.src = phone.href;
+    preview.alt = title + ' screen with sample figures. ' +
+      current.closest('.tour-option').querySelector('p').textContent;
+    zoom.scrollTop = 0;
+  }
+
+  function step(direction) {
+    const next = (options.indexOf(current) + direction + options.length) % options.length;
+    showScreen(options[next]);
+  }
+  for (const button of document.querySelectorAll('#tour [data-step]')) {
+    button.addEventListener('click', () => step(Number(button.dataset.step)));
+  }
+  for (const target of [phone, zoom]) {
+    target.addEventListener('keydown', event => {
+      if (event.altKey || event.metaKey || event.ctrlKey) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        step(event.key === 'ArrowRight' ? 1 : -1);
+      }
+    });
+  }
+
+  // Leave vertical scrolling and pinch zoom to the browser. A deliberate
+  // sideways swipe changes the active screenshot without opening the link.
+  for (const target of [phone, preview]) {
+    let start;
+    target.addEventListener('touchstart', event => {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    target.addEventListener('touchcancel', () => { start = null; });
+    target.addEventListener('touchend', event => {
+      if (!start || window.visualViewport?.scale > 1) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - start.clientX;
+      const dy = end.clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      if (event.cancelable) event.preventDefault();
+      step(dx < 0 ? 1 : -1);
+    }, { passive: false });
   }
 
   list.classList.add('ready');
@@ -115,10 +175,8 @@
   phone.addEventListener('click', event => {
     if (!zoom.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    zoom.querySelector('form span').textContent = current.textContent.trim() + ' preview';
-    preview.src = phone.href;
-    preview.alt = current.textContent.trim() + ' screen with sample figures. ' +
-      current.closest('.tour-option').querySelector('p').textContent;
+    video.pause();
+    showPreview();
     zoom.showModal();
     zoom.scrollTop = 0;
   });
