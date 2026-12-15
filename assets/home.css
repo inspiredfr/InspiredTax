@@ -50,6 +50,7 @@
 }
 @media (max-width: 1120px) {
   .hero-intro { width: 39vw; }
+  .vista::after { background: linear-gradient(90deg,#021224e8 0%,#021224ed 31%,#021224c4 46%,transparent 69%), linear-gradient(#021224dd,transparent 22%); }
   .hero-actions .btn { padding-inline: 22px; }
   .hero-actions { gap: 10px; }
   .trust { gap: 16px; font-size: .82rem; }
@@ -100,7 +101,7 @@
 .calendar-intro p { margin-top: 6px; }
 .year { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4,1fr); list-style: none; flex: 1; }
 .year li { position: relative; display: flex; flex-direction: column; line-height: 1.35; text-align: center; gap: 6px; }
-.year li::before { content: ""; position: absolute; top: 50%; width: 100%; height: 1px; background: #365067; }
+.year li::before { content: ""; position: absolute; top: calc(50% + 3px); width: 100%; height: 1px; background: #365067; }
 .year li:first-child::before { left: 50%; width: 50%; }
 .year li:last-child::before { width: 50%; }
 .year time { display: flex; flex-direction: column; gap: 10px; font-size: 1rem; color: var(--text); font-weight: 580; letter-spacing: -.012em; }

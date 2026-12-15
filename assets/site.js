@@ -106,8 +106,9 @@ document.querySelectorAll('[data-filter]').forEach(root => {
   let active = null;
   function markSection() {
     const y = window.innerHeight * .28;
-    const index = headings.findLastIndex(heading => heading && heading.getBoundingClientRect().top <= y);
-    const next = links[Math.max(index, 0)];
+    let index = headings.length - 1;
+    while (index > 0 && (!headings[index] || headings[index].getBoundingClientRect().top > y)) index--;
+    const next = links[index];
     if (next === active || !next) return;
     active?.removeAttribute('aria-current');
     active = next;

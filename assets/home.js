@@ -228,4 +228,3 @@
     rate.textContent = planned ? '13.5%' : '25.9%';
   });
 })();
-
