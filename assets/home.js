@@ -64,3 +64,168 @@
     add.setAttribute('aria-label', 'Add to calendar — download ' + taxYear + ' payment dates (.ics)');
   }
 })();
+
+(() => {
+  'use strict';
+  const list = document.querySelector('.tour-list');
+  const options = [...list.querySelectorAll('button')];
+  const phone = document.querySelector('.phone');
+  const video = phone.querySelector('video');
+  const zoom = document.querySelector('#screen-dialog');
+  const preview = zoom.querySelector('img');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = options[0];
+
+  function showScreen(button) {
+    const name = button.dataset.screen;
+    const label = button.textContent.trim();
+    current = button;
+    for (const choice of options) {
+      choice.setAttribute('aria-pressed', choice === button);
+      choice.closest('.tour-option').classList.toggle('selected', choice === button);
+    }
+    video.pause();
+    phone.href = video.poster = 'assets/app/phone-' + name + '.jpg';
+    phone.setAttribute('aria-label', 'Enlarge the ' + label + ' example');
+    video.removeAttribute('src');
+    if (!motion.matches && video.canPlayType('video/webm')) {
+      video.src = 'assets/app/phone-' + name + '.webm';
+      video.play().catch(() => { /* The static screen remains available. */ });
+    } else {
+      video.load();
+    }
+  }
+
+  list.classList.add('ready');
+  options.forEach(button => {
+    button.disabled = false;
+    button.addEventListener('click', () => showScreen(button));
+  });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      showScreen(current);
+    }, { threshold: .25 });
+    observer.observe(phone);
+  }
+  motion.addEventListener('change', () => {
+    if (motion.matches) showScreen(current);
+  });
+  phone.addEventListener('click', event => {
+    if (!zoom.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    preview.src = phone.href;
+    preview.alt = current.textContent.trim() + ' screen with sample figures. ' +
+      current.closest('.tour-option').querySelector('p').textContent;
+    zoom.showModal();
+  });
+  zoom.addEventListener('click', event => {
+    if (event.target === zoom) zoom.close();
+  });
+})();
+
+(() => {
+  'use strict';
+  const modal = document.querySelector('#calc-modal');
+  if (!modal.showModal) return;
+  const frame = document.querySelector('#calc-frame');
+  const mode = modal.querySelector('.mode');
+  const modeLabel = document.querySelector('#calc-theme-label');
+  const title = document.querySelector('#calc-modal-title');
+  let opener, saved;
+
+  function load(light) {
+    mode.disabled = true;
+    modeLabel.textContent = light ? 'Dark mode' : 'Light mode';
+    modal.classList.toggle('calc-light', light);
+    const url = 'calculators/' + opener.dataset.calculator + (light ? '-light.html' : '-dark.html');
+    frame.contentWindow.location.replace(new URL(url, document.baseURI).href);
+  }
+
+  document.querySelectorAll('[data-calculator]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = link;
+      title.textContent = link.querySelector('h3')?.textContent || link.textContent;
+      frame.title = title.textContent + ' calculator';
+      modal.showModal();
+      load(false);
+    });
+  });
+
+  // The two standalone variants share controls. Preserve their values and
+  // scroll position only while switching theme in this open dialog.
+  mode.addEventListener('click', () => {
+    const doc = frame.contentDocument;
+    saved = {
+      top: frame.contentWindow.scrollY,
+      fields: [...doc.querySelectorAll('input,select')].map(field => ({
+        id: field.id, name: field.name, value: field.value, checked: field.checked
+      })),
+      expanded: doc.querySelector('.itax-expl-toggle.open')?.id
+    };
+    load(!modal.classList.contains('calc-light'));
+  });
+
+  frame.addEventListener('load', () => {
+    const doc = frame.contentDocument;
+    if (!modal.open || !doc || doc.URL === 'about:blank') return;
+    mode.disabled = false;
+    if (saved) {
+      for (const entry of saved.fields) {
+        const field = entry.id ? doc.getElementById(entry.id) :
+          [...doc.getElementsByName(entry.name)].find(input => input.value === entry.value);
+        if (!field) continue;
+        if (field.type === 'radio') field.checked = entry.checked;
+        else field.value = entry.value;
+        field.dispatchEvent(new Event(field.type === 'number' ? 'input' : 'change'));
+      }
+      if (saved.expanded) doc.getElementById(saved.expanded)?.click();
+      frame.contentWindow.scrollTo(0, saved.top);
+      saved = null;
+    }
+    doc.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !event.defaultPrevented) {
+        event.preventDefault();
+        modal.close();
+      }
+    });
+  });
+  modal.addEventListener('click', event => {
+    if (event.target === modal) modal.close();
+  });
+  modal.addEventListener('close', () => {
+    saved = null;
+    frame.contentWindow.location.replace('about:blank');
+    opener.focus({ preventScroll: true });
+  });
+})();
+
+
+(() => {
+  'use strict';
+  const group = document.querySelector('.scenario');
+  const breakdown = document.querySelector('.statement');
+  const savings = document.querySelector('#wf-saved');
+  const rate = document.querySelector('#wf-rate');
+  const amounts = [...breakdown.querySelectorAll('[data-without]')];
+  for (const amount of amounts) amount.dataset.with = amount.textContent;
+  group.hidden = false;
+  group.addEventListener('click', event => {
+    const choice = event.target.closest('button');
+    if (!choice) return;
+    const planned = choice.dataset.planned === 'yes';
+    for (const button of group.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', button === choice);
+    }
+    for (const amount of amounts) {
+      amount.textContent = planned ? amount.dataset.with : amount.dataset.without;
+    }
+    breakdown.classList.toggle('no-deductions', !planned);
+    savings.textContent = planned ? 'R106,650' : 'R0';
+    rate.textContent = planned ? '13.5%' : '25.9%';
+  });
+})();
+

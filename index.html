@@ -280,6 +280,42 @@
         <iframe id="calc-frame" title="Tax calculator"></iframe>
       </dialog>
     </section>
+
+    <section id="engine" class="section" aria-labelledby="example-title">
+      <div class="wrap example">
+        <div>
+          <p class="kicker">Worked example</p>
+          <h2 id="example-title">Same income.<br><em>Different tax bill.</em></h2>
+          <p class="lede">Take a freelancer earning R862,000 a year. Compare the tax estimate with and without four qualifying deductions.</p>
+          <div class="scenario" role="group" aria-label="Deductions in this example" hidden>
+            <button type="button" aria-pressed="true" data-planned="yes">With deductions</button>
+            <button type="button" aria-pressed="false" data-planned="no">Without deductions</button>
+          </div>
+          <div class="comparison" aria-live="polite" aria-atomic="true">
+            <div><span>Tax difference</span><strong id="wf-saved">R106,650</strong></div>
+            <div><span>Effective rate</span><strong id="wf-rate">13.5%</strong></div>
+          </div>
+          <p class="fine-print">This example uses 2026/27 rates, the primary rebate and medical scheme credits for two members. Your eligibility and expenses will differ.</p>
+        </div>
+        <div class="statement" id="wf">
+          <h3>Annual estimate <span>2026/27</span></h3>
+          <dl>
+            <div><dt>Gross income</dt><dd>R862,000</dd></div>
+            <div class="deduction"><dt>Retirement contributions</dt><dd data-without="R0">−R180,000</dd></div>
+            <div class="deduction"><dt>Home office</dt><dd data-without="R0">−R38,400</dd></div>
+            <div class="deduction"><dt>Vehicle and travel</dt><dd data-without="R0">−R41,200</dd></div>
+            <div class="deduction"><dt>Equipment wear and tear</dt><dd data-without="R0">−R22,800</dd></div>
+            <div class="subtotal"><dt>Taxable income</dt><dd data-without="R862,000">R579,600</dd></div>
+            <div><dt>Tax after primary rebate</dt><dd data-without="R232,213">R125,563</dd></div>
+            <div><dt>Medical scheme credits</dt><dd>−R9,024</dd></div>
+            <div class="total"><dt>Estimated tax</dt><dd data-without="R223,189">R116,539</dd></div>
+          </dl>
+          <div class="rate-bar" aria-hidden="true"><i></i></div>
+          <p class="statement-note">As a share of gross income</p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="footer">

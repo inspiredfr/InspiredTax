@@ -340,3 +340,50 @@ dialog button:hover { background: var(--raised); border-color: var(--cyan); }
   .modal-bar .mode { padding-inline: 8px; }
   #calc-theme-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
+
+/* Compare the two published 2026/27 illustrations. */
+.example { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px,7vw,108px); align-items: center; }
+.scenario {
+  padding: 5px;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  background: var(--deep);
+  border-radius: 30px;
+  border: 1px solid var(--line);
+  margin: 30px 0;
+}
+.scenario button { font-size: .92rem; font-weight: 600; padding: 11px 20px; line-height: 1.2; min-height: 44px; border-radius: 24px; color: var(--dim); transition: background .2s; }
+.scenario button:hover { color: var(--text); }
+.scenario button[aria-pressed="true"] { background: var(--cyan); color: var(--deep); }
+.comparison { display: flex; align-items: flex-start; color: var(--dim); margin-block: 24px; }
+.comparison > div { padding-right: clamp(18px,3vw,48px); font-size: .94rem; }
+.comparison > div + div { border-left: 1px solid var(--line); padding: 0 0 0 clamp(18px,3vw,48px); }
+.comparison strong { display: block; color: var(--text); font-size: clamp(1.85rem,3.25vw,3rem); letter-spacing: -.038em; font-weight: 580; line-height: 1.2; margin-top: 8px; font-variant-numeric: tabular-nums; }
+#wf-saved { color: var(--gold); }
+.fine-print { color: var(--faint); line-height: 1.6; font-size: .88rem; max-width: 57ch; }
+.statement { padding: clamp(24px,3.2vw,52px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.statement h3 { font-size: 1.34rem; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+.statement h3 span { font-size: .85rem; font-weight: 520; color: var(--faint); letter-spacing: .025em; }
+.statement dl > div { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; font-size: .99rem; margin: 0; padding: 8px 0; line-height: 1.4; color: var(--dim); }
+.statement dd { color: var(--text); font-weight: 560; margin: 0 0 0 auto; font-variant-numeric: tabular-nums; }
+.statement .deduction dd { color: var(--cyan); }
+.statement.no-deductions .deduction dd { color: var(--faint); }
+.statement dl .subtotal,.statement dl .total { padding-top: 15px; border-top: 1px solid var(--line); margin-top: 14px; color: var(--text); font-weight: 590; }
+.statement dl .total { font-size: 1.18rem; align-items: baseline; }
+.statement .total dd { color: var(--gold); font-size: clamp(1.55rem,2.3vw,2.2rem); letter-spacing: -.025em; }
+.rate-bar { margin-top: 6px; border-radius: 20px; background: #ffffff1a; }
+.rate-bar i { height: 8px; border-radius: inherit; display: block; width: 13.5%; background: var(--gold); transition: width .45s var(--ease); }
+.no-deductions .rate-bar i { width: 25.9%; }
+.statement-note { font-size: .83rem; margin-top: 8px; color: var(--faint); }
+@media (max-width: 940px) {
+  .example { grid-template-columns: 1fr; max-width: 620px; }
+}
+@media (max-width: 480px) {
+  .statement { padding: 22px 18px; }
+  .statement dl > div { font-size: .876rem; gap: 6px; }
+  .statement h3 { font-size: 1.17rem; }
+  .statement dl .total { font-size: .99rem; }
+  .scenario button { font-size: .84rem; padding: 11px 13px; }
+}
+
