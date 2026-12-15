@@ -759,3 +759,18 @@ dialog button:hover { background: var(--raised); border-color: var(--cyan); }
   .comparison strong { font-size: 17pt; }
   .fine-print { grid-column: 1 / -1; max-width: none; font-size: 9.5pt; }
 }
+
+/* The skyline changes on request, with a single reveal from the theme button. */
+@media (prefers-reduced-motion: no-preference) {
+  :root::view-transition-old(root), :root::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  :root::view-transition-new(root) {
+    animation: change-scene .52s cubic-bezier(.35,.03,.22,1) both;
+  }
+  @keyframes change-scene {
+    from { clip-path: circle(0 at var(--theme-origin)); }
+    to { clip-path: circle(145vmax at var(--theme-origin)); }
+  }
+}

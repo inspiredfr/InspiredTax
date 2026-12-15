@@ -20,25 +20,58 @@
   try { initial = localStorage.getItem(key) || initial; } catch {}
   setTheme(initial === 'light');
 
+  function artwork(light) {
+    const scene = light ? 'table-bay-day' : 'table-bay';
+    const size = matchMedia('(max-width: 600px)').matches ? '-small' : '';
+    return 'assets/art/' + scene + size + '.webp';
+  }
+
   // Preload only the active illustration at this screen size.
   if (document.currentScript.hasAttribute('data-scenery')) {
     const preload = document.createElement('link');
-    const scene = initial === 'light' ? 'table-bay-day' : 'table-bay';
-    const size = matchMedia('(max-width: 600px)').matches ? '-small' : '';
     preload.rel = 'preload';
     preload.as = 'image';
     preload.fetchPriority = 'high';
-    preload.href = 'assets/art/' + scene + size + '.webp';
+    preload.href = artwork(initial === 'light');
     document.head.append(preload);
+  }
+
+  function switchTheme(control) {
+    const light = root.dataset.theme !== 'light';
+    function apply() {
+      setTheme(light);
+      try { localStorage.setItem(key, root.dataset.theme); } catch {}
+    }
+
+    // Reveal the new skyline from the sun/moon control only when the visitor
+    // can see it. Reading pages and reduced-motion settings switch immediately.
+    const view = document.querySelector('.vista');
+    if (!view || view.getBoundingClientRect().bottom <= control.offsetHeight ||
+        !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      apply();
+      return;
+    }
+
+    const box = control.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    root.style.setProperty('--theme-origin', x + 'px ' + y + 'px');
+    const picture = new Image();
+    picture.src = artwork(light);
+    document.startViewTransition(async () => {
+      apply();
+      // Do not hold the old view for a slow or missing image.
+      await Promise.race([
+        picture.decode().catch(() => {}),
+        new Promise(resolve => setTimeout(resolve, 160))
+      ]);
+    });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
     setTheme(root.dataset.theme === 'light');
     document.querySelectorAll('.theme-switch').forEach(control => {
-      control.addEventListener('click', () => {
-        setTheme(root.dataset.theme !== 'light');
-        try { localStorage.setItem(key, root.dataset.theme); } catch {}
-      });
+      control.addEventListener('click', () => switchTheme(control));
     });
   });
   window.addEventListener('storage', event => {
