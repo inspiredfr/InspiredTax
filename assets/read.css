@@ -116,6 +116,7 @@ img[src$="lighthouse.jpg"]:not(.lighthouse) { object-position: 4% center; }
   list-style: none;
 }
 .toc summary { display: flex; justify-content: space-between; align-items: center; padding-block: 8px; }
+.toc summary span { margin: 0 18px 0 auto; font-weight: 540; font-size: .82rem; color: var(--faint); text-transform: none; letter-spacing: 0; }
 .toc summary::-webkit-details-marker { display: none; }
 .toc summary::after { content: ""; width: 9px; height: 9px; transform: rotate(45deg); border: solid currentColor; border-width: 0 1.5px 1.5px 0; margin-right: 6px; }
 .toc[open] summary::after { transform: rotate(225deg); }
@@ -208,6 +209,36 @@ img[src$="lighthouse.jpg"]:not(.lighthouse) { object-position: 4% center; }
   .related .article-card { display: grid; grid-template-columns: 32% 1fr; }
   .related .cover { height: 100%; width: 100%; }
   [data-filter=article] .search-box { flex-basis: 100%; }
+}
+@media screen and (max-width: 940px) {
+  .article-aside:has(.toc.ready) {
+    position: sticky;
+    z-index: 4;
+    top: var(--nav-height);
+    background: var(--ink);
+  }
+  .article-aside .toc.ready {
+    padding: 0;
+    position: relative;
+    border-radius: 0 0 12px 12px;
+  }
+  .toc.ready summary { padding: 0 14px; margin: 0; min-height: 46px; }
+  .toc.ready[open] { border-radius: 0; }
+  .toc.ready nav {
+    position: absolute;
+    top: 100%;
+    inset-inline: -1px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    max-height: min(56dvh, 100dvh - var(--nav-height) - 70px);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 0 0 12px 12px;
+    padding: 8px 12px;
+    box-shadow: 0 16px 30px #03122630;
+  }
+  .toc.ready a { padding-inline: 12px 8px; }
+  .article-shell :is([id],a,summary) { scroll-margin-top: 48px; }
 }
 @media screen and (max-width: 740px) {
   .page-art { width: 100%; height: 40vw; top: auto; object-position: center; mask-image: linear-gradient(transparent, #000 60%); }

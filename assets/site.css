@@ -160,6 +160,8 @@ a,button,summary { -webkit-tap-highlight-color: transparent; touch-action: manip
   transition: color .2s;
 }
 .nav a:hover, .nav a:is(.active,[aria-current]) { color: var(--cyan); }
+.nav-links a[aria-current] { text-decoration: underline; text-underline-offset: .55em; text-decoration-thickness: 2px; }
+.nav-panel a[aria-current] { font-weight: 700; }
 .nav-cta { min-height: 43px; padding: 10px 21px; font-size: .94rem; border-color: #e3fdfd80; }
 .nav-cta .icon { width: 17px; height: 17px; stroke-width: 2.25; transition: transform .2s var(--ease); }
 .nav-cta:hover .icon { transform: translate(2px,-2px); }
