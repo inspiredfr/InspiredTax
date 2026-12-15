@@ -115,10 +115,12 @@
   phone.addEventListener('click', event => {
     if (!zoom.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    zoom.querySelector('form span').textContent = current.textContent.trim() + ' preview';
     preview.src = phone.href;
     preview.alt = current.textContent.trim() + ' screen with sample figures. ' +
       current.closest('.tour-option').querySelector('p').textContent;
     zoom.showModal();
+    zoom.scrollTop = 0;
   });
   zoom.addEventListener('click', event => {
     if (event.target === zoom) zoom.close();
@@ -134,6 +136,85 @@
   const modeLabel = document.querySelector('#calc-theme-label');
   const title = document.querySelector('#calc-modal-title');
   let opener, saved;
+
+  function prepareCalculator(doc) {
+    // Keep the individual calculators and their tax logic independent. Only
+    // adapt their shared presentation when opened in this same-origin frame.
+    const sheet = doc.createElement('link');
+    sheet.rel = 'stylesheet';
+    sheet.href = new URL('assets/calculator.css', document.baseURI).href;
+    doc.documentElement.classList.toggle('light', modal.classList.contains('calc-light'));
+    // Make the next theme's geometry available before restoring the scroll offset.
+    const stylesReady = new Promise(resolve => {
+      sheet.onload = sheet.onerror = resolve;
+    });
+    doc.head.append(sheet);
+
+    doc.querySelector('.itax-calc-wrap').setAttribute('role', 'main');
+    const heading = doc.querySelector('.itax-header-title');
+    heading.setAttribute('role', 'heading');
+    heading.setAttribute('aria-level', '1');
+    // Make title-only instructions available without a mouse.
+    for (const tip of doc.querySelectorAll('label[for] span[title]')) {
+      const label = tip.closest('label');
+      const row = doc.createElement('div');
+      row.className = 'field-label';
+      const button = doc.createElement('button');
+      const help = doc.createElement('p');
+      help.className = 'field-help';
+      help.id = label.htmlFor + '-help';
+      help.textContent = tip.title;
+      help.hidden = true;
+      tip.remove();
+      button.type = 'button';
+      button.textContent = '?';
+      button.setAttribute('aria-label', 'Help with ' + label.textContent.trim());
+      button.setAttribute('aria-controls', help.id);
+      button.setAttribute('aria-expanded', 'false');
+      button.addEventListener('click', () => {
+        help.hidden = !help.hidden;
+        button.setAttribute('aria-expanded', !help.hidden);
+      });
+      label.replaceWith(row, help);
+      row.append(label, button);
+    }
+
+    const toggle = doc.querySelector('.itax-expl-toggle');
+    if (toggle) {
+      toggle.setAttribute('role', 'button');
+      toggle.tabIndex = 0;
+      toggle.setAttribute('aria-controls', toggle.nextElementSibling.id);
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', toggle.classList.contains('open'));
+      });
+      toggle.addEventListener('keydown', event => {
+        if (event.key === ' ' || event.key === 'Enter') {
+          event.preventDefault();
+          toggle.click();
+        }
+      });
+    }
+
+    const verification = doc.querySelector('.itax-verify-block');
+    if (verification) {
+      verification.querySelector('.itax-label').id = 'verify-title';
+      const radios = verification.querySelector('.itax-radio-group');
+      radios.setAttribute('role', 'radiogroup');
+      radios.setAttribute('aria-labelledby', 'verify-title');
+    }
+
+    // Show the total on explicit calculation. Typing alone never moves focus.
+    doc.querySelector('.itax-calc-btn').addEventListener('click', () => {
+      const total = doc.querySelector('.itax-results.visible .itax-result-box');
+      if (total) {
+        total.tabIndex = -1;
+        total.focus({ preventScroll: true });
+        total.scrollIntoView({ block: 'center' });
+      }
+    });
+    return stylesReady;
+  }
 
   function load(light) {
     mode.disabled = true;
@@ -164,14 +245,26 @@
       fields: [...doc.querySelectorAll('input,select')].map(field => ({
         id: field.id, name: field.name, value: field.value, checked: field.checked
       })),
-      expanded: doc.querySelector('.itax-expl-toggle.open')?.id
+      expanded: doc.querySelector('.itax-expl-toggle.open')?.id,
+      help: [...doc.querySelectorAll('.field-label button[aria-expanded=true]')].map(
+        button => button.getAttribute('aria-controls'))
     };
     load(!modal.classList.contains('calc-light'));
   });
 
-  frame.addEventListener('load', () => {
+  frame.addEventListener('load', async () => {
     const doc = frame.contentDocument;
     if (!modal.open || !doc || doc.URL === 'about:blank') return;
+    if (!doc.querySelector('.itax-calc-wrap')) return;
+    const stylesReady = prepareCalculator(doc);
+    doc.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !event.defaultPrevented) {
+        event.preventDefault();
+        modal.close();
+      }
+    });
+    await stylesReady;
+    if (!modal.open || frame.contentDocument !== doc) return;
     mode.disabled = false;
     if (saved) {
       for (const entry of saved.fields) {
@@ -183,20 +276,17 @@
         field.dispatchEvent(new Event(field.type === 'number' ? 'input' : 'change'));
       }
       if (saved.expanded) doc.getElementById(saved.expanded)?.click();
+      for (const id of saved.help) doc.querySelector('[aria-controls="' + id + '"]')?.click();
+      mode.focus({ preventScroll: true });
       frame.contentWindow.scrollTo(0, saved.top);
       saved = null;
     }
-    doc.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !event.defaultPrevented) {
-        event.preventDefault();
-        modal.close();
-      }
-    });
   });
   modal.addEventListener('click', event => {
     if (event.target === modal) modal.close();
   });
   modal.addEventListener('close', () => {
+    if (modal.open) return;
     saved = null;
     frame.contentWindow.location.replace('about:blank');
     opener.focus({ preventScroll: true });

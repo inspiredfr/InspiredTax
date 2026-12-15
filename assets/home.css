@@ -323,13 +323,33 @@ dialog button {
   background: var(--panel);
 }
 dialog button:hover { background: var(--raised); border-color: var(--cyan); }
-#screen-dialog { border-radius: var(--radius); max-width: 94vw; max-height: 94dvh; }
-#screen-dialog img { display: block; width: auto; height: auto; max-height: 92dvh; }
-#screen-dialog form { position: sticky; top: 10px; height: 0; text-align: right; padding-right: 10px; }
+#screen-dialog {
+  border-radius: var(--radius);
+  width: min(94vw, 446px);
+  max-width: 94vw;
+  max-height: 94dvh;
+  overscroll-behavior: contain;
+}
+#screen-dialog img { width: 100%; height: auto; }
+#screen-dialog form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  padding: 9px 12px 9px 20px;
+  background: var(--deep);
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+}
 .modal { border-radius: var(--radius); width: min(780px, 94vw); height: 90dvh; max-height: 94dvh; overflow: hidden; }
 .modal[open] { display: flex; flex-direction: column; }
 .modal-bar { flex: none; display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
 .modal-bar h3 { font-size: 1.1rem; }
+.calc-light .modal-bar { background: #f2f7fa; color: var(--ink); border-color: #15335230; }
+.calc-light .modal-bar button { background: white; color: var(--ink); border-color: #15335252; }
+.calc-light .modal-bar button:hover { background: #d5f7f4; }
+.calc-light .modal-bar button:focus-visible { outline-color: #0050bc; }
 .modal-bar .mode { font-size: .86rem; border-radius: 24px; margin-left: auto; padding-inline: 17px; white-space: nowrap; }
 .modal:not(.calc-light) .mode .icon:nth-child(2), .calc-light .mode .icon:first-child { display: none; }
 #calc-frame { width: 100%; border: none; flex: 1; min-height: 0; background-color: #0c111b; }
@@ -361,7 +381,7 @@ dialog button:hover { background: var(--raised); border-color: var(--cyan); }
 .comparison > div { padding-right: clamp(18px,3vw,48px); font-size: .94rem; }
 .comparison > div + div { border-left: 1px solid var(--line); padding: 0 0 0 clamp(18px,3vw,48px); }
 .comparison strong { display: block; color: var(--text); font-size: clamp(1.85rem,3.25vw,3rem); letter-spacing: -.038em; font-weight: 580; line-height: 1.2; margin-top: 8px; font-variant-numeric: tabular-nums; }
-#wf-saved { color: var(--gold); }
+#wf-saved { color: var(--gold); min-width: 4.35em; }
 .fine-print { color: var(--faint); line-height: 1.6; font-size: .88rem; max-width: 57ch; }
 .statement { padding: clamp(24px,3.2vw,52px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
 .statement h3 { font-size: 1.34rem; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
