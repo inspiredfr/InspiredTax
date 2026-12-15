@@ -29,6 +29,8 @@
   <link rel="preload" href="../../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/site.css">
   <link rel="stylesheet" href="../../assets/read.css">
+  <link rel="stylesheet" href="../../assets/theme.css">
+  <script src="../../assets/theme.js"></script>
 </head>
 
 <body class="reading">
@@ -46,7 +48,13 @@
           <a href="../../guides/tax-guide.html" aria-current="page">Tax guide</a>
           <a href="../../faq/tax-faq.html">FAQ</a>
         </div>
-        <a class="btn nav-cta" href="../../get/">Get the app <svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#arrow-up-right"/></svg></a>
+        <div class="nav-tools">
+          <button type="button" class="theme-switch" aria-label="Switch to light mode" hidden>
+            <svg class="icon sun" aria-hidden="true"><use href="../../assets/icons.svg#sun"/></svg>
+            <svg class="icon moon" aria-hidden="true"><use href="../../assets/icons.svg#moon"/></svg>
+          </button>
+          <a class="btn nav-cta" href="../../get/">Get the app <svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#arrow-up-right"/></svg></a>
+        </div>
         <details class="nav-menu" id="nav-menu">
           <summary aria-label="Navigation menu"><span></span><span></span></summary>
           <div class="nav-panel">

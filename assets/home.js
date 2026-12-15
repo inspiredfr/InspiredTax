@@ -232,7 +232,7 @@
       title.textContent = link.querySelector('h3')?.textContent || link.textContent;
       frame.title = title.textContent + ' calculator';
       modal.showModal();
-      load(false);
+      load(document.documentElement.dataset.theme === 'light');
     });
   });
 

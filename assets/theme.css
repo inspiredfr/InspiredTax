@@ -1,0 +1,89 @@
+/* The night palette is the default, with an optional daylight reading mode. */
+.nav-tools { display: flex; gap: 18px; align-items: center; flex: none; }
+.theme-switch {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.theme-switch[hidden], .theme-switch .moon, [data-theme="light"] .theme-switch .sun { display: none; }
+[data-theme="light"] .theme-switch .moon { display: block; }
+.theme-switch:hover { border-color: var(--gold); color: var(--gold); }
+.theme-switch svg { width: 20px; height: 20px; stroke-width: 1.75; }
+.access-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.access-head .theme-switch svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 1110px) {
+  .nav-tools { gap: 12px; }
+  .nav-links { gap: 24px; }
+  .nav-inner { gap: 22px; }
+}
+@media (max-width: 1000px) {
+  .nav-tools { margin-left: auto; }
+  .nav-inner { gap: 12px; }
+}
+@media (max-width: 600px) {
+  .nav-tools { gap: 9px; }
+  .theme-switch { width: 38px; height: 38px; }
+  .theme-switch svg { width: 18px; height: 18px; }
+}
+@media (max-width: 430px) {
+  .nav-inner { gap: 7px; }
+  .nav-tools { gap: 7px; }
+  .nav-cta { white-space: nowrap; padding-inline: 12px; }
+  .nav-cta .icon { display: none; }
+}
+@media (max-width: 390px) {
+  .nav .brand { font-size: 1.16rem; gap: 5px; }
+  .nav .brand img { width: 22px; height: 30px; }
+  .nav-cta { padding-inline: 10px; }
+}
+@media (max-width: 360px) {
+  .nav .brand { font-size: 1rem; }
+  .nav .brand img { width: 19px; height: 26px; }
+  .nav-inner,.nav-tools { gap: 5px; }
+  .nav-cta { font-size: .78rem; padding-inline: 8px; }
+}
+@media screen {
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --ink: #fffaf2;
+    --deep: #fffdf9;
+    --panel: #fff;
+    --raised: #e4f1ed;
+    --text: #09263a;
+    --dim: #304c5e;
+    --light: var(--dim);
+    --faint: #485e6b;
+    --cyan: #00685f;
+    --gold: #a74514;
+    --line: #19364726;
+    --border: #16394559;
+  }
+  [data-theme="light"] .brand { color: var(--text); }
+  [data-theme="light"] .brand img { content: url("brand/mark-light.png"); }
+  [data-theme="light"] .nav.scrolled, [data-theme="light"] .nav:has(.nav-menu[open]) {
+    background: #fffdf9f2;
+    backdrop-filter: blur(16px);
+  }
+  [data-theme="light"] .home .nav { border-color: var(--line); }
+  [data-theme="light"] .nav-cta { border-color: #15374785; }
+  [data-theme="light"] .nav-cta:hover, [data-theme="light"] .btn-ghost:hover {
+    color: var(--cyan);
+    background: #00685f0c;
+    border-color: currentColor;
+  }
+  [data-theme="light"] .btn-primary:hover { color: white; background: #004a45; box-shadow: 0 8px 24px #003c4222; }
+  [data-theme="light"] .card { box-shadow: 0 8px 22px #533b1909; }
+  [data-theme="light"] .card:is(:hover,:focus-visible) { border-color: #08696199; box-shadow: 0 14px 32px #072f4217; }
+  [data-theme="light"] .page-body :is(p,li) a:not(.btn):hover,
+  [data-theme="light"] .filter-info button:hover { color: var(--text); }
+  [data-theme="light"] .faq-nav nav a[aria-current] { border-color: #00685f99; }
+}

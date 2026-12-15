@@ -126,3 +126,16 @@ details[open] summary::after { content: "−"; }
   .btn { transition: transform .2s ease-out,background-color .2s; }
   .btn:hover { transform: translateY(-2px); }
 }
+
+@media screen {
+  [data-theme="light"] .scenery { background-image: url("art/table-bay-day.webp"); }
+  [data-theme="light"] a:not(.btn):hover { color: var(--text); }
+  [data-theme="light"] .help { background: #fff2dd; }
+  [data-theme="light"] .outline { border-color: #24445480; }
+  [data-theme="light"] .btn:hover { background: #004a45; color: #fff; }
+}
+@media screen and (max-width: 740px) {
+  [data-theme="light"] .scenery {
+    background-image: linear-gradient(var(--ink),transparent 36%), url("art/table-bay-day-small.webp");
+  }
+}
