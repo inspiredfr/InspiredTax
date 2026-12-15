@@ -1,6 +1,20 @@
 {
   "articles": [
     {
+      "id": "client-gifts-entertainment-tax",
+      "slug": "client-gifts-entertainment-tax",
+      "title": "Client Gifts and Entertainment: What Freelancers Can Actually Deduct",
+      "description": "December is gifting season, and the tax treatment is murkier than most invoices in your inbox suggest. When client gifts, lunches, and year-end gestures qualify under s11(a), the trap in the VAT rules, and the record that makes the difference.",
+      "category": "Deductions",
+      "categoryColor": "green",
+      "author": "Allan Lombard",
+      "date": "2026-12-15",
+      "featured": true,
+      "readTime": "6 min read",
+      "heroColor": "navy-light",
+      "heroText": "Gifts & Goodwill"
+    },
+    {
       "id": "freelancer-cash-flow-december",
       "slug": "freelancer-cash-flow-december",
       "title": "The Festive Season Cash-Flow Trap: Managing Tax on Irregular Income",
