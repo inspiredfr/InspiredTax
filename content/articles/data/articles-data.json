@@ -297,8 +297,8 @@
     {
       "id": "freelancers-provisional-tax",
       "slug": "freelancers-provisional-tax",
-      "title": "Maximising Retirement Contributions as a Contractor",
-      "description": "How independent contractors should calculate their 27.5% limit when taxable income exceeds standard remuneration.",
+      "title": "Provisional Tax for Freelancers: Planning, Payments, and the s11F Deduction",
+      "description": "How independent contractors navigate provisional tax in South Africa \u2014 IRP6 payment deadlines, income estimation, and maximising the 27.5% s11F retirement deduction.",
       "category": "Deductions",
       "categoryColor": "green",
       "author": "Allan Lombard",
@@ -318,7 +318,7 @@
       "author": "Allan Lombard",
       "date": "2026-01-20",
       "featured": true,
-      "readTime": "10 min read",
+      "readTime": "7 min read",
       "heroColor": "navy",
       "heroText": "Navigating Paragraph 20"
     },
@@ -330,9 +330,9 @@
       "category": "Technology",
       "categoryColor": "blue-light",
       "author": "Allan Lombard",
-      "date": "2025-12-10",
+      "date": "2026-01-15",
       "featured": true,
-      "readTime": "7 min read",
+      "readTime": "6 min read",
       "heroColor": "blue-light",
       "heroText": "Data Privacy"
     }

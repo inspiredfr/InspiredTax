@@ -57,15 +57,27 @@ def article_art(slug, category):
         'retirement': 'retirement.webp',
         'ra-top-up': 'retirement.webp',
         'home-office': 'home-office.webp',
-        'equipment': 'home-office.webp',
+        'equipment': 'camera.webp',
+        'cash-flow-december': 'durban.webp',
+        'vat-registration': 'bo-kaap.webp',
+        'client-gifts': 'gifts.webp',
+        'missed-irp6-deadline': 'clock-tower.webp',
+        'itr12-deadline': 'clock-tower.webp',
+        'common-irp6-mistakes': 'paperwork.webp',
+        'first-year-freelancer': 'home-office.webp',
+        'example-article': 'clock-tower.webp',
+        'crypto-tax': 'lighthouse.jpg',
+        'basic-amount': 'paperwork.webp',
+        'budget-': 'johannesburg.webp',
         'vehicle': 'coast-road.webp',
         'salaried': 'johannesburg.webp',
         'deadline': 'coast-road.webp',
         'filing-season': 'johannesburg.webp',
-        'estimating': 'home-office.webp',
+        'estimating': 'bo-kaap.webp',
         'record-keeping': 'ledger.webp',
+        'how-to-reduce-tax': 'retirement.webp',
         'provisional-tax-calculator': 'ledger.webp',
-        'paragraph-20': 'ledger.webp',
+        'paragraph-20': 'paperwork.webp',
         'provisional-payment': 'table-bay-small.webp',
         'freelancers-provisional-tax': 'table-bay-small.webp',
     }
@@ -87,27 +99,46 @@ def build_card(article, related=False):
     category = article.get('category', 'Tax insights')
     image = article_art(slug, category)
     tag = 'h3' if related else 'h2'
-    desc = '' if related else f'<p>{escape(article.get("description", ""))}</p>'
+    desc = '' if related else f'\n            <p>{escape(article.get("description", ""))}</p>'
     return f'''        <a class="card article-card" href="{escape(slug)}.html" data-topic="{escape(category)}">
           <div class="cover"><img loading="lazy" src="../assets/art/{image}" width="860" height="430" alt=""></div>
           <div class="card-body">
             <span class="category">{escape(category)}</span>
-            <{tag}>{escape(article['title'])}</{tag}>
-            {desc}
+            <{tag}>{escape(article['title'])}</{tag}>{desc}
             <span class="card-meta">{escape(article.get('readTime', ''))}
               <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
             </span>
           </div>
-        </a>'''.replace('\n            \n', '\n')
+        </a>'''
 
 
 def related_cards(articles, slug):
-    # Curated evergreen topics. Never link an article back to itself.
-    picks = ('freelancers-provisional-tax', 'paragraph-20-threshold',
-             'offline-first-security', 'how-to-reduce-tax-south-africa')
+    """Prefer relevant evergreen articles, with three different covers."""
     by_slug = {a['slug']: a for a in articles}
-    cards = [build_card(by_slug[key], related=True) for key in picks if key != slug and key in by_slug]
-    return '\n'.join(cards[:3])
+    category = by_slug[slug]['category']
+    topics = {
+        'Business': ('sole-proprietor-vs-company-south-africa', 'vat-registration-freelancers-south-africa'),
+        'Compliance': ('irp6-deadline-checklist-august', 'paragraph-20-threshold'),
+        'Deductions': ('tax-deductions-south-africa-freelancers', 'vehicle-travel-expenses-south-africa'),
+        'Tax Planning': ('provisional-tax-calculator-south-africa', 'retirement-annuity-planning-october'),
+    }
+    picks = topics.get(category, ()) + (
+        'freelancers-provisional-tax', 'how-to-reduce-tax-south-africa',
+        'paragraph-20-threshold', 'offline-first-security', 'sole-proprietor-vs-company-south-africa',
+    )
+    images = {article_art(slug, category)}
+    cards = []
+    for key in picks:
+        if key not in by_slug:
+            continue
+        article = by_slug[key]
+        image = article_art(key, article['category'])
+        if image not in images:
+            cards.append(build_card(article, related=True))
+            images.add(image)
+        if len(cards) == 3:
+            break
+    return '\n'.join(cards)
 
 
 def to_html(text):
@@ -242,10 +273,6 @@ def build_articles():
             new_articles_added = True
             print(f'  + Registered new article: {slug}')
 
-        # Get category colour from data (may have been manually set)
-        entry = next((a for a in data['articles'] if a['id'] == slug), {})
-        category_color = entry.get('categoryColor', cat_color)
-
         content, contents = contents_nav(to_html(raw_content))
 
         # Build FAQ schema (JSON-LD) and HTML block if FAQs exist
@@ -280,7 +307,7 @@ def build_articles():
 
         fields = {
             'TITLE': title, 'DESCRIPTION': description, 'KEYWORDS': keywords,
-            'CATEGORY': category, 'CATEGORY_COLOR': category_color, 'AUTHOR': author,
+            'CATEGORY': category, 'AUTHOR': author,
             'DATE_ISO': date_iso, 'DATE_FORMATTED': format_date(date_iso),
             'READ_TIME': read_time, 'SLUG': slug,
         }
