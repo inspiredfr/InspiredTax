@@ -1,3 +1,14 @@
+/* Keep the headline on two lines while DM Sans loads on narrow screens. */
+@font-face {
+  font-family: "Headline fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold");
+  font-weight: 600;
+  size-adjust: 94%;
+  ascent-override: 105.53%;
+  descent-override: 32.98%;
+  line-gap-override: 0%;
+}
+
 /* Table Bay */
 .hero {
   position: relative;
@@ -16,6 +27,7 @@
 .locale img { border-radius: 2px; box-shadow: 0 0 0 1px #ffffff24; }
 .locale span { display: block; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
 .hero h1 {
+  font-family: "DM Sans", "Headline fallback", system-ui, sans-serif;
   margin-block: 27px 24px;
   font-size: clamp(4rem, 6.79vw, 6.77rem);
   line-height: 1.02;

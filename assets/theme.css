@@ -14,6 +14,7 @@
   cursor: pointer;
   transition: background .2s, border-color .2s, color .2s;
 }
+[data-theme] .theme-switch[hidden] { display: grid !important; visibility: hidden; }
 .theme-switch[hidden], .theme-switch .moon, [data-theme="light"] .theme-switch .sun { display: none; }
 [data-theme="light"] .theme-switch .moon { display: block; }
 .theme-switch:hover { border-color: var(--gold); color: var(--gold); }
@@ -68,7 +69,7 @@
     --border: #16394559;
   }
   [data-theme="light"] .brand { color: var(--text); }
-  [data-theme="light"] .brand img { content: url("brand/mark-light.png"); }
+  [data-theme="light"] .brand img { content: url("brand/mark-light.webp"); }
   [data-theme="light"] .nav.scrolled, [data-theme="light"] .nav:has(.nav-menu[open]) {
     background: #fffdf9f2;
     backdrop-filter: blur(16px);
