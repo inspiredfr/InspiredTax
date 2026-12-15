@@ -333,35 +333,45 @@
 
     <section id="engine" class="section" aria-labelledby="example-title">
       <div class="wrap example">
-        <div>
+        <div class="example-intro">
           <p class="kicker">Worked example</p>
           <h2 id="example-title">Same income.<br><em>Different tax bill.</em></h2>
-          <p class="lede">Take a freelancer earning R862,000 a year. Compare the tax estimate with and without four qualifying deductions.</p>
-          <div class="scenario" role="group" aria-label="Deductions in this example" hidden>
-            <button type="button" aria-pressed="true" data-planned="yes">With deductions</button>
-            <button type="button" aria-pressed="false" data-planned="no">Without deductions</button>
-          </div>
-          <div class="comparison" aria-live="polite" aria-atomic="true">
-            <div><span>Tax difference</span><strong id="wf-saved">R106,650</strong></div>
-            <div><span>Effective rate</span><strong id="wf-rate">13.5%</strong></div>
-          </div>
-          <p class="fine-print">This example uses 2026/27 rates, the primary rebate and medical scheme credits for two members. Your eligibility and expenses will differ.</p>
+          <p class="lede">A freelancer earns R862,000 a year. <span id="example-hint">See how four qualifying deductions change their annual tax.</span></p>
         </div>
         <div class="statement" id="wf">
           <h3>Annual estimate <span>2026/27</span></h3>
           <dl>
             <div><dt>Gross income</dt><dd>R862,000</dd></div>
-            <div class="deduction"><dt>Retirement contributions</dt><dd data-without="R0">−R180,000</dd></div>
-            <div class="deduction"><dt>Home office</dt><dd data-without="R0">−R38,400</dd></div>
-            <div class="deduction"><dt>Vehicle and travel</dt><dd data-without="R0">−R41,200</dd></div>
-            <div class="deduction"><dt>Equipment wear and tear</dt><dd data-without="R0">−R22,800</dd></div>
-            <div class="subtotal"><dt>Taxable income</dt><dd data-without="R862,000">R579,600</dd></div>
-            <div><dt>Tax after primary rebate</dt><dd data-without="R232,213">R125,563</dd></div>
-            <div><dt>Medical scheme credits</dt><dd>−R9,024</dd></div>
-            <div class="total"><dt>Estimated tax</dt><dd data-without="R223,189">R116,539</dd></div>
           </dl>
-          <div class="rate-bar" aria-hidden="true"><i></i></div>
-          <p class="statement-note">As a share of gross income</p>
+          <div class="scenario" role="group" aria-label="Select deductions" hidden>
+            <span>Deductions</span>
+            <div>
+              <button type="button" aria-pressed="true" data-planned="yes" aria-label="Select all deductions">All</button>
+              <button type="button" aria-pressed="false" data-planned="no" aria-label="None of the deductions">None</button>
+            </div>
+          </div>
+          <dl>
+            <div class="deduction" data-amount="180000"><dt>Retirement contributions</dt><dd id="wf-retirement">−R180,000</dd></div>
+            <div class="deduction" data-amount="38400"><dt>Home office</dt><dd id="wf-office">−R38,400</dd></div>
+            <div class="deduction" data-amount="41200"><dt>Vehicle and travel</dt><dd id="wf-travel">−R41,200</dd></div>
+            <div class="deduction" data-amount="22800"><dt>Equipment wear and tear</dt><dd id="wf-equipment">−R22,800</dd></div>
+            <div class="subtotal"><dt>Taxable income</dt><dd id="wf-taxable">R579,600</dd></div>
+            <div><dt>Tax after primary rebate</dt><dd id="wf-rebated">R125,563</dd></div>
+            <div><dt>Medical scheme credits</dt><dd>−R9,024</dd></div>
+            <div class="total"><dt>Estimated tax</dt><dd id="wf-tax">R116,539</dd></div>
+          </dl>
+        </div>
+        <div class="example-results">
+          <div class="tax-chart">
+            <div class="tax-line">Tax without deductions <strong>R223,189</strong></div>
+            <div class="tax-line selected">Estimated tax <strong id="wf-selected">R116,539</strong></div>
+          </div>
+          <div class="comparison">
+            <div><span>Tax difference</span><strong id="wf-saved">R106,650</strong></div>
+            <div><span>Effective rate</span><strong id="wf-rate">13.5%</strong></div>
+          </div>
+          <p class="fine-print">This example uses <a href="articles/provisional-tax-calculator-south-africa.html#section-2">2026/27 tax rates</a>, the primary rebate and medical scheme credits for two members. Your eligibility and expenses will differ.</p>
+          <p class="sr-only" role="status" id="example-result"></p>
         </div>
       </div>
     </section>

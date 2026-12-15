@@ -370,52 +370,142 @@ dialog button:hover { background: var(--raised); border-color: var(--cyan); }
   #calc-theme-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
-/* Compare the two published 2026/27 illustrations. */
-.example { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px,7vw,108px); align-items: center; }
-.scenario {
-  padding: 5px;
-  display: flex;
-  width: fit-content;
-  max-width: 100%;
-  background: var(--deep);
-  border-radius: 30px;
-  border: 1px solid var(--line);
-  margin: 30px 0;
+/* 2026/27 worked example */
+.example {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "intro bill" "results bill";
+  gap: 34px clamp(36px,7vw,108px);
+  align-items: center;
 }
-.scenario button { font-size: .92rem; font-weight: 600; padding: 11px 20px; line-height: 1.2; min-height: 44px; border-radius: 24px; color: var(--dim); transition: background .2s; }
-.scenario button:hover { color: var(--text); }
-.scenario button[aria-pressed="true"] { background: var(--cyan); color: var(--deep); }
-.comparison { display: flex; align-items: flex-start; color: var(--dim); margin-block: 24px; }
+.example-intro { grid-area: intro; align-self: end; }
+.example-results { grid-area: results; align-self: start; }
+.tax-chart { max-width: 32rem; --share: 52.215%; }
+.tax-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 19px;
+  position: relative;
+  font-size: .95rem;
+  color: var(--dim);
+}
+.tax-line strong { font-variant-numeric: tabular-nums; font-weight: 620; }
+.tax-line::before, .tax-line::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 10px;
+  width: 100%;
+  border-radius: 20px;
+}
+.tax-line::before { background: var(--faint); }
+.tax-line.selected { color: var(--text); margin-top: 18px; }
+.tax-line.selected strong { color: var(--gold); }
+.tax-line.selected::before { background: repeating-linear-gradient(-45deg, var(--border) 0 1px, transparent 1px 5px); }
+.tax-line.selected::after { width: var(--share); background: var(--gold); transition: width .4s var(--ease); }
+.comparison { display: flex; align-items: flex-start; color: var(--dim); margin-block: 32px 24px; }
 .comparison > div { padding-right: clamp(18px,3vw,48px); font-size: .94rem; }
 .comparison > div + div { border-left: 1px solid var(--line); padding: 0 0 0 clamp(18px,3vw,48px); }
 .comparison strong { display: block; color: var(--text); font-size: clamp(1.85rem,3.25vw,3rem); letter-spacing: -.038em; font-weight: 580; line-height: 1.2; margin-top: 8px; font-variant-numeric: tabular-nums; }
 #wf-saved { color: var(--gold); min-width: 4.35em; }
 .fine-print { color: var(--faint); line-height: 1.6; font-size: .88rem; max-width: 57ch; }
-.statement { padding: clamp(24px,3.2vw,52px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
-.statement h3 { font-size: 1.34rem; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+.statement {
+  grid-area: bill;
+  padding: clamp(24px,3.2vw,52px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.statement h3 { font-size: 1.34rem; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
 .statement h3 span { font-size: .85rem; font-weight: 520; color: var(--faint); letter-spacing: .025em; }
-.statement dl > div { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; font-size: .99rem; margin: 0; padding: 8px 0; line-height: 1.4; color: var(--dim); }
-.statement dd { color: var(--text); font-weight: 560; margin: 0 0 0 auto; font-variant-numeric: tabular-nums; }
+.statement dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: .99rem;
+  padding: 8px 0;
+  line-height: 1.4;
+  color: var(--dim);
+}
+.statement dd { color: var(--text); font-weight: 560; margin: 0; font-variant-numeric: tabular-nums; }
+.scenario {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block: 12px 6px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  font-size: .97rem;
+  font-weight: 600;
+}
+.scenario > div {
+  display: flex;
+  padding: 3px;
+  background: var(--deep);
+  border-radius: 30px;
+  border: 1px solid var(--line);
+}
+.scenario button { min-height: 36px; font-size: .86rem; font-weight: 600; line-height: 1.2; min-width: 60px; border-radius: 24px; color: var(--dim); transition: background .2s; }
+.scenario button:hover { color: var(--text); }
+.scenario button[aria-pressed="true"] { background: var(--cyan); color: var(--deep); }
+.statement .deduction { position: relative; min-height: 46px; }
+.deduction label { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.deduction label::after { content: ""; position: absolute; inset: 0 -8px; border-radius: 8px; }
+.deduction label:hover::after { background: color-mix(in srgb, var(--cyan) 6%, transparent); }
+.deduction input {
+  appearance: none;
+  flex: none;
+  width: 21px;
+  height: 21px;
+  margin: 0;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  border: 1.5px solid var(--faint);
+  border-radius: 6px;
+}
+.deduction input:checked { background: var(--cyan); border-color: var(--cyan); }
+.deduction input:checked::before {
+  content: "";
+  width: 11px;
+  height: 6px;
+  border: solid var(--deep);
+  border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg);
+}
+@media (forced-colors: active) {
+  .deduction input { appearance: auto; }
+  .deduction input:checked::before { display: none; }
+}
 .statement .deduction dd { color: var(--cyan); }
-.statement.no-deductions .deduction dd { color: var(--faint); }
-.statement dl .subtotal,.statement dl .total { padding-top: 15px; border-top: 1px solid var(--line); margin-top: 14px; color: var(--text); font-weight: 590; }
-.statement dl .total { font-size: 1.18rem; align-items: baseline; }
+.deduction:has(input:not(:checked)) dd { color: var(--faint); text-decoration: line-through; }
+.statement dl .subtotal,.statement dl .total { padding-top: 16px; border-top: 1px solid var(--line); margin-top: 12px; color: var(--text); font-weight: 590; }
+.statement dl .total { font-size: 1.15rem; padding-bottom: 0; }
 .statement .total dd { color: var(--gold); font-size: clamp(1.55rem,2.3vw,2.2rem); letter-spacing: -.025em; }
-.rate-bar { margin-top: 6px; border-radius: 20px; background: #ffffff1a; }
-.rate-bar i { height: 8px; border-radius: inherit; display: block; width: 13.5%; background: var(--gold); transition: width .45s var(--ease); }
-.no-deductions .rate-bar i { width: 25.9%; }
-.statement-note { font-size: .83rem; margin-top: 8px; color: var(--faint); }
 @media (max-width: 940px) {
-  .example { grid-template-columns: 1fr; max-width: 620px; }
+  .example { grid-template-columns: 1fr; grid-template-areas: "intro" "bill" "results"; max-width: 580px; gap: 28px; }
+  .tax-chart { max-width: none; }
 }
 @media (max-width: 480px) {
   .statement { padding: 22px 18px; }
-  .statement dl > div { font-size: .876rem; gap: 6px; }
-  .statement h3 { font-size: 1.17rem; }
+  .statement dl > div { font-size: .88rem; gap: 8px; }
+  .deduction label { gap: 9px; }
+  .statement h3 { font-size: 1.18rem; margin-bottom: 12px; }
   .statement dl .total { font-size: .99rem; }
-  .scenario button { font-size: .84rem; padding: 11px 13px; }
+  .scenario { font-size: .88rem; padding-top: 12px; }
+  .scenario button { min-width: 54px; }
 }
-
+@media (max-width: 360px) {
+  .statement { padding: 20px 14px; }
+  .comparison > div { font-size: .85rem; }
+  .comparison strong { font-size: 1.65rem; }
+  .tax-line { font-size: .87rem; }
+}
 
 /* The lighthouse sits to the left of the copy, or below it on narrow screens. */
 .privacy {
@@ -541,7 +631,6 @@ dialog button:hover { background: var(--raised); border-color: var(--cyan); }
   [data-theme="light"] .dial::before { background: repeating-conic-gradient(#00685f88 0deg .18deg,transparent .25deg 2deg); }
   [data-theme="light"] .dial::after { border-color: #00685f30; }
   [data-theme="light"] .phone { box-shadow: inset 0 0 0 2px #1a2833,0 0 0 1px #020816,0 28px 52px #143e4524; }
-  [data-theme="light"] .rate-bar { background: var(--line); }
   [data-theme="light"] .download { background: #e9f3ef; }
   [data-theme="light"] .download::before,
   [data-theme="light"] .download::after { background: repeating-radial-gradient(circle,transparent 0 19px,#00685f55 19.3px, transparent 20px); }

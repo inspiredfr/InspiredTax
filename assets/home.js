@@ -294,27 +294,64 @@
 })();
 
 
+// The four fixed deductions in this example only span the 36% and 39%
+// bands. See the 2026/27 table in provisional-tax-calculator-south-africa.
 (() => {
   'use strict';
   const group = document.querySelector('.scenario');
-  const breakdown = document.querySelector('.statement');
-  const savings = document.querySelector('#wf-saved');
-  const rate = document.querySelector('#wf-rate');
-  const amounts = [...breakdown.querySelectorAll('[data-without]')];
-  for (const amount of amounts) amount.dataset.with = amount.textContent;
-  group.hidden = false;
+  const inputs = [...document.querySelectorAll('.deduction')].map(row => {
+    const term = row.querySelector('dt');
+    const label = document.createElement('label');
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.value = row.dataset.amount;
+    box.checked = true;
+    box.autocomplete = 'off';
+    box.setAttribute('aria-describedby', row.querySelector('dd').id);
+    label.append(box, term.textContent);
+    term.replaceChildren(label);
+    box.addEventListener('change', updateExample);
+    return box;
+  });
+  const gross = 862000;
+  const primary = 17820;
+  const credits = 376 * 2 * 12;
+  const rand = amount => 'R' + amount.toLocaleString('en-GB');
+  function afterRebate(income) {
+    const tax = income <= 695800
+      ? 125599 + (income - 530200) * 36 / 100
+      : 185215 + (income - 695800) * 39 / 100;
+    return tax - primary;
+  }
+  const baseline = afterRebate(gross) - credits;
+
+  function updateExample() {
+    const checked = inputs.filter(box => box.checked);
+    const taxable = gross - checked.reduce((sum, box) => sum + Number(box.value), 0);
+    const rebated = afterRebate(taxable);
+    const due = rebated - credits;
+    const difference = baseline - due;
+    const rate = (100 * due / gross).toFixed(1) + '%';
+    group.querySelector('[data-planned=yes]').setAttribute('aria-pressed', checked.length === inputs.length);
+    group.querySelector('[data-planned=no]').setAttribute('aria-pressed', !checked.length);
+    document.querySelector('#wf-taxable').textContent = rand(taxable);
+    document.querySelector('#wf-rebated').textContent = rand(rebated);
+    document.querySelector('#wf-tax').textContent = rand(due);
+    document.querySelector('#wf-selected').textContent = rand(due);
+    document.querySelector('#wf-saved').textContent = rand(difference);
+    document.querySelector('#wf-rate').textContent = rate;
+    document.querySelector('.tax-chart').style.setProperty('--share', (100 * due / baseline) + '%');
+    document.querySelector('#example-result').textContent =
+      'Estimated annual tax ' + rand(due) + '. Difference ' + rand(difference) + '. Effective rate ' + rate + '.';
+  }
+
   group.addEventListener('click', event => {
     const choice = event.target.closest('button');
     if (!choice) return;
-    const planned = choice.dataset.planned === 'yes';
-    for (const button of group.querySelectorAll('button')) {
-      button.setAttribute('aria-pressed', button === choice);
-    }
-    for (const amount of amounts) {
-      amount.textContent = planned ? amount.dataset.with : amount.dataset.without;
-    }
-    breakdown.classList.toggle('no-deductions', !planned);
-    savings.textContent = planned ? 'R106,650' : 'R0';
-    rate.textContent = planned ? '13.5%' : '25.9%';
+    inputs.forEach(input => { input.checked = choice.dataset.planned === 'yes'; });
+    updateExample();
   });
+  group.hidden = false;
+  document.querySelector('#example-hint').textContent =
+    'Select any combination of qualifying deductions to see how their tax changes.';
 })();
