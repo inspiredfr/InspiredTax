@@ -97,6 +97,10 @@ template changes. The scheduled workflow also handles the library and sitemap.
   and local search. `assets/read.css` handles the library, articles, guides,
   policies and FAQs. Keep the older URLs in `content/faq/` and
   `content/guides/` in sync with the main pages, including relative paths.
+- `assets/theme.js` and `assets/theme.css` manage the sunset and daylight
+  palettes. The website stores the choice in `inspiredtax-theme` on the
+  visitor's device. Both themes use a wide Table Bay scene and a smaller
+  version up to 600px. Keep the preload in sync with the CSS breakpoints.
 - The 1200 × 630 JPEG at `assets/brand/share.jpg` is a screenshot of
   `templates/share-card.html` at that viewport, after the fonts load.
   The invitation and support pages have their own square preview.
@@ -104,7 +108,7 @@ template changes. The scheduled workflow also handles the library and sitemap.
 ## Calculators and the app
 
 `index.html` links directly to each light calculator. With JavaScript and
-dialog support, `assets/home.js` opens the corresponding dark page and loads
+dialog support, `assets/home.js` chooses the current theme and loads
 `assets/calculator.css` inside the frame. Both variants use the same control
 IDs so a theme change can retain the current inputs. Closing the dialog clears
 the temporary values. Standalone calculators live in `calculators/`. The
@@ -114,3 +118,21 @@ Test an input, a conditional field, a theme change and closing with Escape
 when changing the calculator interface. Verify that a fresh visit starts
 with the default values. App links go through `get/`, which holds the
 Google Play launch setting and the installation steps for invited testers.
+
+## Homepage checks
+
+- The app tour pairs each `data-screen` value with a still and a short clip in
+  `assets/app/`. Verify the still with reduced motion enabled, then try the
+  video, swiping the phone and changing screens in the enlarged preview.
+- The calendar follows South African time and moves weekend deadlines back
+  to Friday. Confirm any exceptional public holidays or extensions against
+  the SARS calendar. The download includes the two payments and the
+  optional top-up as all-day events.
+- The worked example stays on 2026/27 rates. Its four fixed expenses put
+  taxable income between R579,600 and R862,000. If those figures change,
+  check the applicable brackets, primary rebate and medical credits in
+  `assets/home.js`. Update the fallback figures in `index.html` too. With
+  all expenses selected the estimate is R116,539. With none it is R223,189.
+- Print the example and dates with a mix of expenses selected. Check that
+  only the included expenses appear. Printing the FAQ includes answers
+  for the current search results and preserves the reader's open questions.

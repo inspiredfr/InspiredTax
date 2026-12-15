@@ -17,6 +17,9 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.ids = []
+        self.references = []
+        self.screens = []
+        self.calculators = {}
         self.links = []
         self.cards = []
         self.in_schema = False
@@ -27,6 +30,13 @@ class Page(HTMLParser):
         attrs = dict(attrs)
         if 'id' in attrs:
             self.ids.append(attrs['id'])
+        for key in ('aria-labelledby', 'aria-describedby', 'aria-controls', 'for'):
+            if attrs.get(key):
+                self.references.extend(attrs[key].split())
+        if 'data-screen' in attrs:
+            self.screens.append(attrs['data-screen'])
+        if 'data-calculator' in attrs:
+            self.calculators[attrs['data-calculator']] = attrs['href']
         if tag == 'a' and 'data-topic' in attrs:
             self.cards.append(attrs['href'])
         for key in ('href', 'src', 'poster'):
@@ -77,6 +87,8 @@ class SiteTest(unittest.TestCase):
         for path, page in self.pages.items():
             with self.subTest(page=str(path)):
                 self.assertEqual(len(page.ids), len(set(page.ids)), 'duplicate id')
+                for element_id in page.references:
+                    self.assertIn(element_id, page.ids, f'{path} refers to #{element_id}')
                 for href in page.links:
                     self.check_link(path, href)
         for css in (ROOT / 'assets').glob('*.css'):
@@ -85,6 +97,20 @@ class SiteTest(unittest.TestCase):
         sitemap = ElementTree.parse(ROOT / 'sitemap.xml')
         for loc in sitemap.findall('.//{*}loc'):
             self.check_link('sitemap.xml', loc.text)
+
+    def test_app_tour_and_calculator_assets(self):
+        home = self.pages[Path('index.html')]
+        self.assertTrue(home.screens)
+        self.assertEqual(len(home.screens), len(set(home.screens)))
+        for screen in home.screens:
+            for extension in ('jpg', 'webm'):
+                self.check_link('index.html', f'assets/app/phone-{screen}.{extension}')
+        self.assertEqual(set(home.calculators), {'home-office', 'medical', 'retirement'})
+        for name, fallback in home.calculators.items():
+            self.assertEqual(fallback, f'calculators/{name}-light.html')
+            dark = self.pages[Path(f'calculators/{name}-dark.html')]
+            self.assertCountEqual(self.pages[Path(fallback)].ids, dark.ids,
+                                  f'Controls must match when switching {name} themes')
 
     def test_library_and_related_links(self):
         pages = {p.name for p in self.pages if p.parent == Path('articles') and p.name != 'index.html'}
