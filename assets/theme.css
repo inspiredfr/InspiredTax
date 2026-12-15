@@ -71,7 +71,7 @@
   [data-theme="light"] .brand { color: var(--text); }
   [data-theme="light"] .brand img { content: url("brand/mark-light.webp"); }
   [data-theme="light"] .nav.scrolled, [data-theme="light"] .nav:has(.nav-menu[open]) {
-    background: #fffdf9f2;
+    background: #fffdf9fa;
     backdrop-filter: blur(16px);
   }
   [data-theme="light"] .home .nav { border-color: var(--line); }
