@@ -31,3 +31,11 @@
     window.addEventListener('resize', updateNav);
   }
 })();
+
+// Deep links such as the pricing link should reveal their answer on arrival.
+function revealAnswer() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches('details.faq')) target.open = true;
+}
+revealAnswer();
+window.addEventListener('hashchange', revealAnswer);
