@@ -302,3 +302,39 @@ a,button,summary { -webkit-tap-highlight-color: transparent; touch-action: manip
 .faq .faq-body { padding: 0 28px 23px 0; margin-top: -6px; }
 .faq-body p,.page-body .faq-body p { font-size: 1rem; line-height: 1.7; color: var(--dim); margin: 0; }
 .faq-body p+p { margin-top: .8em; }
+
+@media print {
+  :root {
+    color-scheme: light;
+    --text: #09263a;
+    --dim: #253d4d;
+    --faint: #445967;
+    --cyan: #00685f;
+    --gold: #9a4112;
+    --ink: white;
+    --deep: white;
+    --panel: white;
+    --raised: #edf1f3;
+    --line: #bfccd4;
+  }
+  body { font-size: 11pt; }
+  .wrap,.narrow { width: 100%; max-width: none; }
+  .nav,.home .nav {
+    position: static;
+    box-shadow: none;
+    margin: 0;
+    border-color: var(--line);
+    background: white;
+    padding-bottom: 10pt;
+  }
+  .nav-inner { min-height: 0; }
+  .nav-inner::after { content: "inspiredtax.co.za"; font-size: 11pt; color: var(--dim); }
+  .nav-inner .brand { color: var(--text); gap: 6pt; font-size: 16pt; }
+  .nav-inner .brand img { filter: brightness(.42); width: 17pt; height: 23pt; }
+  .nav-links,.nav-tools,.nav-menu,.nav-progress,.foot-grid,.foot-bottom a,.btn,.skip,.icon { display: none !important; }
+  .footer { padding: 0; margin-top: 10pt; break-before: avoid; }
+  .foot-bottom { display: flex; flex-flow: row wrap; justify-content: space-between; padding: 7pt 0 0; border: 0; font-size: 9pt; }
+  .foot-bottom span:nth-child(2) { width: auto; }
+  h1,h2,h3,summary { break-after: avoid; }
+  p,li { orphans: 2; widows: 2; }
+}

@@ -423,6 +423,17 @@ dialog button:hover { background: var(--raised); border-color: var(--cyan); }
 .comparison strong { display: block; color: var(--text); font-size: clamp(1.85rem,3.25vw,3rem); letter-spacing: -.038em; font-weight: 580; line-height: 1.2; margin-top: 8px; font-variant-numeric: tabular-nums; }
 #wf-saved { color: var(--gold); min-width: 4.35em; }
 .fine-print { color: var(--faint); line-height: 1.6; font-size: .88rem; max-width: 57ch; }
+#print-example {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  margin-top: 10px;
+  color: var(--cyan);
+  font-weight: 600;
+  font-size: .92rem;
+}
+#print-example:hover { text-decoration: underline; text-underline-offset: .22em; }
 .statement {
   grid-area: bill;
   padding: clamp(24px,3.2vw,52px);
@@ -678,4 +689,42 @@ dialog button:hover { background: var(--raised); border-color: var(--cyan); }
 }
 @media screen and (max-width: 740px) {
   [data-theme="light"] .vista::after { background: linear-gradient(#fff8ea 0%, #fff8eaea 14%,transparent 35%); }
+}
+
+/* A short, printable summary keeps the visitor's current selection. */
+@media print {
+  .hero,.section:not(#engine),.days-left,.scenario,.deduction input,
+  #example-hint,#print-example { display: none !important; }
+  .calendar { background: white; border-top: 0; }
+  .calendar-inner { display: block; padding: 14pt 0; }
+  .calendar-intro,.calendar-intro > div { display: flex; align-items: baseline; justify-content: space-between; width: 100%; }
+  .calendar-intro h2 { font-size: 15pt; }
+  .calendar-intro p { margin: 0; font-size: 10pt; }
+  .year { display: grid; margin-top: 10pt; }
+  .year li,.year li.next { font-size: 9pt; padding: 0; gap: 3pt; flex-direction: column; align-items: center; }
+  .year li + li { border-left: 1px solid var(--line); }
+  .year time { font-size: 11pt; }
+  .year li::before,.year time::after { display: none; }
+  #engine { padding: 16pt 0 0; }
+  .example { display: block; max-width: none; }
+  .example .kicker { font-size: 8pt; margin-bottom: 6pt; }
+  #example-title { font-size: 20pt; }
+  #example-title br { display: none; }
+  #example-title em { margin-left: .2em; }
+  .example .lede { margin: 4pt 0 10pt; font-size: 11pt; }
+  .statement { padding: 12pt 16pt; border-radius: 9pt; }
+  .statement h3 { margin-bottom: 5pt; font-size: 12pt; }
+  .statement dl > div { padding: 3pt 0; font-size: 10.5pt; min-height: 0; }
+  .statement dl .subtotal,.statement dl .total { margin-top: 4pt; padding-top: 6pt; }
+  .statement .total dd { font-size: 16pt; }
+  .deduction:has(input:not(:checked)) { display: none; }
+  .example-results { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt 24pt; align-items: center; margin: 16pt 0 0; }
+  .tax-line { font-size: 9.5pt; padding-bottom: 9pt; }
+  .tax-line.selected { margin-top: 6pt; }
+  .tax-line::before,.tax-line::after { print-color-adjust: exact; height: 5pt; }
+  .comparison { margin: 0; justify-content: space-between; }
+  .comparison > div { font-size: 10pt; padding-right: 12pt; }
+  .comparison > div + div { padding-left: 14pt; }
+  .comparison strong { font-size: 17pt; }
+  .fine-print { grid-column: 1 / -1; max-width: none; font-size: 9.5pt; }
 }

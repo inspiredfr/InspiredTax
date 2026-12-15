@@ -209,7 +209,7 @@ img[src$="lighthouse.jpg"]:not(.lighthouse) { object-position: 4% center; }
   .related .cover { height: 100%; width: 100%; }
   [data-filter=article] .search-box { flex-basis: 100%; }
 }
-@media (max-width: 740px) {
+@media screen and (max-width: 740px) {
   .page-art { width: 100%; height: 40vw; top: auto; object-position: center; mask-image: linear-gradient(transparent, #000 60%); }
   .page-head { padding-block: 44px calc(40vw + 14px); }
   .page-head h1,.page-head .lede { width: 100%; }
@@ -236,7 +236,7 @@ img[src$="lighthouse.jpg"]:not(.lighthouse) { object-position: 4% center; }
   .related .article-card .cover { height: auto; }
 }
 /* Keep the first result prominent and subsequent titles close together on phones. */
-@media (max-width: 740px) {
+@media screen and (max-width: 740px) {
   .library { gap: 16px; }
   .library .article-card:not([hidden]) ~ .article-card {
     display: grid;
@@ -251,13 +251,37 @@ img[src$="lighthouse.jpg"]:not(.lighthouse) { object-position: 4% center; }
   .library .article-card:not([hidden]) ~ .article-card .card-meta { padding-top: 12px; font-size: .8rem; }
 }
 @media print {
-  :root { color-scheme: light; --text: #111; --dim: #222; --faint: #333; --cyan: #03536b; --gold: #333; --panel: #fff; --deep: #fff; --ink: #fff; --raised: #eee; --line: #ccc; }
-  .nav,.page-art,.article-aside,.article-cover,.footer,.related,.faq-nav,.filter-bar,.toc,.btn { display: none !important; }
-  .wrap,.narrow,.page-head h1,.page-head .lede { width: 100%; }
-  .article-shell,.article-intro,.guide-grid,.faq-layout { display: block; }
-  .page-head,.article-head,.page-body { padding: 16pt 0; }
-  .article-head h1 { font-size: 22pt; }
-  .article,.guide-sec { font-size: 11pt; }
-  h1,h2,h3 { break-after: avoid; }
-  table,blockquote,.author-bio { break-inside: avoid; }
+  .page-art,.article-aside,.article-cover,.related,.faq-nav,.filter-bar,
+  .toc,.crumbs,.ab-mark,.article-card .cover { display: none !important; }
+  .article-shell,.article-intro,.guide-grid,.faq-layout,.library { display: block; }
+  .page-head,.article-head { padding: 11pt 0; }
+  .page-body { padding: 10pt 0 0; }
+  .page-head .kicker { margin-bottom: 6pt; }
+  .page-head h1,.article-head h1 { font-size: 21pt; width: 100%; }
+  .page-head .lede,.article-head .lede { width: 100%; max-width: none; margin-top: 6pt; font-size: 11pt; }
+  .article-meta { margin-top: 10pt; font-size: 9pt; }
+  .article,.guide-sec { font-size: 11pt; line-height: 1.5; }
+  .page-body h2 { font-size: 13.5pt; }
+  .guide-sec h2 { margin-bottom: 5pt; }
+  .guide-sec { line-height: 1.45; }
+  .article h3 { font-size: 12pt; margin-top: 12pt; }
+  .article h2,.guide-sec + .guide-sec { margin-top: 8pt; padding-top: 8pt; }
+  .article p,.article ul,.article ol { margin-bottom: 8pt; }
+  .article table,.article blockquote,.article pre { font-size: 10pt; margin: 10pt 0; }
+  .article th,.article td { padding: 5pt 8pt; }
+  .article-faq,.author-bio,.article-disclaimer { margin-top: 16pt; }
+  .author-bio { padding: 10pt; }
+  .author-bio p,.ab-role { font-size: 10pt; }
+  .faq::details-content { content-visibility: visible; }
+  .faq summary { padding: 6pt 0 3pt; font-size: 11.5pt; }
+  .faq summary::after { display: none; }
+  .faq .faq-body { margin: 0; padding: 0 0 6pt; }
+  .page-body .faq-body p { font-size: 10.5pt; line-height: 1.42; }
+  .library .article-card { display: block; border: none; border-bottom: 1px solid var(--line); border-radius: 0; }
+  .library .article-card .card-body { display: grid; grid-template-columns: 88pt 1fr auto; align-items: center; gap: 9pt; padding: 3.5pt 0; }
+  .library .article-card .category { margin: 0; font-size: 8pt; letter-spacing: .04em; }
+  .library .article-card .card-body h2 { font-size: 10pt; }
+  .library .article-card .card-body p { display: none; }
+  .card-meta { padding: 0; font-size: 8pt; }
+  tr,blockquote,.author-bio,.faq,.article-card { break-inside: avoid; }
 }

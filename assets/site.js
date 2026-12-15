@@ -124,3 +124,18 @@ document.querySelectorAll('[data-filter]').forEach(root => {
   markSection();
   window.addEventListener('scroll', markSection, { passive: true });
 })();
+
+// Include answers in the printed copy without changing the reader's view.
+if (document.querySelector('.page-body .faq')) {
+  let expanded = [];
+  window.addEventListener('beforeprint', () => {
+    for (const answer of document.querySelectorAll('.faq:not([hidden]):not([open])')) {
+      expanded.push(answer);
+      answer.open = true;
+    }
+  });
+  window.addEventListener('afterprint', () => {
+    for (const answer of expanded) answer.open = false;
+    expanded = [];
+  });
+}

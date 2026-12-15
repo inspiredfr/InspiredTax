@@ -351,6 +351,11 @@
     inputs.forEach(input => { input.checked = choice.dataset.planned === 'yes'; });
     updateExample();
   });
+  const printButton = document.querySelector('#print-example');
+  if (window.print) {
+    printButton.hidden = false;
+    printButton.addEventListener('click', () => window.print());
+  }
   group.hidden = false;
   document.querySelector('#example-hint').textContent =
     'Select any combination of qualifying deductions to see how their tax changes.';
