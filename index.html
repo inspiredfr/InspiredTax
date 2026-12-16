@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-ZA" id="top">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#04060F">
+  <meta name="theme-color" content="#041529">
   <meta name="color-scheme" content="dark">
 
   <title>InspiredTax — Provisional and Income Tax App for South Africa</title>
@@ -12,9 +12,6 @@
   <meta name="author" content="Allan Lombard, InspiredTax">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://inspiredtax.co.za/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/brand/favicon-light-32.png" sizes="32x32" media="(prefers-color-scheme: light)">
   <link rel="icon" href="assets/brand/favicon-dark-32.png" sizes="32x32" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="assets/brand/favicon.ico">
@@ -23,7 +20,9 @@
   <meta property="og:url" content="https://inspiredtax.co.za/">
   <meta property="og:title" content="InspiredTax — your SA tax, worked out on your phone">
   <meta property="og:description" content="Know what to pay SARS before the deadline. Income tax and provisional tax for South Africans who work out their own, on your Android phone — encrypted, with your figures kept there.">
-  <meta property="og:image" content="https://inspiredtax.co.za/og.jpg">
+  <meta property="og:image" content="https://inspiredtax.co.za/assets/brand/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="InspiredTax. Know your tax. Stay ahead. South African tax planning for Android.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="en_ZA">
@@ -31,8 +30,9 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="InspiredTax — your SA tax, worked out on your phone">
-  <meta name="twitter:description" content="Income tax and provisional tax for South Africans who work out their own. On your Android phone; your figures stay there.">
-  <meta name="twitter:image" content="https://inspiredtax.co.za/og.jpg">
+  <meta name="twitter:description" content="Estimate your South African income tax and provisional payments on Android. Your figures stay on your phone.">
+  <meta name="twitter:image" content="https://inspiredtax.co.za/assets/brand/share.jpg">
+  <meta name="twitter:image:alt" content="InspiredTax. Know your tax. Stay ahead. South African tax planning for Android.">
 
   <script type="application/ld+json">
   {
@@ -106,699 +106,431 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "When are the IRP6 provisional tax deadlines?", "acceptedAnswer": { "@type": "Answer", "text": "Period 1 is due by 31 August, halfway through the tax year. Period 2 is due by the last day of February. When a due date falls on a weekend, pay by the last business day before it (for example Friday 26 February 2027)." } },
-      { "@type": "Question", "name": "Does InspiredTax work offline?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, every calculation runs on the phone and needs no connection. Starting the free trial and buying a plan need one. There is no InspiredTax account and no server holding your tax data." } },
-      { "@type": "Question", "name": "What is the paragraph 20 underestimation penalty?", "acceptedAnswer": { "@type": "Answer", "text": "Paragraph 20 of the Fourth Schedule imposes a penalty when your estimate is too low relative to your actual tax profile." } },
-      { "@type": "Question", "name": "How much of my retirement contributions can I deduct?", "acceptedAnswer": { "@type": "Answer", "text": "For 2026/27 the section 11F limit is the lowest of R430,000, 27.5% of the greater of qualifying remuneration or taxable income, and qualifying taxable income excluding taxable capital gains. Excess contributions can carry forward." } }
+      {
+        "@type": "Question",
+        "name": "When are the IRP6 provisional tax deadlines?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For individuals, the first payment is due by 31 August and the second by the last day of February. If a deadline falls on a weekend or public holiday, pay by the preceding business day. For 2026/27, the second payment is due on Friday 26 February 2027. An optional top-up by the last business day of September can limit interest on a shortfall. See the deadline guide."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much of my retirement contributions can I deduct?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For 2026/27 the section 11F limit is the lowest of R430,000, 27.5% of the greater of qualifying remuneration or taxable income, and qualifying taxable income excluding taxable capital gains. Excess contributions can carry forward. Try the retirement deduction calculator."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the paragraph 20 underestimation penalty?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If your second provisional estimate is too low, SARS can charge a penalty of 20% of the tax shortfall calculated under paragraph 20 of the Fourth Schedule. The threshold depends on your circumstances. Read how the test works."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does InspiredTax work offline?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can calculate tax, save your figures and export them without a connection. You’ll need an internet connection to start a trial or to buy or restore a plan."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can InspiredTax file my return?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "InspiredTax estimates your tax and gives you ITR12 figures to copy into SARS eFiling. You or your tax practitioner still submit the return. The app provides general guidance and is independent of SARS."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What’s free in the app?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Salary, PAYE, retirement income and retirement contributions are free. The seven-day Premium trial needs no payment details and ends automatically. See the plans and pricing for full terms."
+        }
+      }
     ]
   }
   </script>
 
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="assets/theme.js" data-scenery></script>
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/home.css">
+  <link rel="stylesheet" href="assets/theme.css">
 </head>
 
-<body>
-
-  <!-- ================================ NAV ================================ -->
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
   <nav class="nav" aria-label="Main">
     <div class="wrap nav-inner">
-      <a class="brand" href="./" aria-label="InspiredTax home">
-        <img class="brand-mark" src="assets/brand/mark-dark.png" alt="InspiredTax" width="32" height="44">
-        <span class="brand-name">Inspired<span class="b2">Tax</span></span>
-      </a>
-
-      <div class="nav-links">
-        <a href="#tour">The app</a>
-        <a href="#engine">Deductions</a>
-        <a href="#calculators">Calculators</a>
-        <a href="#articles">Insights</a>
-        <a href="guides/tax-guide.html">Tax guide</a>
-        <a class="btn btn-primary nav-cta" href="get/">Get the app</a>
-      </div>
-
-      <button id="nav-burger" class="nav-burger" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
+        <a class="brand" href="./" aria-label="InspiredTax home">
+          <img src="assets/brand/mark-dark.webp" alt="" width="31" height="42">
+          <span>Inspired<span>Tax</span></span>
+        </a>
+        <div class="nav-links">
+          <a href="#tour">The app</a>
+          <a href="#calculators">Calculators</a>
+          <a href="articles/">Articles</a>
+          <a href="guides/tax-guide.html">Tax guide</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="nav-tools">
+          <button type="button" class="theme-switch" aria-label="Switch to light mode" hidden>
+            <svg class="icon sun" aria-hidden="true"><use href="assets/icons.svg#sun"/></svg>
+            <svg class="icon moon" aria-hidden="true"><use href="assets/icons.svg#moon"/></svg>
+          </button>
+          <a class="btn nav-cta" href="get/">Get the app <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"/></svg></a>
+        </div>
+        <details class="nav-menu" id="nav-menu">
+          <summary aria-label="Navigation menu"><span></span><span></span></summary>
+          <div class="nav-panel">
+            <a href="#tour">The app</a>
+            <a href="#calculators">Calculators</a>
+            <a href="articles/">Articles</a>
+            <a href="guides/tax-guide.html">Tax guide</a>
+            <a href="#faq">FAQ</a>
+            <a href="faq/app-faq.html">App FAQ</a>
+            <a href="support/">Support</a>
+          </div>
+        </details>
     </div>
     <div class="nav-progress" aria-hidden="true"></div>
   </nav>
-  <div id="nav-panel" class="nav-panel">
-    <a href="#tour">The app</a>
-    <a href="#engine">Deductions</a>
-    <a href="#calculators">Calculators</a>
-    <a href="#articles">Insights</a>
-    <a href="faq/tax-faq.html">Tax FAQ</a>
-    <a href="faq/app-faq.html">App FAQ</a>
-    <a href="guides/tax-guide.html">Tax guide</a>
-    <a class="btn btn-primary" href="get/">Get the app</a>
-  </div>
 
-  <!-- ================================ HERO =============================== -->
-  <header class="hero">
-    <canvas id="hero-fx" aria-hidden="true"></canvas>
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <span class="hero-badge">
-          <span class="dot"></span>
-          Built for South African provisional taxpayers
-          <span class="hb-tag">2026/27 tables</span>
-        </span>
-
-        <h1>
-          <span class="line"><span>Know your</span></span>
-          <span class="line"><span><span class="sr-only">SARS bill</span><span class="swap" aria-hidden="true"><i>SARS bill</i><i>IRP6 estimate</i><i>penalty risk</i><i>real tax rate</i></span></span></span>
-          <span class="line"><span>before SARS does.</span></span>
-        </h1>
-
-        <p class="hero-sub">Income tax and provisional tax for South Africans who work out their own — freelancers, contractors, landlords and anyone whose tax PAYE doesn't settle. See what to pay at each deadline, model a deduction <b>before</b> you spend it, and catch underestimation risk early. On your Android phone, with your figures kept there.</p>
-
-        <div class="hero-ctas">
-          <a class="btn btn-primary btn-lg" href="get/">
-            Get the app
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
-          </a>
-          <a class="btn btn-ghost btn-lg" href="#calculators">Try the free calculators</a>
-        </div>
-
-        <div class="trust-row">
-          <span><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Calculates offline</span>
-          <span><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Encrypted with your PIN</span>
-          <span><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>No ads, no tracking</span>
-        </div>
-      </div>
-
-      <div class="phone-stage" id="hero-device">
-        <div class="phone-glow" aria-hidden="true"></div>
-
-        <div class="float-pill p1" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#5DF2B8" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-          Encrypted with your PIN
-        </div>
-        <div class="float-pill p2" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#F2A32B" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M4.93 19h14.14c1.54 0 2.5-1.67 1.73-3L13.3 5.88a2 2 0 00-3.6 0L3.2 16c-.77 1.33.19 3 1.73 3z"/></svg>
-          Calculates offline
-        </div>
-
-        <div class="phone real" role="img" aria-label="InspiredTax screens with sample figures: the Dashboard showing tax payable and the balance owed to SARS, the deductions page, and provisional tax with the next payment date.">
-              <div class="phone-screen real">
-                <div class="scr on" data-bloom="rgba(26,221,227,.22)"><video muted playsinline preload="none" poster="assets/app/phone-dashboard.jpg" width="576" height="1280"><source src="assets/app/phone-dashboard.webm" type="video/webm"></video></div>
-                <div class="scr" data-bloom="rgba(155,123,255,.24)"><video muted playsinline preload="none" poster="assets/app/phone-deductions.jpg" width="576" height="1280"><source src="assets/app/phone-deductions.webm" type="video/webm"></video></div>
-                <div class="scr" data-bloom="rgba(242,100,170,.22)"><video muted playsinline preload="none" poster="assets/app/phone-provisional.jpg" width="576" height="1280"><source src="assets/app/phone-provisional.webm" type="video/webm"></video></div>
-              </div>
-            </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- ============================== TICKER =============================== -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span class="tick c"><b>27.5%</b><span>s11F retirement limit</span></span>
-      <span class="tick"><b>R430,000</b><span>annual s11F cap</span></span>
-      <span class="tick a"><b>20%</b><span>paragraph 20 penalty</span></span>
-      <span class="tick b"><b>31 Aug</b><span>IRP6 Period 1</span></span>
-      <span class="tick"><b>End Feb</b><span>IRP6 Period 2</span></span>
-      <span class="tick e"><b>9</b><span>deduction areas</span></span>
-      <span class="tick v"><b>R17,820</b><span>primary rebate</span></span>
-      <span class="tick"><b>10%</b><span>late-payment penalty</span></span>
-      <span class="tick c"><b>0</b><span>bytes sent to a server</span></span>
-    </div>
-  </div>
-
-  <!-- ========================== TAX YEAR CLOCK =========================== -->
-  <section class="band band-2 grid-tex" aria-labelledby="clock-title">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <span class="kicker">The compliance year</span>
-        <h2 id="clock-title" class="split">Two deadlines decide your entire tax year.</h2>
-        <p>Update your income and deductions through the year to see how they affect your next provisional tax estimate.</p>
-      </div>
-
-      <div class="timeline-wrap" data-reveal="scale">
-        <div class="tl-head">
-          <div>
-            <h3>Tax year <span class="num" id="tl-year">2026/27</span></h3>
-            <p>1 March to the last day of February · provisional cycle for individuals</p>
+  <main id="main">
+    <header class="hero">
+      <div class="vista" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="locale"><img src="assets/brand/za.svg" width="24" height="16" alt=""> South Africa <span></span> 2026/27 tax year</p>
+          <h1>Know your tax.<br><em>Stay ahead.</em></h1>
+          <p class="hero-intro">Estimate what you owe SARS, find deductions and plan your provisional tax payments. All on your Android phone.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="get/"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#android"/></svg> Get the app</a>
+            <a class="btn btn-ghost" href="#calculators"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calculator"/></svg> Free calculators</a>
           </div>
-          <div class="tl-count">
-            <b class="num" id="tl-days">0</b>
-            <span id="tl-next-label">days to the next deadline</span>
-          </div>
-        </div>
-
-        <div class="tl" id="tl">
-          <div class="tl-rail">
-            <div class="tl-track"><div class="tl-prog" id="tl-prog"></div></div>
-            <div class="tl-now" id="tl-now" style="left:0%"></div>
-            <div class="tl-marks" id="tl-marks"></div>
-          </div>
-          <div class="tl-list" id="tl-list"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================ PRODUCT TOUR =========================== -->
-  <section id="tour" class="tour" aria-labelledby="tour-title">
-    <div class="bloom" style="width:620px;height:620px;top:-6%;left:-14%;background:#0B52DA;opacity:.28"></div>
-    <div class="wrap">
-      <div class="sec-head sec-head--left" data-reveal style="max-width:640px">
-        <span class="kicker">Inside the app</span>
-        <h2 id="tour-title">A tax engine that fits in one hand.</h2>
-        <p>Four screens do the work of a spreadsheet, an accountant's email thread and a very bad February.</p>
-      </div>
-
-      <div class="tour-grid">
-        <div class="tour-panels">
-          <article class="tour-panel active" style="--panel-c:#1ADDE3">
-            <span class="idx num">01 — Dashboard</span>
-            <h3>The whole year, not one deadline</h3>
-            <p>One figure, updated every time you add income or a deduction: what you will owe SARS if the year ended today. No month-end reconciliation, no waiting for an assessment.</p>
-            <div class="pill-list">
-              <span class="pill"><i></i>Live liability</span>
-              <span class="pill"><i></i>Period 1 &amp; 2 split</span>
-              <span class="pill"><i></i>Effective rate</span>
-            </div>
-          </article>
-
-          <article class="tour-panel" style="--panel-c:#21C97A">
-            <span class="idx num">02 — Income</span>
-            <h3>Every rand, categorised on capture</h3>
-            <p>Retainers, once-off projects, royalties, rental, interest. Each source carries its own treatment, so the estimate holds up when SARS asks how you arrived at it.</p>
-            <div class="pill-list">
-              <span class="pill"><i></i>Multi-source</span>
-              <span class="pill"><i></i>Exempt interest tracked</span>
-              <span class="pill"><i></i>Year-to-date pacing</span>
-            </div>
-          </article>
-
-          <article class="tour-panel" style="--panel-c:#9B7BFF">
-            <span class="idx num">03 — Deductions</span>
-            <h3>Model it before you spend it</h3>
-            <p>Nine deduction areas, on this year's SARS tables. Move a number and watch the liability move with it — before the money leaves your account, not after.</p>
-            <div class="pill-list">
-              <span class="pill"><i></i>s11F · 27.5% / R430k</span>
-              <span class="pill"><i></i>Home office floor area</span>
-              <span class="pill"><i></i>Wear &amp; tear schedules</span>
-            </div>
-          </article>
-
-          <article class="tour-panel" style="--panel-c:#F2A32B">
-            <span class="idx num">04 — Tax &amp; penalties</span>
-            <h3>Penalty maths, done before SARS does it</h3>
-            <p>The paragraph 20 test, the basic amount comparison and the 90% band, checked against your live estimate. You find out you are short in October, not in an assessment two years later.</p>
-            <div class="pill-list">
-              <span class="pill"><i></i>Paragraph 20 buffer</span>
-              <span class="pill"><i></i>Basic amount test</span>
-              <span class="pill"><i></i>Audit-risk flags</span>
-            </div>
-          </article>
-        </div>
-
-        <div class="tour-sticky">
-          <div class="phone-stage" id="tour-device">
-            <div class="phone-glow" aria-hidden="true"></div>
-            <div class="phone real" role="img" aria-label="Four InspiredTax screens with sample figures: Dashboard, Income, Deductions, and the provisional tax penalty check.">
-              <div class="phone-screen real">
-                <div class="scr on" data-bloom="rgba(26,221,227,.22)"><video muted playsinline preload="none" poster="assets/app/phone-dashboard.jpg" width="576" height="1280"><source src="assets/app/phone-dashboard.webm" type="video/webm"></video></div>
-                <div class="scr" data-bloom="rgba(33,201,122,.22)"><video muted playsinline preload="none" poster="assets/app/phone-income.jpg" width="576" height="1280"><source src="assets/app/phone-income.webm" type="video/webm"></video></div>
-                <div class="scr" data-bloom="rgba(155,123,255,.24)"><video muted playsinline preload="none" poster="assets/app/phone-deductions.jpg" width="576" height="1280"><source src="assets/app/phone-deductions.webm" type="video/webm"></video></div>
-                <div class="scr" data-bloom="rgba(242,163,43,.22)"><video muted playsinline preload="none" poster="assets/app/phone-penalty.jpg" width="576" height="1280"><source src="assets/app/phone-penalty.webm" type="video/webm"></video></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================== DEDUCTION ENGINE ========================= -->
-  <section id="engine" class="band band-2" aria-labelledby="engine-title">
-    <div class="bloom" style="width:560px;height:560px;bottom:-16%;right:-10%;background:#6B4FD4;opacity:.3"></div>
-    <div class="wrap">
-      <div class="engine">
-        <div data-reveal="left">
-          <span class="kicker" style="--accent:#9B7BFF">The deduction engine</span>
-          <h2 id="engine-title" style="font-size:clamp(2rem,4.6vw,3rem);font-weight:500">The same income. <span class="grad-text">R106,650</span> of difference.</h2>
-          <p class="lede">Two South African freelancers bill R862,000. One captures deductions as they happen and tops up retirement before year-end. The other files in February with whatever the bank statement says.</p>
-          <p style="color:var(--faint);font-size:.95rem">Worked on 2026/27 rates, primary rebate and medical scheme credits for two members. Illustrative — your figures will differ.</p>
-
-          <div class="wf-toggle" role="group" aria-label="Scenario">
-            <button type="button" class="on" data-set="planned">With InspiredTax</button>
-            <button type="button" data-set="unplanned">No planning</button>
-          </div>
-
-          <div class="outcome">
-            <div class="outcome-card save">
-              <span>Tax saved</span>
-              <b class="num" id="wf-saved">R 0</b>
-            </div>
-            <div class="outcome-card">
-              <span>Effective rate</span>
-              <b class="num" id="wf-rate" style="color:#fff">0%</b>
-            </div>
-          </div>
-        </div>
-
-        <div class="wf" id="wf" data-reveal="scale">
-          <div class="wf-head"><span>Provisional tax build-up</span><b class="num">2026/27</b></div>
-          <div class="wf-rows">
-            <div class="wf-row" data-wf="gross" style="--wf-c:#1ADDE3">
-              <span class="wf-lbl"><i></i>Gross income</span>
-              <span class="wf-val num">R 862,000</span>
-              <span class="wf-bar"><i style="width:100%"></i></span>
-            </div>
-            <div class="wf-row" data-wf="ret" data-sign="−" style="--wf-c:#9B7BFF">
-              <span class="wf-lbl"><i></i>Retirement · s11F</span>
-              <span class="wf-val num">R 0</span>
-              <span class="wf-bar"><i></i></span>
-            </div>
-            <div class="wf-row" data-wf="home" data-sign="−" style="--wf-c:#9B7BFF">
-              <span class="wf-lbl"><i></i>Home office</span>
-              <span class="wf-val num">R 0</span>
-              <span class="wf-bar"><i></i></span>
-            </div>
-            <div class="wf-row" data-wf="travel" data-sign="−" style="--wf-c:#9B7BFF">
-              <span class="wf-lbl"><i></i>Vehicle &amp; travel</span>
-              <span class="wf-val num">R 0</span>
-              <span class="wf-bar"><i></i></span>
-            </div>
-            <div class="wf-row" data-wf="gear" data-sign="−" style="--wf-c:#9B7BFF">
-              <span class="wf-lbl"><i></i>Equipment wear &amp; tear</span>
-              <span class="wf-val num">R 0</span>
-              <span class="wf-bar"><i></i></span>
-            </div>
-            <div class="wf-row" data-wf="taxable" style="--wf-c:#4B87FF">
-              <span class="wf-lbl"><i></i>Taxable income</span>
-              <span class="wf-val num">R 0</span>
-              <span class="wf-bar"><i></i></span>
-            </div>
-            <div class="wf-row" data-wf="tax" style="--wf-c:#F2A32B">
-              <span class="wf-lbl"><i></i>Tax after primary rebate</span>
-              <span class="wf-val num">R 0</span>
-              <span class="wf-bar"><i></i></span>
-            </div>
-            <div class="wf-row" data-wf="cred" data-sign="−" style="--wf-c:#21C97A">
-              <span class="wf-lbl"><i></i>Medical scheme credits</span>
-              <span class="wf-val num">R 0</span>
-              <span class="wf-bar"><i></i></span>
-            </div>
-            <div class="wf-row total" data-wf="due" style="--wf-c:#F2A32B">
-              <span class="wf-lbl"><i></i>Provisional tax payable</span>
-              <span class="wf-val num">R 0</span>
-              <span class="wf-bar"><i></i></span>
-            </div>
-          </div>
-          <div class="wf-foot">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            Built on SARS's published 2026/27 tables.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================== FEATURES ============================= -->
-  <section class="features" aria-label="App capabilities">
-    <div class="wrap">
-      <div class="feat-grid">
-        <div class="feat" data-reveal style="--fc:#1ADDE3">
-          <div class="icon-chip"><svg viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 11h.01M12 11h.01M15 11h.01M4 19h16a2 2 0 002-2V7a2 2 0 00-2-2H4a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
-          <h3>IRP6 in two taps</h3>
-          <p>First and second payment estimates on this year's SARS tables, ready to capture on eFiling.</p>
-        </div>
-        <div class="feat" data-reveal data-reveal-delay="70" style="--fc:#9B7BFF">
-          <div class="icon-chip"><svg viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
-          <h3>9 deduction areas</h3>
-          <p>From s11F retirement to home office floor area and wear-and-tear schedules.</p>
-        </div>
-        <div class="feat" data-reveal data-reveal-delay="140" style="--fc:#F2A32B">
-          <div class="icon-chip"><svg viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M4.93 19h14.14c1.54 0 2.5-1.67 1.73-3L13.73 4.99c-.77-1.33-2.69-1.33-3.46 0L3.2 16c-.77 1.33.19 3 1.73 3z"/></svg></div>
-          <h3>Penalty &amp; audit flags</h3>
-          <p>Paragraph 20 exposure and audit-risk warnings surfaced months before you file.</p>
-        </div>
-        <div class="feat" data-reveal data-reveal-delay="210" style="--fc:#5DF2B8">
-          <div class="icon-chip"><svg viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg></div>
-          <h3>Offline &amp; encrypted</h3>
-          <p>Tax figures are encrypted on your phone with a key made from your PIN. We never receive them.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================== CALCULATOR MODAL ======================== -->
-  <dialog id="calc-modal" class="modal" aria-labelledby="calc-modal-title">
-    <div class="modal-shell">
-      <div class="modal-panel">
-        <div class="modal-bar">
-          <span id="calc-modal-title" class="mt">Calculator</span>
-          <div class="mbtns">
-            <button class="mbtn" onclick="toggleCalcTheme()" title="Toggle light / dark theme">
-              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-              <span id="calc-theme-label">Light mode</span>
-            </button>
-            <button id="calc-close" class="mbtn" onclick="closeCalcModal()" title="Close" aria-label="Close calculator" autofocus>
-              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-          </div>
-        </div>
-        <iframe id="calc-frame" title="Tax Calculator"></iframe>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- ============================ CALCULATORS ============================ -->
-  <section id="calculators" class="calcs band-edge" aria-labelledby="calc-title">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <span class="kicker">Free, no sign-up</span>
-        <h2 id="calc-title" class="split">Run the numbers right here.</h2>
-        <p>Three of the app's calculators, rebuilt for the browser on 2026/27 SARS parameters. Everything computes on your machine — nothing is submitted anywhere.</p>
-      </div>
-
-      <div class="cards-3">
-        <a class="card" href="calculators/home-office-light.html" onclick="openCalcModal(event,'home-office','Home Office Deduction Calculator')" data-reveal style="--fc:#1ADDE3">
-          <div class="card-body">
-            <div class="card-top">
-              <div class="icon-chip"><svg viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg></div>
-              <span class="tag">2026/27</span>
-            </div>
-            <h3>Home Office Deduction</h3>
-            <div class="card-metric"><b>s11(a)</b><span>floor-area apportionment</span></div>
-            <p class="desc">Work out the deductible portion of rent, rates, electricity and repairs using the floor-area ratio SARS actually accepts.</p>
-            <span class="card-link">Open calculator <span class="arr">→</span></span>
-          </div>
-        </a>
-
-        <a class="card" href="calculators/medical-light.html" onclick="openCalcModal(event,'medical','Medical Tax Credits Calculator')" data-reveal data-reveal-delay="80" style="--fc:#21C97A">
-          <div class="card-body">
-            <div class="card-top">
-              <div class="icon-chip"><svg viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
-              <span class="tag">2026/27</span>
-            </div>
-            <h3>Medical Tax Credits</h3>
-            <div class="card-metric"><b>s6A + s6B</b><span>credits and additional relief</span></div>
-            <p class="desc">Monthly scheme credits for you and your dependants, plus the out-of-pocket relief most people forget to claim.</p>
-            <span class="card-link">Open calculator <span class="arr">→</span></span>
-          </div>
-        </a>
-
-        <a class="card" href="calculators/retirement-light.html" onclick="openCalcModal(event,'retirement','Retirement Contribution Deduction (s11F)')" data-reveal data-reveal-delay="160" style="--fc:#9B7BFF">
-          <div class="card-body">
-            <div class="card-top">
-              <div class="icon-chip"><svg viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
-              <span class="tag">s11F</span>
-            </div>
-            <h3>Retirement Deduction</h3>
-            <div class="card-metric"><b>R430,000</b><span>annual cap · 27.5% limit</span></div>
-            <p class="desc">How much you can still contribute this tax year, what it saves you, and where the cap starts biting.</p>
-            <span class="card-link">Open calculator <span class="arr">→</span></span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================== PRIVACY / OFFLINE ========================== -->
-  <section class="privacy band-2" aria-labelledby="privacy-title">
-    <div class="wrap">
-      <div class="privacy-grid">
-        <div class="shield-stage" data-reveal="scale">
-          <svg viewBox="0 0 400 400" role="img" aria-label="Diagram: tax data stays inside the device; outbound transmission is blocked.">
-            <defs>
-              <linearGradient id="shGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="rgba(26,221,227,.20)"/>
-                <stop offset="60%" stop-color="rgba(11,82,218,.16)"/>
-                <stop offset="100%" stop-color="rgba(11,82,218,.03)"/>
-              </linearGradient>
-              <radialGradient id="shCore" cx="50%" cy="40%">
-                <stop offset="0%" stop-color="rgba(26,221,227,.28)"/>
-                <stop offset="100%" stop-color="rgba(26,221,227,0)"/>
-              </radialGradient>
-            </defs>
-
-            <circle cx="200" cy="200" r="190" fill="url(#shCore)"/>
-            <circle class="sh-ring a" cx="200" cy="200" r="178"/>
-            <circle class="sh-ring b" cx="200" cy="200" r="146"/>
-            <circle class="sh-ring" cx="200" cy="200" r="112" stroke-dasharray="1 6"/>
-
-            <!-- outbound packets, stopped at the perimeter -->
-            <g class="sh-packet" style="--dx:118px;--dy:-96px;animation-delay:0s"><circle cx="200" cy="200" r="4"/></g>
-            <g class="sh-packet" style="--dx:-126px;--dy:74px;animation-delay:1.2s"><circle cx="200" cy="200" r="3.4"/></g>
-            <g class="sh-packet" style="--dx:96px;--dy:126px;animation-delay:2.4s"><circle cx="200" cy="200" r="3.4"/></g>
-
-            <g class="sh-block" style="animation-delay:0s" transform="translate(318,104)">
-              <line class="sh-blocked" x1="-9" y1="-9" x2="9" y2="9"/><line class="sh-blocked" x1="9" y1="-9" x2="-9" y2="9"/>
-            </g>
-            <g class="sh-block" style="animation-delay:1.2s" transform="translate(74,274)">
-              <line class="sh-blocked" x1="-9" y1="-9" x2="9" y2="9"/><line class="sh-blocked" x1="9" y1="-9" x2="-9" y2="9"/>
-            </g>
-            <g class="sh-block" style="animation-delay:2.4s" transform="translate(296,326)">
-              <line class="sh-blocked" x1="-9" y1="-9" x2="9" y2="9"/><line class="sh-blocked" x1="9" y1="-9" x2="-9" y2="9"/>
-            </g>
-
-            <!-- shield -->
-            <path class="sh-body" d="M200 108 L268 138 V206 c0 44 -28 76 -68 92 c-40 -16 -68 -48 -68 -92 V138 Z"/>
-            <path class="sh-check" d="M172 200 l20 20 l38 -42"/>
-          </svg>
-        </div>
-
-        <div data-reveal="left">
-          <span class="kicker" style="--accent:#5DF2B8">Offline by construction</span>
-          <h2 id="privacy-title" style="font-size:clamp(1.9rem,4.4vw,2.7rem);font-weight:500">Your income is nobody else's data.</h2>
-          <p class="lede">InspiredTax calculates your tax on your phone and keeps your figures in encrypted storage. We never receive them.</p>
-
-          <ul class="privacy-list">
-            <li>
-              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636a9 9 0 010 12.728M5.636 18.364a9 9 0 010-12.728M3 3l18 18"/></svg></span>
-              <div><b>No InspiredTax account, no server</b><p>You unlock the app with your PIN. Calculations work in aeroplane mode. Starting the free trial and buying or restoring a plan need a connection.</p></div>
-            </li>
-            <li>
-              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg></span>
-              <div><b>AES-256, keyed to your PIN</b><p>Everything you capture is encrypted on the phone with a key made from your PIN. The app locks itself after 5 minutes.</p></div>
-            </li>
-            <li>
-              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg></span>
-              <div><b>Your data, exportable and deletable</b><p>Export an encrypted backup, a CSV or your ITR12 figures whenever you want. Delete the profile or uninstall and it's gone from the phone.</p></div>
-            </li>
-            <li>
-              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
-              <div><b>Standard Android permissions</b><p>The app uses network and Google Play Billing permissions. There are no ads or analytics. Read the <a href="privacy.html">privacy statement</a>.</p></div>
-            </li>
+          <ul class="trust">
+            <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#offline"/></svg> Works offline</li>
+            <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#shield"/></svg> PIN protected</li>
+            <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#eye-off"/></svg> No tracking</li>
           </ul>
         </div>
       </div>
-    </div>
-  </section>
+    </header>
 
-  <!-- =============================== STATS =============================== -->
-  <section class="band" style="padding-top:0" aria-label="At a glance">
-    <div class="wrap">
-      <div class="stats" data-reveal data-count-group>
-        <div class="stat"><i style="--sc:#1ADDE3"></i><b class="num" data-count="9" data-dur="1200">9</b><span>deduction areas, on this year's SARS tables</span></div>
-        <div class="stat"><i style="--sc:#9B7BFF"></i><b class="num" data-count="430" data-prefix="R" data-suffix="k" data-dur="1300">R430k</b><span>s11F annual cap, with the excess carried forward</span></div>
-        <div class="stat"><i style="--sc:#F2A32B"></i><b class="num" data-count="20" data-suffix="%" data-dur="1200">20%</b><span>underestimation penalty rate on the shortfall in tax under paragraph 20</span></div>
-        <div class="stat"><i style="--sc:#5DF2B8"></i><b class="num" data-count="0" data-dur="900">0</b><span>bytes of your income data on our servers</span></div>
+    <section id="calendar" class="calendar" aria-labelledby="calendar-title">
+      <div class="wrap calendar-inner">
+        <div class="calendar-intro">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg>
+          <div>
+            <h2 id="calendar-title">Tax calendar</h2>
+            <p>Provisional tax <span data-year>2026/27</span></p>
+          </div>
+        </div>
+        <ol class="year" id="year-dates">
+          <li><time datetime="2026-03-01">1 Mar 2026</time>Tax year opens</li>
+          <li><time datetime="2026-08-31">31 Aug 2026</time>First payment</li>
+          <li><time datetime="2027-02-26">26 Feb 2027</time>Second payment</li>
+          <li><time datetime="2027-09-30">30 Sep 2027</time>Optional top-up</li>
+        </ol>
+        <a class="btn btn-ghost calendar-add" href="guides/tax-guide.html#deadlines"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar-plus"/></svg> <span>View dates</span></a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============================== ARTICLES ============================= -->
-  <section id="articles" class="articles band-edge" aria-labelledby="articles-title">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <span class="kicker">Insights</span>
-        <h2 id="articles-title" class="split">Written for people who work out their own tax.</h2>
-        <p>Provisional tax mechanics, deduction rules and SARS practice — in plain language, with the numbers that actually apply this year.</p>
+    <!-- Product tour. Posters and descriptions also work without video support. -->
+    <section class="tour section" id="tour" aria-labelledby="tour-title">
+      <div class="wrap tour-grid">
+        <div class="tour-title">
+          <p class="kicker">Inside InspiredTax</p>
+          <h2 id="tour-title">Your year in <em>one place.</em></h2>
+          <p class="lede">Track your salary, freelance work or rental income. See how each change affects your tax estimate before you file.</p>
+        </div>
+        <div class="tour-list">
+          <div class="tour-option selected">
+            <h3><button type="button" data-screen="dashboard" aria-pressed="true" disabled><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chart"/></svg> <span>Dashboard</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></button></h3>
+            <p>See your taxable income, tax payable and the balance you still owe SARS after payments and credits.</p>
+          </div>
+          <div class="tour-option">
+            <h3><button type="button" data-screen="income" aria-pressed="false" disabled><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#wallet"/></svg> <span>Income</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></button></h3>
+            <p>Record nine types of income, from a salary and side projects to rent, investments and capital gains.</p>
+          </div>
+          <div class="tour-option">
+            <h3><button type="button" data-screen="deductions" aria-pressed="false" disabled><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#receipt"/></svg> <span>Deductions</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></button></h3>
+            <p>Explore nine deduction areas. See what a retirement contribution or a qualifying home office could save you.</p>
+          </div>
+          <div class="tour-option">
+            <h3><button type="button" data-screen="penalty" aria-pressed="false" disabled><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#shield"/></svg> <span>Penalty check</span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></button></h3>
+            <p>Check both IRP6 estimates for penalty risk. For 2026/27, make your second payment by 26 February 2027.</p>
+          </div>
+        </div>
+        <div class="tour-stage">
+          <div class="dial" aria-hidden="true"></div>
+          <a class="phone" href="assets/app/phone-dashboard.jpg" aria-label="Enlarge the dashboard example">
+            <span class="phone-screen">
+              <img loading="lazy" src="assets/app/phone-dashboard.jpg" width="576" height="1280" alt="">
+              <video muted playsinline preload="none" width="576" height="1280" aria-hidden="true"></video>
+            </span>
+            <span class="enlarge"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#expand"/></svg></span>
+          </a>
+          <button type="button" data-step="-1" aria-label="Previous screen"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-left"/></svg></button>
+          <button type="button" data-step="1" aria-label="Next screen"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></button>
+          <p class="screen-label" aria-live="polite" aria-atomic="true"><span>Dashboard</span> · Example figures</p>
+        </div>
+        <a class="link-arrow" href="get/">Get InspiredTax for Android <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></a>
       </div>
+      <dialog id="screen-dialog" aria-label="App preview">
+        <form method="dialog">
+          <div role="status"><strong>Dashboard</strong><span>1 of 4</span></div>
+          <button type="button" data-step="-1" aria-label="Previous screen"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-left"/></svg></button>
+          <button type="button" data-step="1" aria-label="Next screen"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></button>
+          <button aria-label="Close preview" autofocus><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button>
+        </form>
+        <img width="576" height="1280" alt="">
+      </dialog>
+    </section>
 
-      <div class="cards-3">
-        <a class="card" href="articles/how-to-reduce-tax-south-africa.html" data-reveal style="--fc:#1ADDE3">
-          <div class="cover cover-a">
-            <svg viewBox="0 0 24 24" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-            <span class="tag">Tax planning</span>
+    <section id="calculators" class="section calculators" aria-labelledby="calc-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Free tools</p>
+            <h2 id="calc-title">Tax <em>calculators.</em></h2>
           </div>
-          <div class="card-body">
-            <h3>How to Reduce Your Tax Bill in South Africa</h3>
-            <p class="desc">The legal, SARS-compliant levers — retirement contributions, home office, timing — ranked by what they actually return.</p>
-            <span class="meta">10 min read</span>
-          </div>
-        </a>
-
-        <a class="card" href="articles/tax-deductions-south-africa-freelancers.html" data-reveal data-reveal-delay="80" style="--fc:#9B7BFF">
-          <div class="cover cover-d">
-            <svg viewBox="0 0 24 24" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-            <span class="tag">Deductions</span>
-          </div>
-          <div class="card-body">
-            <h3>Tax Deductions for Freelancers: The Complete 2026/27 Guide</h3>
-            <p class="desc">Every deduction a South African freelancer can legally claim, with the documentation SARS expects behind each one.</p>
-            <span class="meta">12 min read</span>
-          </div>
-        </a>
-
-        <a class="card" href="articles/vehicle-travel-expenses-south-africa.html" data-reveal data-reveal-delay="160" style="--fc:#4B87FF">
-          <div class="cover cover-c">
-            <svg viewBox="0 0 24 24" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0zM13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10h2m10 0H9m4 0h2m4 0h1a1 1 0 001-1v-3.65a1 1 0 00-.22-.624l-3.48-4.35A1 1 0 0016.52 6H13"/></svg>
-            <span class="tag">Deductions</span>
-          </div>
-          <div class="card-body">
-            <h3>Vehicle and Travel: What You Can Actually Claim</h3>
-            <p class="desc">Two calculation methods, the logbook SARS will accept, and the apportionment mistakes that trigger a query.</p>
-            <span class="meta">9 min read</span>
-          </div>
-        </a>
-
-        <a class="card" href="articles/freelancers-provisional-tax.html" data-reveal style="--fc:#21C97A">
-          <div class="cover cover-e">
-            <svg viewBox="0 0 24 24" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            <span class="tag">Provisional tax</span>
-          </div>
-          <div class="card-body">
-            <h3>Provisional Tax for Freelancers: Payments &amp; the s11F Deduction</h3>
-            <p class="desc">IRP6 deadlines, how to estimate income you have not earned yet, and squeezing the full 27.5% out of s11F.</p>
-            <span class="meta">8 min read</span>
-          </div>
-        </a>
-
-        <a class="card" href="articles/paragraph-20-threshold.html" data-reveal data-reveal-delay="80" style="--fc:#F2A32B">
-          <div class="cover cover-b">
-            <svg viewBox="0 0 24 24" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M4.93 19h14.14c1.54 0 2.5-1.67 1.73-3L13.73 4.99c-.77-1.33-2.69-1.33-3.46 0L3.2 16c-.77 1.33.19 3 1.73 3z"/></svg>
-            <span class="tag">Penalties</span>
-          </div>
-          <div class="card-body">
-            <h3>The Paragraph 20 Threshold, Explained</h3>
-            <p class="desc">Where the 90% and basic-amount tests bite, and how a 20% underestimation penalty is calculated on the shortfall.</p>
-            <span class="meta">7 min read</span>
-          </div>
-        </a>
-
-        <a class="card" href="articles/offline-first-security.html" data-reveal data-reveal-delay="160" style="--fc:#5DF2B8">
-          <div class="cover cover-c">
-            <svg viewBox="0 0 24 24" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-            <span class="tag">Security</span>
-          </div>
-          <div class="card-body">
-            <h3>Why an Offline-First Tax App Is the Safer Choice</h3>
-            <p class="desc">What POPIA actually requires, what "encrypted in transit" leaves out, and why local-only changes the risk profile.</p>
-            <span class="meta">6 min read</span>
-          </div>
-        </a>
+          <p class="lede">Try the 2026/27 SARS calculations in your browser. No sign-up needed. Your figures stay on this device.</p>
+        </div>
+        <div class="cards-3">
+          <a class="card calc-card" href="calculators/home-office-light.html" data-calculator="home-office">
+            <div class="cover"><img src="assets/art/home-office.webp" alt="" loading="lazy" width="860" height="430"></div>
+            <div class="card-body">
+              <h3>Home office deduction</h3>
+              <p>Use your workspace size and running costs to estimate the share of home expenses you can claim.</p>
+              <span class="card-link">Open calculator <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"/></svg></span>
+            </div>
+          </a>
+          <a class="card calc-card" href="calculators/medical-light.html" data-calculator="medical">
+            <div class="cover"><img src="assets/art/medical.webp" alt="" loading="lazy" width="860" height="430"></div>
+            <div class="card-body">
+              <h3>Medical tax credits</h3>
+              <p>Check the credits for your medical scheme and what you could claim for out-of-pocket medical costs.</p>
+              <span class="card-link">Open calculator <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"/></svg></span>
+            </div>
+          </a>
+          <a class="card calc-card" href="calculators/retirement-light.html" data-calculator="retirement">
+            <div class="cover"><img src="assets/art/retirement.webp" alt="" loading="lazy" width="860" height="430"></div>
+            <div class="card-body">
+              <h3>Retirement deduction</h3>
+              <p>See how much of your retirement contributions qualifies under section 11F and how much room you have left.</p>
+              <span class="card-link">Open calculator <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"/></svg></span>
+            </div>
+          </a>
+        </div>
       </div>
+      <dialog id="calc-modal" class="modal" aria-labelledby="calc-modal-title">
+        <div class="modal-bar">
+          <h3 id="calc-modal-title">Calculator</h3>
+          <button class="mode" type="button" title="Switch calculator theme"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sun"/></svg><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#moon"/></svg> <span id="calc-theme-label">Light mode</span></button>
+          <form method="dialog"><button id="calc-close" aria-label="Close calculator" autofocus><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button></form>
+        </div>
+        <iframe id="calc-frame" title="Tax calculator"></iframe>
+      </dialog>
+    </section>
 
-      <div class="more-link" data-reveal>
-        <a href="articles/index.html">Read all articles <span class="arr">→</span></a>
+    <section id="engine" class="section" aria-labelledby="example-title">
+      <div class="wrap example">
+        <div class="example-intro">
+          <p class="kicker">Worked example</p>
+          <h2 id="example-title">Same income.<br><em>Different tax bill.</em></h2>
+          <p class="lede">A freelancer earns R862,000 a year. <span id="example-hint">See how four qualifying deductions change their annual tax.</span></p>
+        </div>
+        <div class="statement" id="wf">
+          <h3>Annual estimate <span>2026/27</span></h3>
+          <dl>
+            <div><dt>Gross income</dt><dd>R862,000</dd></div>
+          </dl>
+          <div class="scenario" role="group" aria-label="Select deductions" hidden>
+            <span>Deductions</span>
+            <div>
+              <button type="button" aria-pressed="true" data-planned="yes" aria-label="Select all deductions">All</button>
+              <button type="button" aria-pressed="false" data-planned="no" aria-label="None of the deductions">None</button>
+            </div>
+          </div>
+          <dl>
+            <div class="deduction" data-amount="180000"><dt>Retirement contributions</dt><dd id="wf-retirement">−R180,000</dd></div>
+            <div class="deduction" data-amount="38400"><dt>Home office</dt><dd id="wf-office">−R38,400</dd></div>
+            <div class="deduction" data-amount="41200"><dt>Vehicle and travel</dt><dd id="wf-travel">−R41,200</dd></div>
+            <div class="deduction" data-amount="22800"><dt>Equipment wear and tear</dt><dd id="wf-equipment">−R22,800</dd></div>
+            <div class="subtotal"><dt>Taxable income</dt><dd id="wf-taxable">R579,600</dd></div>
+            <div><dt>Tax after primary rebate</dt><dd id="wf-rebated">R125,563</dd></div>
+            <div><dt>Medical scheme credits</dt><dd>−R9,024</dd></div>
+            <div class="total"><dt>Estimated tax</dt><dd id="wf-tax">R116,539</dd></div>
+          </dl>
+        </div>
+        <div class="example-results">
+          <div class="tax-chart">
+            <div class="tax-line">Tax without deductions <strong>R223,189</strong></div>
+            <div class="tax-line selected">Estimated tax <strong id="wf-selected">R116,539</strong></div>
+          </div>
+          <div class="comparison">
+            <div><span>Tax difference</span><strong id="wf-saved">R106,650</strong></div>
+            <div><span>Effective rate</span><strong id="wf-rate">13.5%</strong></div>
+          </div>
+          <p class="fine-print">This example uses <a href="articles/provisional-tax-calculator-south-africa.html#section-2">2026/27 tax rates</a>, the primary rebate and medical scheme credits for two members. Your eligibility and expenses will differ.</p>
+          <button type="button" id="print-example" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#print"/></svg>Print example and dates</button>
+          <p class="sr-only" role="status" id="example-result"></p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ================================ FAQ ================================ -->
-  <section class="band band-2" aria-labelledby="faq-title">
-    <div class="wrap">
-      <div class="faq-shell">
-        <div>
-          <div class="sec-head" data-reveal style="margin-bottom:44px">
-            <span class="kicker">Straight answers</span>
-            <h2 id="faq-title">Questions people actually ask.</h2>
+    <section class="privacy section" aria-labelledby="privacy-title">
+      <img loading="lazy" class="lighthouse" src="assets/art/lighthouse.jpg" width="1774" height="887" alt="">
+      <div class="wrap">
+        <div class="privacy-copy">
+          <p class="kicker">Privacy by design</p>
+          <h2 id="privacy-title">Your numbers<br><em>stay yours.</em></h2>
+          <p class="lede">InspiredTax calculates offline on your phone. We never receive your tax figures.</p>
+          <ul class="safeguards">
+            <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg> <div><h3>Locked with your PIN</h3><p>AES-256-GCM encryption protects your figures. The app locks after five minutes.</p></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#shield"/></svg> <div><h3>You control backups</h3><p>Export an encrypted backup or a CSV. If Android backup is on, Android may save an encrypted copy to your Google account.</p></div></li>
+          </ul>
+          <a href="privacy.html" class="link-arrow">Read the privacy policy <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="articles" aria-labelledby="articles-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">From the library</p>
+            <h2 id="articles-title">Tax in <em>plain English.</em></h2>
           </div>
-
-          <div class="faq-list" data-reveal>
-            <details class="faq">
-              <summary>When are the IRP6 provisional tax deadlines?
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-              </summary>
-              <div class="faq-body"><p>Period 1 is due by 31 August, halfway through the tax year. Period 2 is due by the last day of February. When a due date falls on a weekend or public holiday, pay by the preceding business day. The 2026/27 Period 2 deadline is Friday 26 February 2027. An optional third top-up can be made by the last business day of September to limit interest on a shortfall. See <a href="articles/provisional-tax-calculator-south-africa.html">how to estimate each IRP6 payment</a>.</p></div>
-            </details>
-
-            <details class="faq">
-              <summary>Does the app really work offline?
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-              </summary>
-              <div class="faq-body"><p>Yes. The tax engine and the SARS tables ship inside the app, so every calculation works with no connection. Starting the free trial and buying a plan need one. There is no InspiredTax account and no server-side copy of your figures.</p></div>
-            </details>
-
-            <details class="faq">
-              <summary>What is the paragraph 20 underestimation penalty?
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-              </summary>
-              <div class="faq-body"><p>Paragraph 20 of the Fourth Schedule lets SARS charge up to 20% of the shortfall where your second-period estimate falls below the required threshold of your actual taxable income. The app checks your live estimate against that threshold continuously, so a shortfall is something you fix in October rather than discover in an assessment.</p></div>
-            </details>
-
-            <details class="faq">
-              <summary>How much of my retirement contributions can I deduct?
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-              </summary>
-              <div class="faq-body"><p>For 2026/27 the section 11F limit is the lowest of R430,000, 27.5% of the greater of qualifying remuneration or taxable income, and qualifying taxable income excluding taxable capital gains. Excess contributions can carry forward. The <a href="calculators/retirement-light.html" onclick="openCalcModal(event,'retirement','Retirement Contribution Deduction (s11F)')">s11F calculator</a> shows your remaining headroom.</p></div>
-            </details>
-
-            <details class="faq">
-              <summary>Do I still need an accountant?
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-              </summary>
-              <div class="faq-body"><p>Many people will. InspiredTax is a planning and estimation tool, not a filing service and not tax advice — it makes sure that when you or your accountant sit down to file, the number is already known and defensible. Export the ITR12 figures or a CSV and hand them over.</p></div>
-            </details>
-          </div>
-
-          <div class="more-link" data-reveal>
-            <a href="faq/tax-faq.html">Full tax FAQ <span class="arr">→</span></a>
+          <a class="link-arrow" href="articles/">View all articles <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></a>
+        </div>
+        <div class="stories">
+          <a class="story lead-story" href="articles/sole-proprietor-vs-company-south-africa.html">
+            <div class="cover"><img src="assets/art/johannesburg.webp" width="1360" height="680" alt="" loading="lazy"></div>
+            <div>
+              <span class="story-meta">Business <span>9 min read</span></span>
+              <h3>Sole proprietor or company? A freelancer’s guide to the choice</h3>
+              <p>Compare tax rates, the cost of taking money out of a company and the admin that comes with incorporating.</p>
+            </div>
+          </a>
+          <div class="story-list">
+            <a class="story" href="articles/vehicle-travel-expenses-south-africa.html">
+              <div class="cover"><img src="assets/art/coast-road.webp" width="980" height="490" alt="" loading="lazy"></div>
+              <div>
+                <span class="story-meta">Deductions <span>9 min read</span></span>
+                <h3>Which travel expenses can you claim?</h3>
+                <p>What counts as a business trip and how to keep a logbook for SARS.</p>
+              </div>
+            </a>
+            <a class="story" href="articles/provisional-tax-calculator-south-africa.html">
+              <div class="cover"><img src="assets/art/ledger.webp" width="980" height="490" alt="" loading="lazy"></div>
+              <div>
+                <span class="story-meta">Provisional tax <span>11 min read</span></span>
+                <h3>How to work out your IRP6 payments</h3>
+                <p>Follow a 2026/27 example from estimated income to the second payment.</p>
+              </div>
+            </a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============================== GET THE APP ========================== -->
-  <section id="download" class="waitlist-band" aria-labelledby="wl-title">
-    <div class="bloom" style="width:680px;height:520px;top:-14%;left:50%;transform:translateX(-50%);background:#0B52DA;opacity:.42"></div>
-    <div class="wrap">
-      <div data-reveal>
-        <span class="kicker" style="--accent:#1ADDE3">Android · Google Play</span>
-        <h2 id="wl-title">Know what to pay <span class="grad-text">before the deadline.</span></h2>
-        <p class="lede">Salary, PAYE and retirement are free. Try everything else free for 7 days — no payment details, and the trial doesn't turn into a paid plan.</p>
+    <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-shell">
+        <div>
+          <p class="kicker">FAQ</p>
+          <h2 id="faq-title">Common <em>questions.</em></h2>
+          <div class="faq-links">
+            <a href="faq/tax-faq.html" class="link-arrow">Tax FAQ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></a>
+            <a href="faq/app-faq.html" class="link-arrow">App FAQ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></a>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details class="faq">
+            <summary>When are the IRP6 provisional tax deadlines?</summary>
+            <div class="faq-body"><p>For individuals, the first payment is due by 31 August and the second by the last day of February. If a deadline falls on a weekend or public holiday, pay by the preceding business day. For 2026/27, the second payment is due on Friday 26 February 2027. An optional top-up by the last business day of September can limit interest on a shortfall. <a href="guides/tax-guide.html#deadlines">See the deadline guide</a>.</p></div>
+          </details>
+          <details class="faq">
+            <summary>How much of my retirement contributions can I deduct?</summary>
+            <div class="faq-body"><p>For 2026/27 the section 11F limit is the lowest of R430,000, 27.5% of the greater of qualifying remuneration or taxable income, and qualifying taxable income excluding taxable capital gains. Excess contributions can carry forward. Try the <a href="calculators/retirement-light.html" data-calculator="retirement">retirement deduction calculator</a>.</p></div>
+          </details>
+          <details class="faq">
+            <summary>What is the paragraph 20 underestimation penalty?</summary>
+            <div class="faq-body"><p>If your second provisional estimate is too low, SARS can charge a penalty of 20% of the tax shortfall calculated under paragraph 20 of the Fourth Schedule. The threshold depends on your circumstances. <a href="articles/paragraph-20-threshold.html">Read how the test works</a>.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Does InspiredTax work offline?</summary>
+            <div class="faq-body"><p>Yes. You can calculate tax, save your figures and export them without a connection. You’ll need an internet connection to start a trial or to buy or restore a plan.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Can InspiredTax file my return?</summary>
+            <div class="faq-body"><p>InspiredTax estimates your tax and gives you ITR12 figures to copy into SARS eFiling. You or your tax practitioner still submit the return. The app provides general guidance and is independent of SARS.</p></div>
+          </details>
+          <details class="faq">
+            <summary>What’s free in the app?</summary>
+            <div class="faq-body"><p>Salary, PAYE, retirement income and retirement contributions are free. The seven-day Premium trial needs no payment details and ends automatically. See the <a href="faq/app-faq.html#pricing">plans and pricing</a> for full terms.</p></div>
+          </details>
+        </div>
       </div>
+    </section>
 
-      <a class="btn btn-primary btn-lg" href="get/" data-reveal data-reveal-delay="100">Get InspiredTax</a>
-      <p class="wl-note">InspiredTax is in a closed test on Google Play. The link above explains how to get an invite or install it.</p>
-    </div>
-  </section>
+    <section id="download" class="download section" aria-labelledby="download-title">
+      <div class="wrap">
+        <p class="kicker">InspiredTax for Android</p>
+        <h2 id="download-title">Plan your <em>next payment.</em></h2>
+        <p class="lede">InspiredTax is in closed testing on Google Play. Request an invite or install the app if you’ve already joined.</p>
+        <a class="btn btn-primary" href="get/"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#android"/></svg> Get InspiredTax</a>
+      </div>
+    </section>
+  </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <div class="wrap">
       <div class="foot-grid">
         <div>
           <a class="brand" href="./" aria-label="InspiredTax home">
-            <img class="brand-mark" src="assets/brand/mark-dark.png" alt="InspiredTax" width="34" height="46">
-            <span class="brand-name">Inspired<span class="b2">Tax</span></span>
-          </a>
-          <p class="foot-blurb">Provisional and personal income tax for South Africans who work out their own, on your Android phone. Made in South Africa 🇿🇦</p>
+          <img src="assets/brand/mark-dark.webp" alt="" width="31" height="42">
+          <span>Inspired<span>Tax</span></span>
+        </a>
+          <p>Personal and provisional tax planning for South Africa.</p>
         </div>
         <div>
-          <h4>Explore</h4>
-          <ul>
-            <li><a href="#calculators">Free calculators</a></li>
-            <li><a href="#articles">All articles</a></li>
-            <li><a href="faq/tax-faq.html">Tax FAQ</a></li>
-            <li><a href="faq/app-faq.html">App FAQ</a></li>
-            <li><a href="guides/tax-guide.html">Tax guide</a></li>
-          </ul>
+          <h2>The app</h2>
+          <a href="#tour">App tour</a>
+          <a href="get/">Get InspiredTax</a>
+          <a href="faq/app-faq.html">App FAQ</a>
+          <a href="support/">Support</a>
         </div>
         <div>
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="privacy.html">Privacy</a></li>
-            <li><a href="terms.html">Terms of Service</a></li>
-            <li><a href="mailto:inspiredfr@gmail.com">Contact</a></li>
-          </ul>
+          <h2>Tax resources</h2>
+          <a href="#calculators">Free calculators</a>
+          <a href="guides/tax-guide.html">Tax guide</a>
+          <a href="articles/">Articles</a>
+          <a href="faq/tax-faq.html">Tax FAQ</a>
+        </div>
+        <div>
+          <h2>InspiredTax</h2>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms of service</a>
+          <a href="mailto:inspiredfr@gmail.com">Contact us</a>
         </div>
       </div>
       <div class="foot-bottom">
-        <span>© 2026 InspiredTax. All rights reserved.</span>
-        <span>Information on this site is general guidance, not tax advice.</span>
+        <span>© 2026 InspiredTax</span>
+        <span>For general guidance only. InspiredTax is independent of SARS.</span>
+        <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up"/></svg></a>
       </div>
     </div>
   </footer>
-
   <script src="assets/site.js"></script>
+  <script src="assets/home.js"></script>
 </body>
 </html>

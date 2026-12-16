@@ -1,257 +1,138 @@
-# Article & Calculator Publishing System
+# Publishing on InspiredTax
 
-This document explains how to add articles and calculators to the InspiredTax website.
+The site serves static HTML. From the repository root, run
+`python3 -m http.server 8000` and visit `http://localhost:8000/` to preview it.
+Serving over HTTP lets the icon sprite, self-hosted fonts and embedded calculators
+work as they do on the site.
 
-> **Scheduled publishing:** articles can also be queued in
-> `content/articles/queue/` with a future `DATE:` header — a daily GitHub
-> Action publishes each one automatically on its date (article HTML, the
-> articles index page, and the sitemap are all updated). One article
-> publishes every 10 days, and a Claude routine keeps the queue topped up.
-> See `docs/ARTICLE-AUTOMATION.md` and `docs/EDITORIAL-CALENDAR.md`.
+## Publish an article
 
-## Overview
+Use a unique hyphenated filename such as `keeping-a-logbook.md`. Its name
+becomes the URL at `articles/keeping-a-logbook.html`. Both `.md` and `.txt`
+sources work.
 
-The publishing system uses:
-- **`content/articles/data/articles-data.json`** - Central metadata store for all articles and calculators
-- **Markdown files** in `content/articles/sources/` - Article source content
-- **`templates/article-template.html`** - Professional HTML template
-- **`scripts/build-articles.py`** - Build script that generates HTML from data
+- For scheduled publication, put the source in `content/articles/queue/` with
+  a future `DATE`. A daily GitHub Action checks the date in South African time.
+  It moves due articles into `content/articles/sources/`, generates the pages,
+  updates the library and adds the new URLs to `sitemap.xml`. See
+  [the scheduling guide](ARTICLE-AUTOMATION.md).
+- For an immediate article, put the source in `content/articles/sources/`, run
+  the build commands below and add the new URL to `sitemap.xml`.
+- To revise a published article, edit its source and rebuild. Check the matching
+  entry in `content/articles/data/articles-data.json` if you changed metadata.
+  The builder registers new entries and preserves edits to existing ones.
 
-This system is designed to be:
-- ✓ Easy to maintain (edit JSON + markdown)
-- ✓ Automatable (single Python script)
-- ✓ Consistent (all articles use same template)
-- ✓ Scalable (add unlimited articles)
-
-## Adding a New Article
-
-### 1. Add Article Metadata
-
-Edit `content/articles/data/articles-data.json` and add an entry to the `"articles"` array:
-
-```json
-{
-  "id": "unique-slug",
-  "slug": "unique-slug",
-  "title": "Article Title",
-  "description": "Short description for the card",
-  "category": "Compliance",
-  "categoryColor": "blue",
-  "author": "Allan Lombard",
-  "date": "2026-03-15",
-  "featured": true,
-  "readTime": "8 min read",
-  "heroColor": "navy-light",
-  "heroText": "Subtitle text"
-}
-```
-
-**Fields explained:**
-- `id` and `slug`: Unique identifier (use hyphens, e.g., `my-article`)
-- `title`: Article title (appears in browser tab and header)
-- `description`: Short summary (appears on homepage card)
-- `category`: Article category (Compliance, Deductions, Technology, etc.)
-- `categoryColor`: Tailwind color class (navy, blue, green, blue-light, accent)
-- `author`: Author name
-- `date`: ISO 8601 format (YYYY-MM-DD)
-- `featured`: Whether to show on homepage (true/false)
-- `readTime`: Estimated reading time ("8 min read", "10 min read", etc.)
-- `heroColor`: Background color for article header card
-- `heroText`: Text displayed over the hero background
-
-### 2. Create Article Content
-
-Create a markdown file at `content/articles/sources/SLUG.md` where SLUG matches your article's slug:
+Start the file with a continuous block of headers. Leave a blank line before
+the body. A short headline and summary make the library easier to scan on a
+phone. The article page and search results still use the full metadata.
 
 ```markdown
-## Section Title
+TITLE: Keeping a Logbook for Business Travel in South Africa
+DESCRIPTION: How to record your business trips and keep the documents that support your claim.
+CARD_TITLE: What belongs in a travel logbook?
+SUMMARY: Record the journey, its purpose and the kilometres travelled.
+CATEGORY: Deductions
+DATE: 2027-06-01
+READ_TIME: 5 min read
+AUTHOR: Allan Lombard
+KEYWORDS: South Africa, travel, SARS logbook
+FAQ: What should I record?|Keep the date, destination, distance and business purpose of the trip.
 
-This is paragraph content. Use markdown formatting:
-- Bullet points
-- **bold text**
-- *italic text*
+## Recording a trip
 
-## Another Section
+Write down the **business purpose** while the journey is still fresh.
 
-More content here.
+- Keep a record of distances.
+- File supporting documents together.
 
-### Subsection
-
-Even more detailed content.
+Read the [tax guide](../guides/tax-guide.html).
 ```
 
-**Markdown support:**
-- `##` = h2 (section headers)
-- `###` = h3 (subsection headers)  
-- `**text**` = bold
-- `*text*` = italic
-- `-` or `*` = bullet lists
-- `1.` = numbered lists
-- Links: `[text](url)`
+`CARD_TITLE` and `SUMMARY` are optional. Their JSON fields are `cardTitle`
+and `summary`. Without overrides, cards use the full title and description.
+Each `FAQ` line contains a question and answer separated by a pipe. The builder
+uses those pairs for both the visible disclosures and the structured data.
 
-### 3. Build Article HTML
+The supported Markdown subset includes level-two and level-three headings,
+bold and italic text, links, lists, nested bullets, quotations, pipe tables and
+triple-backtick code blocks. Each level-two heading appears in the contents
+list. Official references can include inline HTML. Only use trusted sources
+and review the output.
 
-Run the build script:
+## Build and verify
 
-```bash
-python3 scripts/build-articles.py
+Run these commands from the repository root with Python 3.11 or later.
+
+```sh
+python3 -B scripts/build-articles.py
+python3 -B scripts/publish-scheduled.py --rebuild-index
+python3 -B scripts/test-article-metadata.py
+python3 -B scripts/test-site.py
+git diff --check
 ```
 
-This generates HTML files in the `articles/` directory:
-- `articles/unique-slug.html` - Your article page
+The first command generates individual pages from
+`templates/article-template.html`. The second replaces the cards between the
+`AUTO-CARDS` markers in `articles/index.html` without moving or publishing the
+queue. To see which articles are due, use
+`python3 -B scripts/publish-scheduled.py --dry-run`.
 
-### 4. Update Homepage (Optional)
+The tests check metadata, links, anchors, local assets, card destinations and
+article markup. Review the generated article, library and search results at
+both phone and desktop sizes. Commit the sources, metadata and generated HTML
+together. GitHub's push workflow rebuilds individual articles on source or
+template changes. The scheduled workflow also handles the library and sitemap.
 
-If your article is featured, it automatically appears on the homepage. To change which articles appear:
-1. Edit `content/articles/data/articles-data.json`
-2. Set `"featured": true` to show on homepage
-3. Re-run `python3 scripts/build-articles.py`
-4. Rebuild homepage (or articles are auto-linked)
+## Artwork and layout
 
-## Adding a Calculator
+- Place compressed landscape covers in `assets/art/`. Keep the subject near
+  the centre so it fits wide cards and narrow phone thumbnails. The
+  `article_art` function in `scripts/build-articles.py` selects covers by slug,
+  then by category. `related_cards` picks evergreen articles with different
+  covers. Both functions feed the article template and library.
+- The homepage has three hand-picked stories in `index.html` under `#articles`.
+  Update those links, reading times, copy and images together when changing
+  the selection. The historical `featured` field has no effect on this section.
+- `assets/site.css` and `assets/site.js` provide the shared layout, navigation
+  and local search. `assets/read.css` handles the library, articles, guides,
+  policies and FAQs. Keep the older URLs in `content/faq/` and
+  `content/guides/` in sync with the main pages, including relative paths.
+- `assets/theme.js` and `assets/theme.css` manage the sunset and daylight
+  palettes. The website stores the choice in `inspiredtax-theme` on the
+  visitor's device. Both themes use a wide Table Bay scene and a smaller
+  version up to 600px. Keep the preload in sync with the CSS breakpoints.
+- The 1200 × 630 JPEG at `assets/brand/share.jpg` is a screenshot of
+  `templates/share-card.html` at that viewport, after the fonts load.
+  The invitation and support pages have their own square preview.
 
-Similar to articles, calculators are stored in `articles-data.json` under the `"calculators"` array:
+## Calculators and the app
 
-```json
-{
-  "id": "calculator-id",
-  "slug": "calculator-slug",
-  "title": "Calculator Name",
-  "description": "What this calculator does",
-  "category": "Calculation",
-  "year": "2026/27",
-  "status": "coming-soon"
-}
-```
+`index.html` links directly to each light calculator. With JavaScript and
+dialog support, `assets/home.js` chooses the current theme and loads
+`assets/calculator.css` inside the frame. Both variants use the same control
+IDs so a theme change can retain the current inputs. Closing the dialog clears
+the temporary values. Standalone calculators live in `calculators/`. The
+older `content/calculators/` URLs redirect there.
 
-**Statuses:**
-- `coming-soon` - Shows "Coming Soon" badge
-- `available` - Shows "Available" badge (for future use)
+Test an input, a conditional field, a theme change and closing with Escape
+when changing the calculator interface. Verify that a fresh visit starts
+with the default values. App links go through `get/`, which holds the
+Google Play launch setting and the installation steps for invited testers.
 
-The homepage opens the interactive calculators in `calculators/`. Maintain the light and dark versions there. The older `content/calculators/` pages retain their URLs and forward visitors to those maintained versions.
+## Homepage checks
 
-## Article File Structure
-
-```
-InspiredTax/
-├── content/
-│   ├── articles/
-│   │   ├── data/articles-data.json           # Metadata for all articles
-│   │   └── sources/                          # Article source content (.md files)
-│   │       ├── freelancers-provisional-tax.md
-│   │       ├── paragraph-20-threshold.md
-│   │       └── offline-first-security.md
-│   ├── calculators/                          # Calculator HTML files
-│   ├── faq/                                  # FAQ pages
-│   └── guides/                               # Guide pages
-├── articles/                                 # Published article HTML (public URLs)
-│   ├── freelancers-provisional-tax.html      (auto-generated from sources)
-│   ├── paragraph-20-threshold.html           (auto-generated from sources)
-│   ├── offline-first-security.html           (auto-generated from sources)
-│   └── index.html
-├── scripts/
-│   └── build-articles.py                     # Build script
-├── templates/
-│   └── article-template.html                 # HTML template (do not edit frequently)
-├── index.html                                # Homepage (links to articles)
-└── docs/
-    └── PUBLISHING.md                         # This file
-```
-
-## Customizing Article Appearance
-
-### Change Category Colors
-
-Available Tailwind colors in `article-template.html`:
-- `navy` - Dark navy blue
-- `navy-light` - Lighter navy
-- `blue` - Primary blue
-- `blue-light` - Lighter blue
-- `green` - Accent green
-- `accent` - Green accent color
-
-To add new colors, edit the Tailwind config in `article-template.html` and `index.html`.
-
-### Change Hero Section
-
-The article header has a colored background with text. Customize:
-- `heroColor`: Background color
-- `heroText`: Text displayed (e.g., "Navigating Paragraph 20")
-
-### Modify Template
-
-To change the article layout, HTML structure, or styling:
-1. Edit `article-template.html`
-2. Re-run `python3 scripts/build-articles.py`
-3. All articles will regenerate with new template
-
-## Automation & CI/CD
-
-This system is ready for automation. You can:
-
-### GitHub Actions Example
-
-```yaml
-name: Build Articles
-on: push
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - name: Run build script
-        run: python3 scripts/build-articles.py
-      - name: Commit changes
-        run: |
-          git config user.name "Article Bot"
-          git config user.email "bot@example.com"
-          git add articles/*.html
-          git commit -m "Rebuild articles" || true
-          git push
-```
-
-This automatically regenerates articles whenever you push to the repository.
-
-## Troubleshooting
-
-### Articles not appearing
-
-1. Check `content/articles/data/articles-data.json` is valid JSON (use jsonlint.com)
-2. Verify markdown file exists at `content/articles/sources/SLUG.md`
-3. Run `python3 scripts/build-articles.py` again
-4. Check `articles/SLUG.html` was created
-
-### Template not updating
-
-1. Edit `templates/article-template.html`
-2. Run `python3 scripts/build-articles.py`
-3. Clear browser cache (hard refresh with Ctrl+Shift+R or Cmd+Shift+R)
-
-### Styling looks wrong
-
-1. Check Tailwind CSS is loading (view page source)
-2. Verify color classes match defined colors
-3. Check `categoryColor` matches available colors
-4. Rebuild with `python3 scripts/build-articles.py`
-
-## Best Practices
-
-1. **Keep descriptions under 150 characters** for homepage cards
-2. **Use clear headings** (##, ###) in markdown
-3. **Test on mobile** by viewing generated HTML on phone
-4. **Proofread articles** before building
-5. **Use consistent date format** (YYYY-MM-DD)
-6. **Name files descriptively** (e.g., `s11f-deductions.md`)
-7. **Update PUBLISHING.md** if you change the system
-
-## Next Steps
-
-1. Create new markdown file in `content/articles/sources/`
-2. Add metadata to `content/articles/data/articles-data.json`
-3. Run `python3 scripts/build-articles.py`
-4. Test the generated HTML file
-5. Commit to git: `git add content/articles/data/articles-data.json content/articles/sources/*.md articles/*.html`
-6. Push to your branch
-
-That's it! Your article is now live on the website.
+- The app tour pairs each `data-screen` value with a still and a short clip in
+  `assets/app/`. Verify the still with reduced motion enabled, then try the
+  video, swiping the phone and changing screens in the enlarged preview.
+- The calendar follows South African time and moves weekend deadlines back
+  to Friday. Confirm any exceptional public holidays or extensions against
+  the SARS calendar. The download includes the two payments and the
+  optional top-up as all-day events.
+- The worked example stays on 2026/27 rates. Its four fixed expenses put
+  taxable income between R579,600 and R862,000. If those figures change,
+  check the applicable brackets, primary rebate and medical credits in
+  `assets/home.js`. Update the fallback figures in `index.html` too. With
+  all expenses selected the estimate is R116,539. With none it is R223,189.
+- Print the example and dates with a mix of expenses selected. Check that
+  only the included expenses appear. Printing the FAQ includes answers
+  for the current search results and preserves the reader's open questions.

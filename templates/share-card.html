@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>InspiredTax sharing artwork</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    .share {
+      position: relative;
+      width: 1200px;
+      height: 630px;
+      isolation: isolate;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 64px 76px;
+      gap: 58px;
+    }
+    .backdrop,.share::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 64% 50%;
+    }
+    .share::before {
+      content: "";
+      z-index: 0;
+      background: linear-gradient(90deg,#021224eb 15%,#021224db 36%,#0212248a 48%,transparent 69%);
+    }
+    .share > :not(.backdrop) { position: relative; }
+    .brand { font-size: 40px; gap: 15px; }
+    .brand img { width: 48px; height: auto; }
+    h1 { font-size: 88px; color: #fff; line-height: 1.03; }
+    h1 em { display: block; font-size: 1.13em; margin-top: 8px; letter-spacing: -.012em; }
+    p { display: flex; align-items: center; gap: 15px; font-size: 26px; font-weight: 500; line-height: 1.4; }
+    p img { border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <main class="share">
+    <img class="backdrop" src="../assets/art/table-bay.webp" alt="">
+    <div class="brand"><img src="../assets/brand/mark-dark.png" alt=""><span>Inspired<span>Tax</span></span></div>
+    <h1>Know your tax. <em>Stay ahead.</em></h1>
+    <p><img src="../assets/brand/za.svg" alt="" width="39" height="26"> South African tax planning for Android</p>
+  </main>
+</body>
+</html>

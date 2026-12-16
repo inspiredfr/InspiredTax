@@ -1,17 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-ZA" id="top">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#04060F">
+  <meta name="theme-color" content="#041529">
   <meta name="color-scheme" content="dark">
   <title>The Provisional Tax Guide — InspiredTax</title>
   <meta name="description" content="A plain-language guide to South African provisional tax: who qualifies, IRP6 deadlines, estimating income, deductions, and penalties.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://inspiredtax.co.za/guides/tax-guide.html">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="../assets/brand/favicon-light-32.png" sizes="32x32" media="(prefers-color-scheme: light)">
   <link rel="icon" href="../assets/brand/favicon-dark-32.png" sizes="32x32" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../assets/brand/favicon.ico">
@@ -20,134 +17,154 @@
   <meta property="og:title" content="The Provisional Tax Guide — InspiredTax">
   <meta property="og:description" content="A plain-language guide to South African provisional tax: who qualifies, IRP6 deadlines, estimating income, deductions, and penalties.">
   <meta property="og:site_name" content="InspiredTax">
+  <meta property="og:image" content="https://inspiredtax.co.za/assets/brand/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="InspiredTax. Know your tax. Stay ahead. South African tax planning for Android.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://inspiredtax.co.za/assets/brand/share.jpg">
+  <meta name="twitter:image:alt" content="InspiredTax. Know your tax. Stay ahead. South African tax planning for Android.">
   <meta property="og:locale" content="en_ZA">
+  <link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/read.css">
+  <link rel="stylesheet" href="../assets/theme.css">
 </head>
 
-<body>
-
-  <!-- NAV -->
+<body class="reading">
+  <a class="skip" href="#main">Skip to content</a>
   <nav class="nav" aria-label="Main">
     <div class="wrap nav-inner">
-      <a class="brand" href=".././" aria-label="InspiredTax home">
-        <img class="brand-mark" src="../assets/brand/mark-dark.png" alt="InspiredTax" width="34" height="46">
-        <span class="brand-name">Inspired<span class="b2">Tax</span></span>
-      </a>
-      <div class="nav-links">
-        <a href="../index.html#calculators">Calculators</a>
-        <a href="../articles/index.html">Articles</a>
-        <a href="../faq/tax-faq.html">Tax FAQ</a>
-        <a href="../faq/app-faq.html">App FAQ</a>
-        <a href="../guides/tax-guide.html">Tax Guide</a>
-        <a class="btn btn-primary nav-cta" href="../index.html#download">Get the app</a>
-      </div>
-      <button id="nav-burger" class="nav-burger" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
+        <a class="brand" href="../" aria-label="InspiredTax home">
+          <img src="../assets/brand/mark-dark.webp" alt="" width="31" height="42">
+          <span>Inspired<span>Tax</span></span>
+        </a>
+        <div class="nav-links">
+          <a href="../#tour">The app</a>
+          <a href="../#calculators">Calculators</a>
+          <a href="../articles/">Articles</a>
+          <a href="../guides/tax-guide.html" aria-current="page">Tax guide</a>
+          <a href="../faq/tax-faq.html">FAQ</a>
+        </div>
+        <div class="nav-tools">
+          <button type="button" class="theme-switch" aria-label="Switch to light mode" hidden>
+            <svg class="icon sun" aria-hidden="true"><use href="../assets/icons.svg#sun"/></svg>
+            <svg class="icon moon" aria-hidden="true"><use href="../assets/icons.svg#moon"/></svg>
+          </button>
+          <a class="btn nav-cta" href="../get/">Get the app <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg></a>
+        </div>
+        <details class="nav-menu" id="nav-menu">
+          <summary aria-label="Navigation menu"><span></span><span></span></summary>
+          <div class="nav-panel">
+            <a href="../#tour">The app</a>
+            <a href="../#calculators">Calculators</a>
+            <a href="../articles/">Articles</a>
+            <a href="../guides/tax-guide.html" aria-current="page">Tax guide</a>
+            <a href="../faq/tax-faq.html">FAQ</a>
+            <a href="../faq/app-faq.html">App FAQ</a>
+            <a href="../support/">Support</a>
+          </div>
+        </details>
     </div>
     <div class="nav-progress" aria-hidden="true"></div>
   </nav>
-  <div id="nav-panel" class="nav-panel">
-    <a href="../index.html#calculators">Calculators</a>
-    <a href="../articles/index.html">Articles</a>
-    <a href="../faq/tax-faq.html">Tax FAQ</a>
-    <a href="../faq/app-faq.html">App FAQ</a>
-    <a href="../guides/tax-guide.html">Tax Guide</a>
-    <a class="btn btn-primary" href="../index.html#download">Get the app</a>
-  </div>
 
-  <!-- PAGE HEAD -->
-  <header class="band-dark dotgrid page-head">
-    <div class="bloom-head" aria-hidden="true"></div>
-    <div class="wrap" style="position:relative;z-index:1">
-      <span class="kicker" style="color:var(--cyan)">Tax Guide</span>
-      <h1>The provisional <span class="grad-text">tax guide</span></h1>
-      <p>Everything a South African provisional taxpayer needs to know, in plain language.</p>
-    </div>
-  </header>
-
-  <main class="page-body">
-    <div class="wrap guide-grid">
-      <nav class="toc" aria-label="Guide contents">
-        <a href="#what-is">What is provisional tax?</a>
-        <a href="#who-qualifies">Who qualifies as a provisional taxpayer?</a>
-        <a href="#deadlines">IRP6 deadlines: Period 1 and Period 2</a>
-        <a href="#estimating">Estimating your income</a>
-        <a href="#deductions">Deductions overview</a>
-        <a href="#penalties">Penalties and interest</a>
-        <a href="#how-app-helps">How the InspiredTax app helps</a>
-      </nav>
-      <div>
-        <section class="guide-sec" id="what-is" data-reveal>
-          <h2>What is provisional tax?</h2>
-          <p>Provisional tax is not a separate tax — it is a method of paying income tax in advance, in at least two instalments, so that you do not face one large amount on assessment.</p>
-        </section>
-        <section class="guide-sec" id="who-qualifies" data-reveal>
-          <h2>Who qualifies as a provisional taxpayer?</h2>
-          <p>Any person who earns income other than remuneration — typically freelancers, independent contractors, sole proprietors, and individuals with rental or investment income above the exempt thresholds.</p>
-        </section>
-        <section class="guide-sec" id="deadlines" data-reveal>
-          <h2>IRP6 deadlines: Period 1 and Period 2</h2>
-          <p>Period 1 is due by 31 August (first half of the tax year) and Period 2 by the last day of February. A voluntary third payment by end September can reduce interest.</p>
-        </section>
-        <section class="guide-sec" id="estimating" data-reveal>
-          <h2>Estimating your income</h2>
-          <p>Your IRP6 requires an estimate of full-year taxable income. Estimates below the basic amount or the required accuracy thresholds can trigger penalties.</p>
-        </section>
-        <section class="guide-sec" id="deductions" data-reveal>
-          <h2>Deductions overview</h2>
-          <p>Key deductions include s11F retirement contributions (27.5%, capped at R430,000), home office under s23(b), travel, and qualifying business expenses.</p>
-        </section>
-        <section class="guide-sec" id="penalties" data-reveal>
-          <h2>Penalties and interest</h2>
-          <p>Late payment attracts a 10% penalty. Underestimation can attract a Paragraph 20 penalty of up to 20%, plus interest under s89bis.</p>
-        </section>
-        <section class="guide-sec" id="how-app-helps" data-reveal>
-          <h2>How the InspiredTax app helps</h2>
-          <p>The app calculates IRP6 estimates from current SARS tables, applies your deductions, and flags penalty risk before you file — offline and private.</p>
-          <p style="margin-top:18px"><a class="btn btn-primary" href="../index.html#download">Notify me at launch</a></p>
-        </section>
+  <main id="main">
+    <header class="page-head">
+      <img class="page-art" src="../assets/art/ledger.webp" alt="">
+      <div class="wrap">
+        <p class="kicker">South Africa</p>
+        <h1>The provisional <em>tax guide</em></h1>
+        <p class="lede">Find out who pays provisional tax, when to pay and how to estimate your income.</p>
+      </div>
+    </header>
+    <div class="page-body">
+      <div class="wrap guide-grid">
+        <nav class="toc" aria-label="Guide contents">
+          <h2>On this page</h2>
+          <a href="#what-is">What is provisional tax?</a>
+          <a href="#who-qualifies">Who qualifies as a provisional taxpayer?</a>
+          <a href="#deadlines">IRP6 deadlines: Period 1 and Period 2</a>
+          <a href="#estimating">Estimating your income</a>
+          <a href="#deductions">Deductions overview</a>
+          <a href="#penalties">Penalties and interest</a>
+          <a href="#how-app-helps">How the InspiredTax app helps</a>
+        </nav>
+        <div>
+          <section class="guide-sec" id="what-is">
+            <h2>What is provisional tax?</h2>
+            <p>Provisional tax is not a separate tax — it is a method of paying income tax in advance, in at least two instalments, so that you do not face one large amount on assessment.</p>
+          </section>
+          <section class="guide-sec" id="who-qualifies">
+            <h2>Who qualifies as a provisional taxpayer?</h2>
+            <p>Any person who earns income other than remuneration — typically freelancers, independent contractors, sole proprietors, and individuals with rental or investment income above the exempt thresholds.</p>
+          </section>
+          <section class="guide-sec" id="deadlines">
+            <h2>IRP6 deadlines: Period 1 and Period 2</h2>
+            <p>Period 1 is due by 31 August and Period 2 by the last day of February. If the deadline falls on a weekend or public holiday, pay by the preceding business day. A voluntary top-up by the last business day of September can reduce interest. See the <a href="../#calendar">current tax calendar</a>.</p>
+          </section>
+          <section class="guide-sec" id="estimating">
+            <h2>Estimating your income</h2>
+            <p>Your IRP6 requires an estimate of full-year taxable income. Estimates below the basic amount or the required accuracy thresholds can trigger penalties.</p>
+          </section>
+          <section class="guide-sec" id="deductions">
+            <h2>Deductions overview</h2>
+            <p>Key deductions include s11F retirement contributions (27.5%, capped at R430,000), home office under s23(b), travel, and qualifying business expenses. Try the <a href="../#calculators">free calculators</a>.</p>
+          </section>
+          <section class="guide-sec" id="penalties">
+            <h2>Penalties and interest</h2>
+            <p>Late payment attracts a 10% penalty. Underestimation can attract a Paragraph 20 penalty of up to 20%, plus interest under s89bis.</p>
+          </section>
+          <section class="guide-sec" id="how-app-helps">
+            <h2>How the InspiredTax app helps</h2>
+            <p>The app calculates IRP6 estimates from current SARS tables, applies your deductions, and flags penalty risk before you file — offline and private.</p>
+            <p><a class="btn btn-primary" href="../get/">Get InspiredTax <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg></a></p>
+          </section>
+        </div>
       </div>
     </div>
   </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <div class="wrap">
       <div class="foot-grid">
         <div>
-          <a class="brand" href=".././" aria-label="InspiredTax home">
-            <img class="brand-mark" src="../assets/brand/mark-dark.png" alt="InspiredTax" width="34" height="46">
-            <span class="brand-name">Inspired<span class="b2">Tax</span></span>
-          </a>
-          <p class="foot-blurb">Provisional and personal income tax for South Africans who work out their own, on your Android phone. Made in South Africa 🇿🇦</p>
+          <a class="brand" href="../" aria-label="InspiredTax home">
+          <img src="../assets/brand/mark-dark.webp" alt="" width="31" height="42">
+          <span>Inspired<span>Tax</span></span>
+        </a>
+          <p>Personal and provisional tax planning for South Africa.</p>
         </div>
         <div>
-          <h4>Explore</h4>
-          <ul>
-            <li><a href="../index.html#calculators">Free calculators</a></li>
-            <li><a href="../articles/index.html">All articles</a></li>
-            <li><a href="../faq/tax-faq.html">Tax FAQ</a></li>
-            <li><a href="../faq/app-faq.html">App FAQ</a></li>
-            <li><a href="../guides/tax-guide.html">Tax guide</a></li>
-          </ul>
+          <h2>The app</h2>
+          <a href="../#tour">App tour</a>
+          <a href="../get/">Get InspiredTax</a>
+          <a href="../faq/app-faq.html">App FAQ</a>
+          <a href="../support/">Support</a>
         </div>
         <div>
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="../privacy.html">Privacy</a></li>
-            <li><a href="../terms.html">Terms of Service</a></li>
-            <li><a href="mailto:inspiredfr@gmail.com">Contact</a></li>
-          </ul>
+          <h2>Tax resources</h2>
+          <a href="../#calculators">Free calculators</a>
+          <a href="../guides/tax-guide.html">Tax guide</a>
+          <a href="../articles/">Articles</a>
+          <a href="../faq/tax-faq.html">Tax FAQ</a>
+        </div>
+        <div>
+          <h2>InspiredTax</h2>
+          <a href="../privacy.html">Privacy</a>
+          <a href="../terms.html">Terms of service</a>
+          <a href="mailto:inspiredfr@gmail.com">Contact us</a>
         </div>
       </div>
       <div class="foot-bottom">
-        <span>© 2026 InspiredTax. All rights reserved.</span>
-        <span>Information on this site is general guidance, not tax advice.</span>
+        <span>© 2026 InspiredTax</span>
+        <span>For general guidance only. InspiredTax is independent of SARS.</span>
+        <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up"/></svg></a>
       </div>
     </div>
   </footer>
-
   <script src="../assets/site.js"></script>
 </body>
 </html>

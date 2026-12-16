@@ -1,17 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-ZA" id="top">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#04060F">
+  <meta name="theme-color" content="#041529">
   <meta name="color-scheme" content="dark">
   <title>App FAQ — Using InspiredTax</title>
   <meta name="description" content="How to get InspiredTax, what it costs, what is free, where your data is stored, and how to get help.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://inspiredtax.co.za/faq/app-faq.html">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="../assets/brand/favicon-light-32.png" sizes="32x32" media="(prefers-color-scheme: light)">
   <link rel="icon" href="../assets/brand/favicon-dark-32.png" sizes="32x32" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../assets/brand/favicon.ico">
@@ -20,6 +17,14 @@
   <meta property="og:title" content="App FAQ — Using InspiredTax">
   <meta property="og:description" content="How to get InspiredTax, what it costs, what is free, where your data is stored, and how to get help.">
   <meta property="og:site_name" content="InspiredTax">
+  <meta property="og:image" content="https://inspiredtax.co.za/assets/brand/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="InspiredTax. Know your tax. Stay ahead. South African tax planning for Android.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://inspiredtax.co.za/assets/brand/share.jpg">
+  <meta name="twitter:image:alt" content="InspiredTax. Know your tax. Stay ahead. South African tax planning for Android.">
   <meta property="og:locale" content="en_ZA">
   <script type="application/ld+json">
 {
@@ -141,179 +146,210 @@
   ]
 }
   </script>
+  <link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/read.css">
+  <link rel="stylesheet" href="../assets/theme.css">
 </head>
 
-<body>
-
-  <!-- NAV -->
+<body class="reading">
+  <a class="skip" href="#main">Skip to content</a>
   <nav class="nav" aria-label="Main">
     <div class="wrap nav-inner">
-      <a class="brand" href=".././" aria-label="InspiredTax home">
-        <img class="brand-mark" src="../assets/brand/mark-dark.png" alt="InspiredTax" width="34" height="46">
-        <span class="brand-name">Inspired<span class="b2">Tax</span></span>
-      </a>
-      <div class="nav-links">
-        <a href="../index.html#calculators">Calculators</a>
-        <a href="../articles/index.html">Articles</a>
-        <a href="../faq/tax-faq.html">Tax FAQ</a>
-        <a href="../faq/app-faq.html">App FAQ</a>
-        <a href="../guides/tax-guide.html">Tax Guide</a>
-        <a class="btn btn-primary nav-cta" href="../index.html#download">Get the app</a>
-      </div>
-      <button id="nav-burger" class="nav-burger" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
+        <a class="brand" href="../" aria-label="InspiredTax home">
+          <img src="../assets/brand/mark-dark.webp" alt="" width="31" height="42">
+          <span>Inspired<span>Tax</span></span>
+        </a>
+        <div class="nav-links">
+          <a href="../#tour">The app</a>
+          <a href="../#calculators">Calculators</a>
+          <a href="../articles/">Articles</a>
+          <a href="../guides/tax-guide.html">Tax guide</a>
+          <a href="../faq/tax-faq.html">FAQ</a>
+        </div>
+        <div class="nav-tools">
+          <button type="button" class="theme-switch" aria-label="Switch to light mode" hidden>
+            <svg class="icon sun" aria-hidden="true"><use href="../assets/icons.svg#sun"/></svg>
+            <svg class="icon moon" aria-hidden="true"><use href="../assets/icons.svg#moon"/></svg>
+          </button>
+          <a class="btn nav-cta" href="../get/">Get the app <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg></a>
+        </div>
+        <details class="nav-menu" id="nav-menu">
+          <summary aria-label="Navigation menu"><span></span><span></span></summary>
+          <div class="nav-panel">
+            <a href="../#tour">The app</a>
+            <a href="../#calculators">Calculators</a>
+            <a href="../articles/">Articles</a>
+            <a href="../guides/tax-guide.html">Tax guide</a>
+            <a href="../faq/tax-faq.html">FAQ</a>
+            <a href="../faq/app-faq.html" aria-current="page">App FAQ</a>
+            <a href="../support/">Support</a>
+          </div>
+        </details>
     </div>
     <div class="nav-progress" aria-hidden="true"></div>
   </nav>
-  <div id="nav-panel" class="nav-panel">
-    <a href="../index.html#calculators">Calculators</a>
-    <a href="../articles/index.html">Articles</a>
-    <a href="../faq/tax-faq.html">Tax FAQ</a>
-    <a href="../faq/app-faq.html">App FAQ</a>
-    <a href="../guides/tax-guide.html">Tax Guide</a>
-    <a class="btn btn-primary" href="../index.html#download">Get the app</a>
-  </div>
 
-  <!-- PAGE HEAD -->
-  <header class="band-dark dotgrid page-head">
-    <div class="bloom-head" aria-hidden="true"></div>
-    <div class="wrap" style="position:relative;z-index:1">
-      <span class="kicker" style="color:var(--cyan)">App FAQ</span>
-      <h1>Using the <span class="grad-text">InspiredTax app</span></h1>
-      <p>What it does, what it costs, and where your data goes.</p>
-    </div>
-  </header>
-
-  <main class="page-body">
-    <div class="narrow">
-      <div class="faq-list">
-      <details class="faq" data-reveal>
-        <summary>How do I get the app?<svg fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
-        <div class="faq-body">
-          <p>InspiredTax is in a closed test on Google Play, for Android phones. <a href="../get/">Get InspiredTax</a> explains how to ask for an invite on WhatsApp, or how to install it once you have been added.</p>
+  <main id="main">
+    <header class="page-head">
+      <img class="page-art" src="../assets/art/home-office.webp" alt="">
+      <div class="wrap">
+        <p class="kicker">App questions</p>
+        <h1>Using <em>InspiredTax</em></h1>
+        <p class="lede">Get help with installation, pricing, backups and privacy.</p>
+      </div>
+    </header>
+    <div class="page-body">
+      <div class="faq-layout wrap">
+        <aside class="faq-nav">
+          <nav aria-label="FAQ topic">
+            <a href="tax-faq.html">Tax questions <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-right"/></svg></a>
+            <a href="app-faq.html" aria-current="page">App questions <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-right"/></svg></a>
+          </nav>
+          <a class="link-arrow" href="../support/">Contact support <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg></a>
+        </aside>
+        <div data-filter="question">
+          <div class="filter-bar" hidden>
+            <label class="search-box">
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#search"/></svg>
+              <input type="search" placeholder="Search questions" aria-label="Search questions" autocomplete="off" spellcheck="false">
+            </label>
+            <div class="topics" role="group" aria-label="Filter by topic" hidden></div>
+            <div class="filter-info">
+              <span role="status" aria-live="polite"></span>
+              <button type="button" hidden>Clear filters</button>
+            </div>
+          </div>
+          <div class="faq-list">
+        <details class="faq">
+          <summary>How do I get the app?</summary>
+          <div class="faq-body">
+            <p>InspiredTax is in a closed test on Google Play, for Android phones. <a href="../get/">Get InspiredTax</a> explains how to ask for an invite on WhatsApp, or how to install it once you have been added.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>Who is it for?</summary>
+          <div class="faq-body">
+            <p>South Africans who work out their own tax: freelancers and contractors, salaried people with rental, investment or side income, and sole proprietors. If PAYE settles your salary, the free part lets you check it.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>Does it file my return?</summary>
+          <div class="faq-body">
+            <p>No. It works out your tax and your provisional payments, and gives you the ITR12 fields to copy into SARS eFiling. InspiredTax is not affiliated with or endorsed by SARS.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>Where is my data stored?</summary>
+          <div class="faq-body">
+            <p>The app stores your tax figures on your phone. We run no app server and never receive your tax figures. If Android backup is enabled, Android may copy an encrypted snapshot to your Google account. You can also export your own backup.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>How is my data protected?</summary>
+          <div class="faq-body">
+            <p>The app encrypts your tax figures with AES-256-GCM using a key made from your PIN and locks after 5 minutes. It uses standard Android network and Google Play Billing permissions for the trial and to buy or restore plans. It does not request access to your contacts, camera or location. There are no ads or analytics.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>Why does it ask me to sign in with Google?</summary>
+          <div class="faq-body">
+            <p>Only to start the 7-day free trial. The app saves one small file with your trial start date in a hidden app folder in your own Google Drive, so reinstalling does not restart the trial. It does not ask for your e-mail address, name or photo, and no tax data goes there.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>Does it work offline?</summary>
+          <div class="faq-body">
+            <p>Calculations, saving and exports work with no connection. Starting the trial and buying or restoring a plan need one.</p>
+          </div>
+        </details>
+        <details class="faq" id="pricing">
+          <summary>What does it cost?</summary>
+          <div class="faq-body">
+            <p>Salary, PAYE, retirement income and retirement contributions are free. Premium unlocks everything else, with a 7-day free trial that needs no payment details and does not turn into a paid plan. The standard annual plan is R595 per year and renews until you cancel in Google Play. When the limited-time annual offer is available to your Google Play account, the first year is R445 and it then renews at R595 per year until you cancel. The 8-month Provisional season pass is R345 upfront. The limited-time 3-month prepaid plan is R245 upfront when available. Both prepaid plans end automatically without renewal. Google Play shows which plans and offers you can buy and the price before you pay.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>What if I forget my PIN?</summary>
+          <div class="faq-body">
+            <p>Your PIN encrypts your data, so it cannot be reset and we cannot recover it. Keep an encrypted backup somewhere safe.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>How do I move to a new phone?</summary>
+          <div class="faq-body">
+            <p>Export an encrypted backup from your profile and import it on the new phone with the same PIN. Premium restores from Google Play.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>Which tax years does it cover?</summary>
+          <div class="faq-body">
+            <p>2024/25, 2025/26 and 2026/27, each on that year's published SARS tables, and earlier years back to 2015/16 for recalculation and comparison. New tables are added after each Budget.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>Is there an iPhone version?</summary>
+          <div class="faq-body">
+            <p>Not at the moment. InspiredTax runs on Android 7.0 and later.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>How do I delete my data?</summary>
+          <div class="faq-body">
+            <p>In the app, Profile → Delete Account removes the profile, its data and its backup snapshot. Uninstalling removes everything on the phone. The <a href="../privacy.html">privacy policy</a> explains the trial file in Google Drive and Android backups.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>What if I need help?</summary>
+          <div class="faq-body">
+            <p><a href="../support/">Message us on WhatsApp</a> (074 872 4304), e-mail <a href="mailto:inspiredfr@gmail.com">inspiredfr@gmail.com</a>, or use <b>Report a problem</b> in the app's About screen.</p>
+          </div>
+        </details>
+          </div>
         </div>
-      </details>
-      <details class="faq" data-reveal>
-        <summary>Who is it for?<svg fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
-        <div class="faq-body">
-          <p>South Africans who work out their own tax: freelancers and contractors, salaried people with rental, investment or side income, and sole proprietors. If PAYE settles your salary, the free part lets you check it.</p>
-        </div>
-      </details>
-      <details class="faq" data-reveal>
-        <summary>Does it file my return?<svg fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
-        <div class="faq-body">
-          <p>No. It works out your tax and your provisional payments, and gives you the ITR12 fields to copy into SARS eFiling. InspiredTax is not affiliated with or endorsed by SARS.</p>
-        </div>
-      </details>
-      <details class="faq" data-reveal>
-        <summary>Where is my data stored?<svg fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
-        <div class="faq-body">
-          <p>The app stores your tax figures on your phone. We run no app server and never receive your tax figures. If Android backup is enabled, Android may copy an encrypted snapshot to your Google account. You can also export your own backup.</p>
-        </div>
-      </details>
-      <details class="faq" data-reveal>
-        <summary>How is my data protected?<svg fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
-        <div class="faq-body">
-          <p>The app encrypts your tax figures with AES-256-GCM using a key made from your PIN and locks after 5 minutes. It uses standard Android network and Google Play Billing permissions for the trial and to buy or restore plans. It does not request access to your contacts, camera or location. There are no ads or analytics.</p>
-        </div>
-      </details>
-      <details class="faq" data-reveal>
-        <summary>Why does it ask me to sign in with Google?<svg fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
-        <div class="faq-body">
-          <p>Only to start the 7-day free trial. The app saves one small file with your trial start date in a hidden app folder in your own Google Drive, so reinstalling does not restart the trial. It does not ask for your e-mail address, name or photo, and no tax data goes there.</p>
-        </div>
-      </details>
-      <details class="faq" data-reveal>
-        <summary>Does it work offline?<svg fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
-        <div class="faq-body">
-          <p>Calculations, saving and exports work with no connection. Starting the trial and buying or restoring a plan need one.</p>
-        </div>
-      </details>
-      <details class="faq" data-reveal>
-        <summary>What does it cost?<svg fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
-        <div class="faq-body">
-          <p>Salary, PAYE, retirement income and retirement contributions are free. Premium unlocks everything else, with a 7-day free trial that needs no payment details and does not turn into a paid plan. The standard annual plan is R595 per year and renews until you cancel in Google Play. When the limited-time annual offer is available to your Google Play account, the first year is R445 and it then renews at R595 per year until you cancel. The 8-month Provisional season pass is R345 upfront. The limited-time 3-month prepaid plan is R245 upfront when available. Both prepaid plans end automatically without renewal. Google Play shows which plans and offers you can buy and the price before you pay.</p>
-        </div>
-      </details>
-      <details class="faq" data-reveal>
-        <summary>What if I forget my PIN?<svg fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
-        <div class="faq-body">
-          <p>Your PIN encrypts your data, so it cannot be reset and we cannot recover it. Keep an encrypted backup somewhere safe.</p>
-        </div>
-      </details>
-      <details class="faq" data-reveal>
-        <summary>How do I move to a new phone?<svg fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
-        <div class="faq-body">
-          <p>Export an encrypted backup from your profile and import it on the new phone with the same PIN. Premium restores from Google Play.</p>
-        </div>
-      </details>
-      <details class="faq" data-reveal>
-        <summary>Which tax years does it cover?<svg fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
-        <div class="faq-body">
-          <p>2024/25, 2025/26 and 2026/27, each on that year's published SARS tables, and earlier years back to 2015/16 for recalculation and comparison. New tables are added after each Budget.</p>
-        </div>
-      </details>
-      <details class="faq" data-reveal>
-        <summary>Is there an iPhone version?<svg fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
-        <div class="faq-body">
-          <p>Not at the moment. InspiredTax runs on Android 7.0 and later.</p>
-        </div>
-      </details>
-      <details class="faq" data-reveal>
-        <summary>How do I delete my data?<svg fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
-        <div class="faq-body">
-          <p>In the app, Profile → Delete Account removes the profile, its data and its backup snapshot. Uninstalling removes everything on the phone. The <a href="../privacy.html">privacy policy</a> explains the trial file in Google Drive and Android backups.</p>
-        </div>
-      </details>
-      <details class="faq" data-reveal>
-        <summary>What if I need help?<svg fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
-        <div class="faq-body">
-          <p><a href="../support/">Message us on WhatsApp</a> (074 872 4304), e-mail <a href="mailto:inspiredfr@gmail.com">inspiredfr@gmail.com</a>, or use <b>Report a problem</b> in the app's About screen.</p>
-        </div>
-      </details>
       </div>
     </div>
   </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <div class="wrap">
       <div class="foot-grid">
         <div>
-          <a class="brand" href=".././" aria-label="InspiredTax home">
-            <img class="brand-mark" src="../assets/brand/mark-dark.png" alt="InspiredTax" width="34" height="46">
-            <span class="brand-name">Inspired<span class="b2">Tax</span></span>
-          </a>
-          <p class="foot-blurb">Provisional and personal income tax for South Africans who work out their own, on your Android phone. Made in South Africa 🇿🇦</p>
+          <a class="brand" href="../" aria-label="InspiredTax home">
+          <img src="../assets/brand/mark-dark.webp" alt="" width="31" height="42">
+          <span>Inspired<span>Tax</span></span>
+        </a>
+          <p>Personal and provisional tax planning for South Africa.</p>
         </div>
         <div>
-          <h4>Explore</h4>
-          <ul>
-            <li><a href="../index.html#calculators">Free calculators</a></li>
-            <li><a href="../articles/index.html">All articles</a></li>
-            <li><a href="../faq/tax-faq.html">Tax FAQ</a></li>
-            <li><a href="../faq/app-faq.html">App FAQ</a></li>
-            <li><a href="../guides/tax-guide.html">Tax guide</a></li>
-          </ul>
+          <h2>The app</h2>
+          <a href="../#tour">App tour</a>
+          <a href="../get/">Get InspiredTax</a>
+          <a href="../faq/app-faq.html">App FAQ</a>
+          <a href="../support/">Support</a>
         </div>
         <div>
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="../privacy.html">Privacy</a></li>
-            <li><a href="../terms.html">Terms of Service</a></li>
-            <li><a href="mailto:inspiredfr@gmail.com">Contact</a></li>
-          </ul>
+          <h2>Tax resources</h2>
+          <a href="../#calculators">Free calculators</a>
+          <a href="../guides/tax-guide.html">Tax guide</a>
+          <a href="../articles/">Articles</a>
+          <a href="../faq/tax-faq.html">Tax FAQ</a>
+        </div>
+        <div>
+          <h2>InspiredTax</h2>
+          <a href="../privacy.html">Privacy</a>
+          <a href="../terms.html">Terms of service</a>
+          <a href="mailto:inspiredfr@gmail.com">Contact us</a>
         </div>
       </div>
       <div class="foot-bottom">
-        <span>© 2026 InspiredTax. All rights reserved.</span>
-        <span>Information on this site is general guidance, not tax advice.</span>
+        <span>© 2026 InspiredTax</span>
+        <span>For general guidance only. InspiredTax is independent of SARS.</span>
+        <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up"/></svg></a>
       </div>
     </div>
   </footer>
-
   <script src="../assets/site.js"></script>
 </body>
 </html>

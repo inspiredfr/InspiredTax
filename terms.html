@@ -1,17 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-ZA" id="top">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#04060F">
+  <meta name="theme-color" content="#041529">
   <meta name="color-scheme" content="dark">
   <title>Terms of Service — InspiredTax</title>
   <meta name="description" content="Terms of Service for the InspiredTax mobile application. Independent tax estimation tool, not affiliated with SARS.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://inspiredtax.co.za/terms.html">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/brand/favicon-light-32.png" sizes="32x32" media="(prefers-color-scheme: light)">
   <link rel="icon" href="assets/brand/favicon-dark-32.png" sizes="32x32" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="assets/brand/favicon.ico">
@@ -20,155 +17,174 @@
   <meta property="og:title" content="Terms of Service — InspiredTax">
   <meta property="og:description" content="Terms of Service for the InspiredTax mobile application. Independent tax estimation tool, not affiliated with SARS.">
   <meta property="og:site_name" content="InspiredTax">
+  <meta property="og:image" content="https://inspiredtax.co.za/assets/brand/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="InspiredTax. Know your tax. Stay ahead. South African tax planning for Android.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://inspiredtax.co.za/assets/brand/share.jpg">
+  <meta name="twitter:image:alt" content="InspiredTax. Know your tax. Stay ahead. South African tax planning for Android.">
   <meta property="og:locale" content="en_ZA">
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="assets/theme.js"></script>
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/read.css">
+  <link rel="stylesheet" href="assets/theme.css">
 </head>
 
-<body>
-
-  <!-- NAV -->
+<body class="reading">
+  <a class="skip" href="#main">Skip to content</a>
   <nav class="nav" aria-label="Main">
     <div class="wrap nav-inner">
-      <a class="brand" href="./" aria-label="InspiredTax home">
-        <img class="brand-mark" src="assets/brand/mark-dark.png" alt="InspiredTax" width="34" height="46">
-        <span class="brand-name">Inspired<span class="b2">Tax</span></span>
-      </a>
-      <div class="nav-links">
-        <a href="index.html#calculators">Calculators</a>
-        <a href="articles/index.html">Articles</a>
-        <a href="faq/tax-faq.html">Tax FAQ</a>
-        <a href="faq/app-faq.html">App FAQ</a>
-        <a href="guides/tax-guide.html">Tax Guide</a>
-        <a class="btn btn-primary nav-cta" href="index.html#download">Get the app</a>
-      </div>
-      <button id="nav-burger" class="nav-burger" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
+        <a class="brand" href="./" aria-label="InspiredTax home">
+          <img src="assets/brand/mark-dark.webp" alt="" width="31" height="42">
+          <span>Inspired<span>Tax</span></span>
+        </a>
+        <div class="nav-links">
+          <a href="./#tour">The app</a>
+          <a href="./#calculators">Calculators</a>
+          <a href="articles/">Articles</a>
+          <a href="guides/tax-guide.html">Tax guide</a>
+          <a href="faq/tax-faq.html">FAQ</a>
+        </div>
+        <div class="nav-tools">
+          <button type="button" class="theme-switch" aria-label="Switch to light mode" hidden>
+            <svg class="icon sun" aria-hidden="true"><use href="assets/icons.svg#sun"/></svg>
+            <svg class="icon moon" aria-hidden="true"><use href="assets/icons.svg#moon"/></svg>
+          </button>
+          <a class="btn nav-cta" href="get/">Get the app <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"/></svg></a>
+        </div>
+        <details class="nav-menu" id="nav-menu">
+          <summary aria-label="Navigation menu"><span></span><span></span></summary>
+          <div class="nav-panel">
+            <a href="./#tour">The app</a>
+            <a href="./#calculators">Calculators</a>
+            <a href="articles/">Articles</a>
+            <a href="guides/tax-guide.html">Tax guide</a>
+            <a href="faq/tax-faq.html">FAQ</a>
+            <a href="faq/app-faq.html">App FAQ</a>
+            <a href="support/">Support</a>
+          </div>
+        </details>
     </div>
     <div class="nav-progress" aria-hidden="true"></div>
   </nav>
-  <div id="nav-panel" class="nav-panel">
-    <a href="index.html#calculators">Calculators</a>
-    <a href="articles/index.html">Articles</a>
-    <a href="faq/tax-faq.html">Tax FAQ</a>
-    <a href="faq/app-faq.html">App FAQ</a>
-    <a href="guides/tax-guide.html">Tax Guide</a>
-    <a class="btn btn-primary" href="index.html#download">Get the app</a>
-  </div>
 
-  <!-- PAGE HEAD -->
-  <header class="band-dark dotgrid page-head">
-    <div class="bloom-head" aria-hidden="true"></div>
-    <div class="wrap" style="position:relative;z-index:1">
-      <span class="kicker" style="color:var(--cyan)">Legal</span>
-      <h1>Terms of <span class="grad-text">Service</span></h1>
-      <p>How the InspiredTax app works and what to expect.</p>
-    </div>
-  </header>
-
-  <main class="page-body">
-    <div class="narrow">
-      <div class="guide-sec" data-reveal>
-        <h2>Acceptance of Terms</h2>
-        <p>By downloading, installing, or using the InspiredTax mobile application ("the App"), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the App.</p>
+  <main id="main">
+    <header class="page-head">
+      <img class="page-art" src="assets/art/table-bay-small.webp" alt="">
+      <div class="wrap">
+        <p class="kicker">Legal</p>
+        <h1>Terms of <em>service</em></h1>
+        <p class="lede">The terms that apply when you use InspiredTax.</p>
       </div>
+    </header>
+    <div class="page-body">
+      <div class="narrow">
+        <div class="guide-sec">
+          <h2>Acceptance of Terms</h2>
+          <p>By downloading, installing, or using the InspiredTax mobile application ("the App"), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the App.</p>
+        </div>
 
-      <div class="guide-sec" data-reveal>
-        <h2>Non-Affiliation and Official Status</h2>
-        <p>InspiredTax is an independently developed application. We are strictly not affiliated with, authorized by, endorsed by, or in any way officially connected to the South African Revenue Service (SARS) or any government entity. The App is not an official tax submission tool and cannot be used to file returns via SARS eFiling.</p>
-      </div>
+        <div class="guide-sec">
+          <h2>Non-Affiliation and Official Status</h2>
+          <p>InspiredTax is an independently developed application. We are strictly not affiliated with, authorized by, endorsed by, or in any way officially connected to the South African Revenue Service (SARS) or any government entity. The App is not an official tax submission tool and cannot be used to file returns via SARS eFiling.</p>
+        </div>
 
-      <div class="guide-sec" data-reveal>
-        <h2>Nature of the Service and Accuracy</h2>
-        <p>InspiredTax provides calculators designed to assist users in estimating individual income tax, capital gains tax, provisional tax, and travel allowances based on South African tax frameworks.</p>
-        <ul style="margin-top:1rem">
-          <li><strong>Estimations Only:</strong> All results generated by the App are purely estimates.</li>
-          <li><strong>No Tax Advice:</strong> The App does not provide professional tax, legal, or financial advice.</li>
-          <li><strong>No Guarantee of Accuracy:</strong> While we strive to base our algorithms on current tax legislation (such as the 2026/2027 assessment year parameters), tax laws are complex and subject to change. We do not warrant or guarantee the accuracy, completeness, or reliability of any calculations or outputs.</li>
-        </ul>
-      </div>
+        <div class="guide-sec">
+          <h2>Nature of the Service and Accuracy</h2>
+          <p>InspiredTax provides calculators designed to assist users in estimating individual income tax, capital gains tax, provisional tax, and travel allowances based on South African tax frameworks.</p>
+          <ul style="margin-top:1rem">
+            <li><strong>Estimations Only:</strong> All results generated by the App are purely estimates.</li>
+            <li><strong>No Tax Advice:</strong> The App does not provide professional tax, legal, or financial advice.</li>
+            <li><strong>No Guarantee of Accuracy:</strong> While we strive to base our algorithms on current tax legislation (such as the 2026/2027 assessment year parameters), tax laws are complex and subject to change. We do not warrant or guarantee the accuracy, completeness, or reliability of any calculations or outputs.</li>
+          </ul>
+        </div>
 
-      <div class="guide-sec" data-reveal>
-        <h2>User Responsibility</h2>
-        <p>You acknowledge that you use the App at your own risk. It is your sole responsibility to:</p>
-        <ul style="margin-top:1rem">
-          <li>Verify any calculations or estimates produced by the App with a qualified tax professional or directly against official SARS documentation before making financial decisions.</li>
-          <li>Ensure the accuracy of the data you input into the App.</li>
-          <li>Fulfill your legal obligations regarding tax declarations and submissions directly through official SARS channels.</li>
-        </ul>
-      </div>
+        <div class="guide-sec">
+          <h2>User Responsibility</h2>
+          <p>You acknowledge that you use the App at your own risk. It is your sole responsibility to:</p>
+          <ul style="margin-top:1rem">
+            <li>Verify any calculations or estimates produced by the App with a qualified tax professional or directly against official SARS documentation before making financial decisions.</li>
+            <li>Ensure the accuracy of the data you input into the App.</li>
+            <li>Fulfill your legal obligations regarding tax declarations and submissions directly through official SARS channels.</li>
+          </ul>
+        </div>
 
-      <div class="guide-sec" data-reveal>
-        <h2>Privacy and Data Storage</h2>
-        <p>The App stores the financial and personal data you enter on your device. InspiredTax never receives it. Starting the trial and buying or restoring a plan use a connection to Google services. If you enable Android backup, Android may copy an encrypted snapshot of your data to your Google account. You can also export an encrypted backup and choose where to save it. If you lose your device or uninstall the App, you need a backup to recover your data. See our <a href="privacy.html">Privacy policy</a> for details.</p>
-      </div>
+        <div class="guide-sec">
+          <h2>Privacy and Data Storage</h2>
+          <p>The App stores the financial and personal data you enter on your device. InspiredTax never receives it. Starting the trial and buying or restoring a plan use a connection to Google services. If you enable Android backup, Android may copy an encrypted snapshot of your data to your Google account. You can also export an encrypted backup and choose where to save it. If you lose your device or uninstall the App, you need a backup to recover your data. See our <a href="privacy.html">Privacy policy</a> for details.</p>
+        </div>
 
-      <div class="guide-sec" data-reveal>
-        <h2>Subscriptions and the Free Trial</h2>
-        <ul>
-          <li><strong>Free trial:</strong> a 7-day free trial of Premium starts when you sign in with Google, once per Google account. No payment details are needed and the trial does not turn into a paid plan.</li>
-          <li><strong>Billing:</strong> Premium plans are sold and billed by Google Play under Google Play's terms. The price is shown in the App and by Google Play before you pay.</li>
-          <li><strong>Renewal and cancelling:</strong> the annual plan renews automatically until you cancel in Google Play (Play Store &rarr; Payments &amp; subscriptions &rarr; Subscriptions). Cancelling stops the next renewal; Premium stays on until the end of the period you paid for. Prepaid plans, such as the Provisional season pass, are paid once and do not renew. Plans you bought earlier keep their own terms until they end.</li>
-          <li><strong>Refunds</strong> are handled by Google Play under its refund policy.</li>
-          <li><strong>Your data:</strong> nothing is deleted when Premium ends — Premium screens lock until you subscribe again, and your figures stay on your device.</li>
-        </ul>
-      </div>
+        <div class="guide-sec">
+          <h2>Subscriptions and the Free Trial</h2>
+          <ul>
+            <li><strong>Free trial:</strong> a 7-day free trial of Premium starts when you sign in with Google, once per Google account. No payment details are needed and the trial does not turn into a paid plan.</li>
+            <li><strong>Billing:</strong> Premium plans are sold and billed by Google Play under Google Play's terms. The price is shown in the App and by Google Play before you pay.</li>
+            <li><strong>Renewal and cancelling:</strong> the annual plan renews automatically until you cancel in Google Play (Play Store &rarr; Payments &amp; subscriptions &rarr; Subscriptions). Cancelling stops the next renewal; Premium stays on until the end of the period you paid for. Prepaid plans, such as the Provisional season pass, are paid once and do not renew. Plans you bought earlier keep their own terms until they end.</li>
+            <li><strong>Refunds</strong> are handled by Google Play under its refund policy.</li>
+            <li><strong>Your data:</strong> nothing is deleted when Premium ends — Premium screens lock until you subscribe again, and your figures stay on your device.</li>
+          </ul>
+        </div>
 
-      <div class="guide-sec" data-reveal>
-        <h2>Limitation of Liability</h2>
-        <p>To the maximum extent permitted by applicable South African law, InspiredTax, its developers, and its affiliates shall not be liable for any direct, indirect, incidental, consequential, or special damages arising out of or in any way connected with your access to or use of the App. This includes, but is not limited to, financial loss, penalties, interest, or audits incurred due to reliance on the App's calculations.</p>
-      </div>
+        <div class="guide-sec">
+          <h2>Limitation of Liability</h2>
+          <p>To the maximum extent permitted by applicable South African law, InspiredTax, its developers, and its affiliates shall not be liable for any direct, indirect, incidental, consequential, or special damages arising out of or in any way connected with your access to or use of the App. This includes, but is not limited to, financial loss, penalties, interest, or audits incurred due to reliance on the App's calculations.</p>
+        </div>
 
-      <div class="guide-sec" data-reveal>
-        <h2>Modifications to the App and Terms</h2>
-        <p>We reserve the right to modify, suspend, or discontinue the App (or any part thereof) at any time without notice. We may also revise these Terms of Service periodically. Continued use of the App following any changes constitutes your acceptance of the new Terms.</p>
-      </div>
+        <div class="guide-sec">
+          <h2>Modifications to the App and Terms</h2>
+          <p>We reserve the right to modify, suspend, or discontinue the App (or any part thereof) at any time without notice. We may also revise these Terms of Service periodically. Continued use of the App following any changes constitutes your acceptance of the new Terms.</p>
+        </div>
 
-      <div class="guide-sec" data-reveal>
-        <h2>Contact Information</h2>
-        <p>If you have any questions or concerns regarding these Terms, please contact us at:<br><a href="mailto:inspiredfr@gmail.com">inspiredfr@gmail.com</a></p>
-        <p style="margin-top:1rem;font-size:0.9rem;color:var(--text-muted)">Last Updated: December 2026</p>
+        <div class="guide-sec">
+          <h2>Contact Information</h2>
+          <p>If you have any questions or concerns regarding these Terms, please contact us at:<br><a href="mailto:inspiredfr@gmail.com">inspiredfr@gmail.com</a></p>
+          <p style="margin-top:1rem;font-size:0.9rem;color:var(--faint)">Last Updated: December 2026</p>
+        </div>
       </div>
     </div>
   </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <div class="wrap">
       <div class="foot-grid">
         <div>
           <a class="brand" href="./" aria-label="InspiredTax home">
-            <img class="brand-mark" src="assets/brand/mark-dark.png" alt="InspiredTax" width="34" height="46">
-            <span class="brand-name">Inspired<span class="b2">Tax</span></span>
-          </a>
-          <p class="foot-blurb">Provisional and personal income tax for South Africans who work out their own, on your Android phone. Made in South Africa 🇿🇦</p>
+          <img src="assets/brand/mark-dark.webp" alt="" width="31" height="42">
+          <span>Inspired<span>Tax</span></span>
+        </a>
+          <p>Personal and provisional tax planning for South Africa.</p>
         </div>
         <div>
-          <h4>Explore</h4>
-          <ul>
-            <li><a href="index.html#calculators">Free calculators</a></li>
-            <li><a href="articles/index.html">All articles</a></li>
-            <li><a href="faq/tax-faq.html">Tax FAQ</a></li>
-            <li><a href="faq/app-faq.html">App FAQ</a></li>
-            <li><a href="guides/tax-guide.html">Tax guide</a></li>
-          </ul>
+          <h2>The app</h2>
+          <a href="./#tour">App tour</a>
+          <a href="get/">Get InspiredTax</a>
+          <a href="faq/app-faq.html">App FAQ</a>
+          <a href="support/">Support</a>
         </div>
         <div>
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="privacy.html">Privacy</a></li>
-            <li><a href="terms.html">Terms of Service</a></li>
-            <li><a href="mailto:inspiredfr@gmail.com">Contact</a></li>
-          </ul>
+          <h2>Tax resources</h2>
+          <a href="./#calculators">Free calculators</a>
+          <a href="guides/tax-guide.html">Tax guide</a>
+          <a href="articles/">Articles</a>
+          <a href="faq/tax-faq.html">Tax FAQ</a>
+        </div>
+        <div>
+          <h2>InspiredTax</h2>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms of service</a>
+          <a href="mailto:inspiredfr@gmail.com">Contact us</a>
         </div>
       </div>
       <div class="foot-bottom">
-        <span>© 2026 InspiredTax. All rights reserved.</span>
-        <span>Information on this site is general guidance, not tax advice.</span>
+        <span>© 2026 InspiredTax</span>
+        <span>For general guidance only. InspiredTax is independent of SARS.</span>
+        <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up"/></svg></a>
       </div>
     </div>
   </footer>
-
   <script src="assets/site.js"></script>
 </body>
 </html>

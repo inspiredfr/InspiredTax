@@ -1,17 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-ZA" id="top">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#04060F">
+  <meta name="theme-color" content="#041529">
   <meta name="color-scheme" content="dark">
   <title>All Tax Articles — InspiredTax</title>
   <meta name="description" content="All InspiredTax articles on South African provisional tax, deductions, SARS compliance, and data privacy.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://inspiredtax.co.za/articles/index.html">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="../assets/brand/favicon-light-32.png" sizes="32x32" media="(prefers-color-scheme: light)">
   <link rel="icon" href="../assets/brand/favicon-dark-32.png" sizes="32x32" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../assets/brand/favicon.ico">
@@ -20,373 +17,403 @@
   <meta property="og:title" content="All Tax Articles — InspiredTax">
   <meta property="og:description" content="All InspiredTax articles on South African provisional tax, deductions, SARS compliance, and data privacy.">
   <meta property="og:site_name" content="InspiredTax">
+  <meta property="og:image" content="https://inspiredtax.co.za/assets/brand/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="InspiredTax. Know your tax. Stay ahead. South African tax planning for Android.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://inspiredtax.co.za/assets/brand/share.jpg">
+  <meta name="twitter:image:alt" content="InspiredTax. Know your tax. Stay ahead. South African tax planning for Android.">
   <meta property="og:locale" content="en_ZA">
+  <link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/read.css">
+  <link rel="stylesheet" href="../assets/theme.css">
 </head>
 
-<body>
-
-  <!-- NAV -->
+<body class="reading">
+  <a class="skip" href="#main">Skip to content</a>
   <nav class="nav" aria-label="Main">
     <div class="wrap nav-inner">
-      <a class="brand" href=".././" aria-label="InspiredTax home">
-        <img class="brand-mark" src="../assets/brand/mark-dark.png" alt="InspiredTax" width="34" height="46">
-        <span class="brand-name">Inspired<span class="b2">Tax</span></span>
-      </a>
-      <div class="nav-links">
-        <a href="../index.html#calculators">Calculators</a>
-        <a href="../articles/index.html">Articles</a>
-        <a href="../faq/tax-faq.html">Tax FAQ</a>
-        <a href="../faq/app-faq.html">App FAQ</a>
-        <a href="../guides/tax-guide.html">Tax Guide</a>
-        <a class="btn btn-primary nav-cta" href="../index.html#download">Get the app</a>
-      </div>
-      <button id="nav-burger" class="nav-burger" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
+        <a class="brand" href="../" aria-label="InspiredTax home">
+          <img src="../assets/brand/mark-dark.webp" alt="" width="31" height="42">
+          <span>Inspired<span>Tax</span></span>
+        </a>
+        <div class="nav-links">
+          <a href="../#tour">The app</a>
+          <a href="../#calculators">Calculators</a>
+          <a href="../articles/" aria-current="page">Articles</a>
+          <a href="../guides/tax-guide.html">Tax guide</a>
+          <a href="../faq/tax-faq.html">FAQ</a>
+        </div>
+        <div class="nav-tools">
+          <button type="button" class="theme-switch" aria-label="Switch to light mode" hidden>
+            <svg class="icon sun" aria-hidden="true"><use href="../assets/icons.svg#sun"/></svg>
+            <svg class="icon moon" aria-hidden="true"><use href="../assets/icons.svg#moon"/></svg>
+          </button>
+          <a class="btn nav-cta" href="../get/">Get the app <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg></a>
+        </div>
+        <details class="nav-menu" id="nav-menu">
+          <summary aria-label="Navigation menu"><span></span><span></span></summary>
+          <div class="nav-panel">
+            <a href="../#tour">The app</a>
+            <a href="../#calculators">Calculators</a>
+            <a href="../articles/" aria-current="page">Articles</a>
+            <a href="../guides/tax-guide.html">Tax guide</a>
+            <a href="../faq/tax-faq.html">FAQ</a>
+            <a href="../faq/app-faq.html">App FAQ</a>
+            <a href="../support/">Support</a>
+          </div>
+        </details>
     </div>
     <div class="nav-progress" aria-hidden="true"></div>
   </nav>
-  <div id="nav-panel" class="nav-panel">
-    <a href="../index.html#calculators">Calculators</a>
-    <a href="../articles/index.html">Articles</a>
-    <a href="../faq/tax-faq.html">Tax FAQ</a>
-    <a href="../faq/app-faq.html">App FAQ</a>
-    <a href="../guides/tax-guide.html">Tax Guide</a>
-    <a class="btn btn-primary" href="../index.html#download">Get the app</a>
-  </div>
 
-  <!-- PAGE HEAD -->
-  <header class="band-dark dotgrid page-head">
-    <div class="bloom-head" aria-hidden="true"></div>
-    <div class="wrap" style="position:relative;z-index:1">
-      <span class="kicker" style="color:var(--cyan)">Insights</span>
-      <h1>Tax insights & <span class="grad-text">articles</span></h1>
-      <p>Guidance on provisional tax mechanics, deductions, and SARS compliance.</p>
-    </div>
-  </header>
-
-  <main class="page-body">
-    <div class="wrap">
-      <div class="cards-3">
-        <!-- AUTO-CARDS:START (generated by scripts/publish-scheduled.py — do not edit by hand) -->
-        <a class="card" href="client-gifts-entertainment-tax.html" data-reveal>
-          <div class="cover cover-a">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-            <span class="tag">Deductions</span>
+  <main id="main">
+    <header class="page-head">
+      <img class="page-art" src="../assets/art/johannesburg.webp" alt="">
+      <div class="wrap">
+        <p class="kicker">Articles</p>
+        <h1>The tax <em>library.</em></h1>
+        <p class="lede">Guides and examples for South Africans working out their own tax.</p>
+      </div>
+    </header>
+    <div class="page-body">
+      <div class="wrap" data-filter="article">
+        <div class="filter-bar" hidden>
+            <label class="search-box">
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#search"/></svg>
+              <input type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off" spellcheck="false">
+            </label>
+            <div class="topics" role="group" aria-label="Filter by topic" hidden></div>
+            <div class="filter-info">
+              <span role="status" aria-live="polite"></span>
+              <button type="button" hidden>Clear filters</button>
+            </div>
           </div>
+        <div class="cards-3 library">
+          <!-- AUTO-CARDS:START (generated by scripts/publish-scheduled.py — do not edit by hand) -->
+        <a class="card article-card" href="client-gifts-entertainment-tax.html" data-topic="Deductions">
+          <div class="cover"><img loading="lazy" src="../assets/art/gifts.webp" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>Client Gifts and Entertainment: What Freelancers Can Actually Deduct</h3>
-            <p class="desc">December is gifting season, and the tax treatment is murkier than most invoices in your inbox suggest. When client gifts, lunches, and year-end gestures qualify under s11(a), the trap in the VAT rules, and the record that makes the difference.</p>
-            <span class="meta">6 min read</span>
+            <span class="category">Deductions</span>
+            <h2>Client Gifts and Entertainment: What Freelancers Can Actually Deduct</h2>
+            <p>December is gifting season, and the tax treatment is murkier than most invoices in your inbox suggest. When client gifts, lunches, and year-end gestures qualify under s11(a), the trap in the VAT rules, and the record that makes the difference.</p>
+            <span class="card-meta">6 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
-        <a class="card" href="freelancer-cash-flow-december.html" data-reveal data-reveal-delay="80">
-          <div class="cover cover-b">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-            <span class="tag">Tax Planning</span>
-          </div>
+        <a class="card article-card" href="freelancer-cash-flow-december.html" data-topic="Tax Planning" data-search="The Festive Season Cash-Flow Trap: Managing Tax on Irregular Income December is when freelance finances break: clients close, invoices stall, spending spikes — and the February provisional payment sits 12 weeks away. The set-aside system that makes irregular income survivable, and how to protect February from December.">
+          <div class="cover"><img loading="lazy" src="../assets/art/durban.webp" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>The Festive Season Cash-Flow Trap: Managing Tax on Irregular Income</h3>
-            <p class="desc">December is when freelance finances break: clients close, invoices stall, spending spikes — and the February provisional payment sits 12 weeks away. The set-aside system that makes irregular income survivable, and how to protect February from December.</p>
-            <span class="meta">7 min read</span>
+            <span class="category">Tax Planning</span>
+            <h2>Managing irregular income over December</h2>
+            <p>How to set money aside for February when clients close for the holidays.</p>
+            <span class="card-meta">7 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
-        <a class="card" href="equipment-wear-and-tear-deductions.html" data-reveal data-reveal-delay="160">
-          <div class="cover cover-c">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-            <span class="tag">Deductions</span>
-          </div>
+        <a class="card article-card" href="equipment-wear-and-tear-deductions.html" data-topic="Deductions" data-search="Buying Equipment Before Year-End: Wear-and-Tear Allowances Under Section 11(e) Three months before the tax year closes is when equipment decisions have tax consequences attached. How the s11(e) allowance works, the R7,000 immediate write-off, the write-off periods that matter to freelancers, and when the February purchase actually makes sense.">
+          <div class="cover"><img loading="lazy" src="../assets/art/camera.webp" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>Buying Equipment Before Year-End: Wear-and-Tear Allowances Under Section 11(e)</h3>
-            <p class="desc">Three months before the tax year closes is when equipment decisions have tax consequences attached. How the s11(e) allowance works, the R7,000 immediate write-off, the write-off periods that matter to freelancers, and when the February purchase actually makes sense.</p>
-            <span class="meta">8 min read</span>
+            <span class="category">Deductions</span>
+            <h2>Buying equipment before year-end</h2>
+            <p>When can you start claiming wear and tear on a new laptop or camera?</p>
+            <span class="card-meta">8 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
-        <a class="card" href="sole-proprietor-vs-company-south-africa.html" data-reveal>
-          <div class="cover cover-d">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            <span class="tag">Business</span>
-          </div>
+        <a class="card article-card" href="sole-proprietor-vs-company-south-africa.html" data-topic="Business" data-search="Sole Proprietor or Company? How Freelancers Should Think About Incorporating At some income level every freelancer hears &quot;you should have a company.&quot; Sometimes it&#x27;s true. A clear-eyed comparison of trading in your own name versus through a private company — tax rates, the two layers, SBC relief, and the admin nobody prices in.">
+          <div class="cover"><img loading="lazy" src="../assets/art/johannesburg.webp" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>Sole Proprietor or Company? How Freelancers Should Think About Incorporating</h3>
-            <p class="desc">At some income level every freelancer hears &quot;you should have a company.&quot; Sometimes it&#x27;s true. A clear-eyed comparison of trading in your own name versus through a private company — tax rates, the two layers, SBC relief, and the admin nobody prices in.</p>
-            <span class="meta">9 min read</span>
+            <span class="category">Business</span>
+            <h2>Sole proprietor or company?</h2>
+            <p>Compare tax, admin and the cost of taking money out of a company.</p>
+            <span class="card-meta">9 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
-        <a class="card" href="vat-registration-freelancers-south-africa.html" data-reveal data-reveal-delay="80">
-          <div class="cover cover-a">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            <span class="tag">Business</span>
-          </div>
+        <a class="card article-card" href="vat-registration-freelancers-south-africa.html" data-topic="Business" data-search="VAT and the Freelancer: When You Must Register — and When You Shouldn&#x27;t Cross R2.3 million of taxable supplies in any 12-month period and VAT registration stops being optional (the threshold was R1 million until 31 March 2026). What the thresholds actually mean, what registration does to your pricing and admin, and how to think about voluntary registration below the line.">
+          <div class="cover"><img loading="lazy" src="../assets/art/bo-kaap.webp" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>VAT and the Freelancer: When You Must Register — and When You Shouldn&#x27;t</h3>
-            <p class="desc">Cross R2.3 million of taxable supplies in any 12-month period and VAT registration stops being optional (the threshold was R1 million until 31 March 2026). What the thresholds actually mean, what registration does to your pricing and admin, and how to think about voluntary registration below the line.</p>
-            <span class="meta">8 min read</span>
+            <span class="category">Business</span>
+            <h2>When should a freelancer register for VAT?</h2>
+            <p>Check the turnover threshold and what voluntary registration means for your fees.</p>
+            <span class="card-meta">8 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
-        <a class="card" href="retirement-annuity-planning-october.html" data-reveal data-reveal-delay="160">
-          <div class="cover cover-b">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-            <span class="tag">Tax Planning</span>
-          </div>
+        <a class="card article-card" href="retirement-annuity-planning-october.html" data-topic="Tax Planning" data-search="Why October Is the Right Time to Plan Your Retirement Annuity Top-Up The s11F deduction — 27.5% of income, capped at R430,000 — resets every 28 February. Freelancers who plan the top-up in October spread the cash flow over five months; those who discover it in February scramble or miss it.">
+          <div class="cover"><img loading="lazy" src="../assets/art/retirement.webp" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>Why October Is the Right Time to Plan Your Retirement Annuity Top-Up</h3>
-            <p class="desc">The s11F deduction — 27.5% of income, capped at R430,000 — resets every 28 February. Freelancers who plan the top-up in October spread the cash flow over five months; those who discover it in February scramble or miss it.</p>
-            <span class="meta">7 min read</span>
+            <span class="category">Tax Planning</span>
+            <h2>Planning your retirement annuity top-up</h2>
+            <p>Use your October figures to estimate how much room you have left to contribute.</p>
+            <span class="card-meta">7 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
-        <a class="card" href="medical-aid-credits-self-employed.html" data-reveal>
-          <div class="cover cover-c">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-            <span class="tag">Deductions</span>
-          </div>
+        <a class="card article-card" href="medical-aid-credits-self-employed.html" data-topic="Deductions" data-search="Medical Aid Credits for the Self-Employed: Sections 6A and 6B Explained Freelancers pay their own medical scheme contributions — and the tax system gives some of that back through two credits that work nothing like deductions. How the s6A and s6B credits are calculated, and why your IRP6 estimates should include them.">
+          <div class="cover"><img loading="lazy" src="../assets/art/medical.webp" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>Medical Aid Credits for the Self-Employed: Sections 6A and 6B Explained</h3>
-            <p class="desc">Freelancers pay their own medical scheme contributions — and the tax system gives some of that back through two credits that work nothing like deductions. How the s6A and s6B credits are calculated, and why your IRP6 estimates should include them.</p>
-            <span class="meta">8 min read</span>
+            <span class="category">Deductions</span>
+            <h2>Medical aid credits for the self-employed</h2>
+            <p>Work through scheme fees, dependants and expenses you paid yourself.</p>
+            <span class="card-meta">8 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
-        <a class="card" href="home-office-deduction-south-africa.html" data-reveal data-reveal-delay="80">
-          <div class="cover cover-d">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-            <span class="tag">Deductions</span>
-          </div>
+        <a class="card article-card" href="home-office-deduction-south-africa.html" data-topic="Deductions" data-search="The Home Office Deduction: How Freelancers Qualify Under Section 23(b) For most independent professionals the home office is the single largest recurring deduction — and the most commonly disallowed. The exclusive-use test, the floor-area apportionment, which costs qualify, and the CGT trade-off nobody mentions.">
+          <div class="cover"><img loading="lazy" src="../assets/art/home-office.webp" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>The Home Office Deduction: How Freelancers Qualify Under Section 23(b)</h3>
-            <p class="desc">For most independent professionals the home office is the single largest recurring deduction — and the most commonly disallowed. The exclusive-use test, the floor-area apportionment, which costs qualify, and the CGT trade-off nobody mentions.</p>
-            <span class="meta">9 min read</span>
+            <span class="category">Deductions</span>
+            <h2>Does your home office qualify?</h2>
+            <p>Check how you use the room, measure its floor area and divide shared expenses.</p>
+            <span class="card-meta">9 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
-        <a class="card" href="freelancer-record-keeping-sars.html" data-reveal data-reveal-delay="160">
-          <div class="cover cover-a">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            <span class="tag">Compliance</span>
-          </div>
+        <a class="card article-card" href="freelancer-record-keeping-sars.html" data-topic="Compliance" data-search="Record-Keeping for Freelancers: What SARS Expects You to Keep for Five Years Every deduction you claim is only as strong as the record behind it. What the Tax Administration Act actually requires, the documents that decide verifications, and a filing system that takes 15 minutes a month.">
+          <div class="cover"><img loading="lazy" src="../assets/art/ledger.webp" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>Record-Keeping for Freelancers: What SARS Expects You to Keep for Five Years</h3>
-            <p class="desc">Every deduction you claim is only as strong as the record behind it. What the Tax Administration Act actually requires, the documents that decide verifications, and a filing system that takes 15 minutes a month.</p>
-            <span class="meta">7 min read</span>
+            <span class="category">Compliance</span>
+            <h2>The records SARS expects you to keep</h2>
+            <p>Which invoices, statements and supporting documents belong in your files?</p>
+            <span class="card-meta">7 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
-        <a class="card" href="voluntary-third-provisional-payment.html" data-reveal>
-          <div class="cover cover-b">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-            <span class="tag">Tax Planning</span>
-          </div>
+        <a class="card article-card" href="voluntary-third-provisional-payment.html" data-topic="Tax Planning" data-search="The Voluntary Third Provisional Payment: Who Should Top Up Before 30 September The optional &quot;third&quot; provisional payment for the 2025/26 tax year is due by 30 September 2026. It exists for one reason — stopping section 89quat interest on an underpaid year. How to work out whether topping up saves you money.">
+          <div class="cover"><img loading="lazy" src="../assets/art/table-bay-small.webp" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>The Voluntary Third Provisional Payment: Who Should Top Up Before 30 September</h3>
-            <p class="desc">The optional &quot;third&quot; provisional payment for the 2025/26 tax year is due by 30 September 2026. It exists for one reason — stopping section 89quat interest on an underpaid year. How to work out whether topping up saves you money.</p>
-            <span class="meta">7 min read</span>
+            <span class="category">Tax Planning</span>
+            <h2>Should you make a September top-up?</h2>
+            <p>How to spot a shortfall and decide whether a voluntary payment could save interest.</p>
+            <span class="card-meta">7 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
-        <a class="card" href="missed-irp6-deadline-what-now.html" data-reveal data-reveal-delay="80">
-          <div class="cover cover-c">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            <span class="tag">Compliance</span>
-          </div>
+        <a class="card article-card" href="missed-irp6-deadline-what-now.html" data-topic="Compliance" data-search="Missed the August IRP6 Deadline? Penalties, Interest, and How to Limit the Damage The 31 August deadline has passed. If your first provisional payment didn&#x27;t happen — or didn&#x27;t clear in time — here&#x27;s exactly what it costs, what to do in the next 48 hours, and when a penalty remission request is worth making.">
+          <div class="cover"><img loading="lazy" src="../assets/art/clock-tower.webp" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>Missed the August IRP6 Deadline? Penalties, Interest, and How to Limit the Damage</h3>
-            <p class="desc">The 31 August deadline has passed. If your first provisional payment didn&#x27;t happen — or didn&#x27;t clear in time — here&#x27;s exactly what it costs, what to do in the next 48 hours, and when a penalty remission request is worth making.</p>
-            <span class="meta">7 min read</span>
+            <span class="category">Compliance</span>
+            <h2>Missed the August IRP6 deadline?</h2>
+            <p>What to do next, how interest builds up and which penalties may apply.</p>
+            <span class="card-meta">7 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
-        <a class="card" href="irp6-deadline-checklist-august.html" data-reveal data-reveal-delay="160">
-          <div class="cover cover-d">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            <span class="tag">Compliance</span>
-          </div>
+        <a class="card article-card" href="irp6-deadline-checklist-august.html" data-topic="Compliance" data-search="The Final Stretch: Your 31 August IRP6 Checklist The first 2026/27 provisional payment is due Monday 31 August. A step-by-step run-through for the final days — estimate, submission, payment clearance, and the proof you keep — so nothing slips on deadline day.">
+          <div class="cover"><img loading="lazy" src="../assets/art/coast-road.webp" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>The Final Stretch: Your 31 August IRP6 Checklist</h3>
-            <p class="desc">The first 2026/27 provisional payment is due Monday 31 August. A step-by-step run-through for the final days — estimate, submission, payment clearance, and the proof you keep — so nothing slips on deadline day.</p>
-            <span class="meta">6 min read</span>
+            <span class="category">Compliance</span>
+            <h2>Your 31 August IRP6 checklist</h2>
+            <p>A final check of your estimate, supporting figures, submission and payment.</p>
+            <span class="card-meta">6 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
-        <a class="card" href="common-irp6-mistakes.html" data-reveal>
-          <div class="cover cover-a">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            <span class="tag">Compliance</span>
-          </div>
+        <a class="card article-card" href="common-irp6-mistakes.html" data-topic="Compliance" data-search="Seven IRP6 Mistakes That Cost Provisional Taxpayers Money With the 31 August deadline approaching, these are the recurring IRP6 errors we see — from ignoring the pre-populated basic amount&#x27;s staleness to forgetting PAYE credits — and what each one costs in penalties, interest, or overpaid tax.">
+          <div class="cover"><img loading="lazy" src="../assets/art/paperwork.webp" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>Seven IRP6 Mistakes That Cost Provisional Taxpayers Money</h3>
-            <p class="desc">With the 31 August deadline approaching, these are the recurring IRP6 errors we see — from ignoring the pre-populated basic amount&#x27;s staleness to forgetting PAYE credits — and what each one costs in penalties, interest, or overpaid tax.</p>
-            <span class="meta">7 min read</span>
+            <span class="category">Compliance</span>
+            <h2>Seven costly IRP6 mistakes</h2>
+            <p>Catch common errors in estimates, credits and deadlines before you file.</p>
+            <span class="card-meta">7 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
-        <a class="card" href="estimating-freelance-income-irp6.html" data-reveal data-reveal-delay="80">
-          <div class="cover cover-b">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            <span class="tag">Compliance</span>
-          </div>
+        <a class="card article-card" href="estimating-freelance-income-irp6.html" data-topic="Compliance" data-search="How to Estimate Irregular Freelance Income for Your August IRP6 Your first provisional payment for 2026/27 is due 31 August — six months into a year you can&#x27;t fully see. A practical method for estimating irregular income: annualising the half-year, adjusting for known changes, and documenting the logic.">
+          <div class="cover"><img loading="lazy" src="../assets/art/bo-kaap.webp" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>How to Estimate Irregular Freelance Income for Your August IRP6</h3>
-            <p class="desc">Your first provisional payment for 2026/27 is due 31 August — six months into a year you can&#x27;t fully see. A practical method for estimating irregular income: annualising the half-year, adjusting for known changes, and documenting the logic.</p>
-            <span class="meta">8 min read</span>
+            <span class="category">Compliance</span>
+            <h2>Estimating freelance income for August</h2>
+            <p>Use invoices, expenses and expected work to build a full-year estimate.</p>
+            <span class="card-meta">8 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
-        <a class="card" href="how-to-submit-irp6-south-africa.html" data-reveal data-reveal-delay="160">
-          <div class="cover cover-c">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            <span class="tag">Compliance</span>
-          </div>
+        <a class="card article-card" href="how-to-submit-irp6-south-africa.html" data-topic="Compliance" data-search="How to Submit Your IRP6 in South Africa: A Step-by-Step Guide for the August Deadline A complete step-by-step guide to submitting your IRP6 provisional tax return on SARS eFiling before the August deadline — including how to calculate your estimate and avoid penalties.">
+          <div class="cover"><img loading="lazy" src="../assets/art/table-bay-small.webp" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>How to Submit Your IRP6 in South Africa: A Step-by-Step Guide for the August Deadline</h3>
-            <p class="desc">A complete step-by-step guide to submitting your IRP6 provisional tax return on SARS eFiling before the August deadline — including how to calculate your estimate and avoid penalties.</p>
-            <span class="meta">10 min read</span>
+            <span class="category">Compliance</span>
+            <h2>Filing your first IRP6 on eFiling</h2>
+            <p>Follow the steps from requesting a return to paying SARS.</p>
+            <span class="card-meta">10 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
-        <a class="card" href="tax-filing-season-2026-provisional-taxpayers.html" data-reveal>
-          <div class="cover cover-d">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            <span class="tag">Compliance</span>
-          </div>
+        <a class="card article-card" href="tax-filing-season-2026-provisional-taxpayers.html" data-topic="Compliance" data-search="Filing Season 2026: What Provisional Taxpayers Need to Know Before Touching Their ITR12 Filing season is open — but if you&#x27;re a provisional taxpayer, the rules, deadlines, and risks are different. What to gather, why auto-assessments don&#x27;t apply to you, and how your ITR12 reconciles with the IRP6 payments you&#x27;ve already made.">
+          <div class="cover"><img loading="lazy" src="../assets/art/johannesburg.webp" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>Filing Season 2026: What Provisional Taxpayers Need to Know Before Touching Their ITR12</h3>
-            <p class="desc">Filing season is open — but if you&#x27;re a provisional taxpayer, the rules, deadlines, and risks are different. What to gather, why auto-assessments don&#x27;t apply to you, and how your ITR12 reconciles with the IRP6 payments you&#x27;ve already made.</p>
-            <span class="meta">8 min read</span>
+            <span class="category">Compliance</span>
+            <h2>Filing season 2026 for provisional taxpayers</h2>
+            <p>What to check before opening your ITR12 and how to reconcile payments.</p>
+            <span class="card-meta">8 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
-        <a class="card" href="vehicle-travel-expenses-south-africa.html" data-reveal data-reveal-delay="80">
-          <div class="cover cover-a">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-            <span class="tag">Deductions</span>
-          </div>
+        <a class="card article-card" href="vehicle-travel-expenses-south-africa.html" data-topic="Deductions" data-search="Vehicle and Travel Expenses: What South African Freelancers Can Actually Claim Independent contractors can deduct business travel costs under s11(a) — but the deduction lives or dies on a compliant logbook. Two calculation methods, apportionment rules, and common audit triggers explained.">
+          <div class="cover"><img loading="lazy" src="../assets/art/coast-road.webp" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>Vehicle and Travel Expenses: What South African Freelancers Can Actually Claim</h3>
-            <p class="desc">Independent contractors can deduct business travel costs under s11(a) — but the deduction lives or dies on a compliant logbook. Two calculation methods, apportionment rules, and common audit triggers explained.</p>
-            <span class="meta">9 min read</span>
+            <span class="category">Deductions</span>
+            <h2>Which travel expenses can you claim?</h2>
+            <p>What counts as a business trip and how to keep a logbook for SARS.</p>
+            <span class="card-meta">9 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
-        <a class="card" href="provisional-tax-calculator-south-africa.html" data-reveal data-reveal-delay="160">
-          <div class="cover cover-b">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            <span class="tag">Compliance</span>
-          </div>
+        <a class="card article-card" href="provisional-tax-calculator-south-africa.html" data-topic="Compliance" data-search="Provisional Tax Calculator South Africa 2026/27: How to Calculate What You Owe SARS Work through a 2026/27 provisional tax example, see how the two IRP6 payments differ, and check the next SARS deadline.">
+          <div class="cover"><img loading="lazy" src="../assets/art/ledger.webp" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>Provisional Tax Calculator South Africa 2026/27: How to Calculate What You Owe SARS</h3>
-            <p class="desc">Work through a 2026/27 provisional tax example, see how the two IRP6 payments differ, and check the next SARS deadline.</p>
-            <span class="meta">11 min read</span>
+            <span class="category">Compliance</span>
+            <h2>Working out your IRP6 payments</h2>
+            <p>Follow a 2026/27 example from estimated income to the second payment.</p>
+            <span class="card-meta">11 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
-        <a class="card" href="tax-deductions-south-africa-freelancers.html" data-reveal>
-          <div class="cover cover-c">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-            <span class="tag">Deductions</span>
-          </div>
+        <a class="card article-card" href="tax-deductions-south-africa-freelancers.html" data-topic="Deductions" data-search="Tax Deductions for Freelancers in South Africa: The Complete 2026/27 Guide Every tax deduction South African freelancers and independent contractors can legally claim — home office, travel, retirement, equipment, and more — with SARS requirements explained.">
+          <div class="cover"><img loading="lazy" src="../assets/art/home-office.webp" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>Tax Deductions for Freelancers in South Africa: The Complete 2026/27 Guide</h3>
-            <p class="desc">Every tax deduction South African freelancers and independent contractors can legally claim — home office, travel, retirement, equipment, and more — with SARS requirements explained.</p>
-            <span class="meta">12 min read</span>
+            <span class="category">Deductions</span>
+            <h2>The freelancer’s guide to deductions</h2>
+            <p>Explore retirement, equipment, travel and home office claims for 2026/27.</p>
+            <span class="card-meta">12 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
-        <a class="card" href="how-to-reduce-tax-south-africa.html" data-reveal data-reveal-delay="80">
-          <div class="cover cover-d">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-            <span class="tag">Tax Planning</span>
-          </div>
+        <a class="card article-card" href="how-to-reduce-tax-south-africa.html" data-topic="Tax Planning" data-search="How to Reduce Your Tax Bill in South Africa: A Practical Guide for Freelancers Legal, SARS-compliant strategies to reduce your tax liability in South Africa — from retirement contributions to home office deductions for independent professionals.">
+          <div class="cover"><img loading="lazy" src="../assets/art/retirement.webp" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>How to Reduce Your Tax Bill in South Africa: A Practical Guide for Freelancers</h3>
-            <p class="desc">Legal, SARS-compliant strategies to reduce your tax liability in South Africa — from retirement contributions to home office deductions for independent professionals.</p>
-            <span class="meta">10 min read</span>
+            <span class="category">Tax Planning</span>
+            <h2>How freelancers can reduce their tax bill</h2>
+            <p>Which choices are still open to you before the tax year ends?</p>
+            <span class="card-meta">10 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
-        <a class="card" href="example-article.html" data-reveal data-reveal-delay="160">
-          <div class="cover cover-a">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            <span class="tag">Compliance</span>
-          </div>
+        <a class="card article-card" href="example-article.html" data-topic="Compliance" data-search="How to Calculate Your First Provisional Tax Payment A plain-English guide to your first IRP6 submission — what to include, how to estimate, and how to avoid penalties.">
+          <div class="cover"><img loading="lazy" src="../assets/art/clock-tower.webp" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>How to Calculate Your First Provisional Tax Payment</h3>
-            <p class="desc">A plain-English guide to your first IRP6 submission — what to include, how to estimate, and how to avoid penalties.</p>
-            <span class="meta">6 min read</span>
+            <span class="category">Compliance</span>
+            <h2>Your first provisional tax payment</h2>
+            <p>What income to include, how to estimate it and what to pay in August.</p>
+            <span class="card-meta">6 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
-        <a class="card" href="freelancers-provisional-tax.html" data-reveal>
-          <div class="cover cover-b">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-            <span class="tag">Deductions</span>
-          </div>
+        <a class="card article-card" href="freelancers-provisional-tax.html" data-topic="Deductions" data-search="Provisional Tax for Freelancers: Planning, Payments, and the s11F Deduction How independent contractors navigate provisional tax in South Africa — IRP6 payment deadlines, income estimation, and maximising the 27.5% s11F retirement deduction.">
+          <div class="cover"><img loading="lazy" src="../assets/art/table-bay-small.webp" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>Maximising Retirement Contributions as a Contractor</h3>
-            <p class="desc">How independent contractors should calculate their 27.5% limit when taxable income exceeds standard remuneration.</p>
-            <span class="meta">8 min read</span>
+            <span class="category">Deductions</span>
+            <h2>Provisional tax for freelancers</h2>
+            <p>Plan around IRP6 deadlines and factor retirement deductions into your estimate.</p>
+            <span class="card-meta">8 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
-        <a class="card" href="salaried-tax-deductions.html" data-reveal data-reveal-delay="80">
-          <div class="cover cover-c">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-            <span class="tag">Deductions</span>
-          </div>
+        <a class="card article-card" href="salaried-tax-deductions.html" data-topic="Deductions" data-search="Tax Deductions Salaried Employees Can Actually Claim in South Africa PAYE does not mean there is nothing to claim. The deductions and credits ordinary South African employees most often qualify for, and the documents SARS expects behind each one.">
+          <div class="cover"><img loading="lazy" src="../assets/art/johannesburg.webp" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>Tax Deductions Salaried Employees Can Actually Claim in South Africa</h3>
-            <p class="desc">PAYE does not mean there is nothing to claim. The deductions and credits ordinary South African employees most often qualify for, and the documents SARS expects behind each one.</p>
-            <span class="meta">7 min read</span>
+            <span class="category">Deductions</span>
+            <h2>What can salaried employees deduct?</h2>
+            <p>How earning a salary changes which work expenses you can claim.</p>
+            <span class="card-meta">7 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
-        <a class="card" href="paragraph-20-threshold.html" data-reveal data-reveal-delay="160">
-          <div class="cover cover-d">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            <span class="tag">Compliance</span>
-          </div>
+        <a class="card article-card" href="paragraph-20-threshold.html" data-topic="Compliance" data-search="The R1.8m Threshold: What Changes in 2026/27? An analysis of the new underestimation penalty brackets and how they impact provisional taxpayers earning above the threshold.">
+          <div class="cover"><img loading="lazy" src="../assets/art/paperwork.webp" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>The R1.8m Threshold: What Changes in 2026/27?</h3>
-            <p class="desc">An analysis of the new underestimation penalty brackets and how they impact provisional taxpayers earning above the threshold.</p>
-            <span class="meta">10 min read</span>
+            <span class="category">Compliance</span>
+            <h2>The R1.8 million threshold for 2026/27</h2>
+            <p>How the paragraph 20 test changes when your taxable income crosses the threshold.</p>
+            <span class="card-meta">7 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
-        <a class="card" href="offline-first-security.html" data-reveal>
-          <div class="cover cover-a">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-            <span class="tag">Technology</span>
-          </div>
+        <a class="card article-card" href="offline-first-security.html" data-topic="Technology" data-search="Why Offline-First Matters for Financial Data Understanding local AES-GCM-256 encryption and why keeping your tax data off cloud servers mitigates risk.">
+          <div class="cover"><img loading="lazy" src="../assets/art/lighthouse.jpg" width="860" height="430" alt=""></div>
           <div class="card-body">
-            <h3>Why Offline-First Matters for Financial Data</h3>
-            <p class="desc">Understanding local AES-GCM-256 encryption and why keeping your tax data off cloud servers mitigates risk.</p>
-            <span class="meta">7 min read</span>
+            <span class="category">Technology</span>
+            <h2>Keeping tax data on your phone</h2>
+            <p>How local calculations, encryption and backups protect your financial records.</p>
+            <span class="card-meta">6 min read
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg>
+            </span>
           </div>
         </a>
         <!-- AUTO-CARDS:END -->
+        </div>
       </div>
     </div>
   </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <div class="wrap">
       <div class="foot-grid">
         <div>
-          <a class="brand" href=".././" aria-label="InspiredTax home">
-            <img class="brand-mark" src="../assets/brand/mark-dark.png" alt="InspiredTax" width="34" height="46">
-            <span class="brand-name">Inspired<span class="b2">Tax</span></span>
-          </a>
-          <p class="foot-blurb">Provisional and personal income tax for South Africans who work out their own, on your Android phone. Made in South Africa 🇿🇦</p>
+          <a class="brand" href="../" aria-label="InspiredTax home">
+          <img src="../assets/brand/mark-dark.webp" alt="" width="31" height="42">
+          <span>Inspired<span>Tax</span></span>
+        </a>
+          <p>Personal and provisional tax planning for South Africa.</p>
         </div>
         <div>
-          <h4>Explore</h4>
-          <ul>
-            <li><a href="../index.html#calculators">Free calculators</a></li>
-            <li><a href="../articles/index.html">All articles</a></li>
-            <li><a href="../faq/tax-faq.html">Tax FAQ</a></li>
-            <li><a href="../faq/app-faq.html">App FAQ</a></li>
-            <li><a href="../guides/tax-guide.html">Tax guide</a></li>
-          </ul>
+          <h2>The app</h2>
+          <a href="../#tour">App tour</a>
+          <a href="../get/">Get InspiredTax</a>
+          <a href="../faq/app-faq.html">App FAQ</a>
+          <a href="../support/">Support</a>
         </div>
         <div>
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="../privacy.html">Privacy</a></li>
-            <li><a href="../terms.html">Terms of Service</a></li>
-            <li><a href="mailto:inspiredfr@gmail.com">Contact</a></li>
-          </ul>
+          <h2>Tax resources</h2>
+          <a href="../#calculators">Free calculators</a>
+          <a href="../guides/tax-guide.html">Tax guide</a>
+          <a href="../articles/">Articles</a>
+          <a href="../faq/tax-faq.html">Tax FAQ</a>
+        </div>
+        <div>
+          <h2>InspiredTax</h2>
+          <a href="../privacy.html">Privacy</a>
+          <a href="../terms.html">Terms of service</a>
+          <a href="mailto:inspiredfr@gmail.com">Contact us</a>
         </div>
       </div>
       <div class="foot-bottom">
-        <span>© 2026 InspiredTax. All rights reserved.</span>
-        <span>Information on this site is general guidance, not tax advice.</span>
+        <span>© 2026 InspiredTax</span>
+        <span>For general guidance only. InspiredTax is independent of SARS.</span>
+        <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up"/></svg></a>
       </div>
     </div>
   </footer>
-
   <script src="../assets/site.js"></script>
 </body>
 </html>

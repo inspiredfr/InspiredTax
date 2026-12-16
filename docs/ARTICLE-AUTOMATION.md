@@ -51,12 +51,12 @@ no-op most days and publishes exactly one article every 10th day.
 
 ### Notes
 
-- The homepage's four featured article cards are curated by hand and are NOT
-  touched by automation; the articles index page (`articles/index.html`) is
-  regenerated automatically between its `AUTO-CARDS` markers, newest first.
-- Article pages still use `templates/article-template.html` (old Tailwind
-  styling — restyling is a known future pass; see
-  `docs/redesign-2026-07/STATUS.md`).
+- The homepage features three manually selected articles. The scheduler
+  rebuilds the library in `articles/index.html` between the `AUTO-CARDS`
+  markers, newest first.
+- Article pages use `templates/article-template.html` and `assets/read.css`.
+  See [the publishing guide](PUBLISHING.md) for cover art, optional short
+  headlines, summaries and local checks.
 
 ## 2. The writer (Claude routine)
 
